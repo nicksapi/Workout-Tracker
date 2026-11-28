@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  background-color: #0a0a0a;
+  background-image: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(244, 63, 94, 0.16), transparent);
+  background-attachment: fixed;
+  color: #f5f5f5;
+  color-scheme: dark;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@keyframes timer-flash {
+  from { opacity: 0.35; }
+  to { opacity: 0; }
+}
+
+.timer-flash {
+  animation: timer-flash 450ms ease-out forwards;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-rose-500 text-white shadow-md shadow-rose-950/60 hover:bg-rose-400;
+  }
+  .btn-secondary {
+    @apply btn bg-neutral-800 text-neutral-200 hover:bg-neutral-700;
+  }
+  .btn-danger {
+    @apply btn bg-red-500/10 text-red-400 hover:bg-red-500/20;
+  }
+  .btn-ghost {
+    @apply btn text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100;
+  }
+  .card {
+    @apply rounded-2xl border border-neutral-800 bg-neutral-900 p-4 shadow-lg shadow-black/20;
+  }
+  .input {
+    @apply w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/25;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-neutral-500;
+  }
+}
