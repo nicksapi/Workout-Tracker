@@ -1,9 +1,6 @@
 import { getDB } from './db.js';
 
-const STORES = ['exercises', 'workouts', 'templates', 'timers'];
-// Backups made before interval timers existed won't have this store; leave
-// the device's timers untouched when restoring one of those.
-const OPTIONAL_STORES = new Set(['timers']);
+const STORES = ['exercises', 'workouts', 'templates'];
 
 export async function exportData() {
   const db = await getDB();
@@ -31,15 +28,12 @@ export async function downloadBackup() {
 export async function importData(data) {
   if (!data || typeof data !== 'object') throw new Error('Invalid backup file');
   for (const store of STORES) {
-    if (!OPTIONAL_STORES.has(store) && !Array.isArray(data[store])) {
-      throw new Error(`Backup file is missing "${store}" data`);
-    }
+    if (!Array.isArray(data[store])) throw new Error(`Backup file is missing "${store}" data`);
   }
 
-  const stores = STORES.filter((store) => Array.isArray(data[store]));
   const db = await getDB();
-  const tx = db.transaction(stores, 'readwrite');
-  for (const store of stores) {
+  const tx = db.transaction(STORES, 'readwrite');
+  for (const store of STORES) {
     await tx.objectStore(store).clear();
     for (const record of data[store]) {
       await tx.objectStore(store).put(record);

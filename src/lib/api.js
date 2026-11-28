@@ -3,7 +3,6 @@
 // components didn't need to change when the server was removed.
 import { getDB } from './db.js';
 import { MUSCLE_GROUPS } from './constants.js';
-import { normalizeTimer } from './intervals.js';
 
 function nowISO() {
   return new Date().toISOString();
@@ -422,36 +421,6 @@ async function getCoverage(days) {
   return { days: windowDays, total_weighted_sets: grandTotal, coverage };
 }
 
-// ---------------------------------------------------------------- Interval timers
-
-async function listTimers() {
-  const db = await getDB();
-  const all = await db.getAll('timers');
-  return all.sort((a, b) => (b.last_used_at || b.created_at).localeCompare(a.last_used_at || a.created_at));
-}
-
-async function saveTimer(timer) {
-  const clean = normalizeTimer(timer);
-  const db = await getDB();
-  const now = nowISO();
-  const existing = timer.id ? await db.get('timers', timer.id) : null;
-  const record = { ...(existing || { created_at: now }), ...clean, updated_at: now };
-  if (existing) record.id = existing.id;
-  record.id = await db.put('timers', record);
-  return record;
-}
-
-async function markTimerUsed(id) {
-  const db = await getDB();
-  const t = await db.get('timers', id);
-  if (t) await db.put('timers', { ...t, last_used_at: nowISO() });
-}
-
-async function deleteTimer(id) {
-  const db = await getDB();
-  await db.delete('timers', id);
-}
-
 export const api = {
   listExercises,
   getExercise,
@@ -478,8 +447,4 @@ export const api = {
   deleteTemplate,
   saveTemplateFromWorkout,
   getCoverage,
-  listTimers,
-  saveTimer,
-  markTimerUsed,
-  deleteTimer,
 };

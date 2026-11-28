@@ -1,7 +1,7 @@
 // Minimal offline cache: cache-first for the app shell/assets, network-first
 // for navigations (falls back to the cached shell if offline). No build-time
 // manifest needed — assets get cached the first time they're fetched.
-const CACHE_NAME = 'workout-tracker-v3';
+const CACHE_NAME = 'workout-tracker-v2';
 const APP_SHELL = [
   '/',
   '/index.html',

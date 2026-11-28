@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useSearchParams } from 'react-router-dom';
-import { api } from '../lib/api.js';
+import * as store from './lib/store.js';
 import {
   EDITABLE_KINDS,
   KINDS,
@@ -12,9 +11,9 @@ import {
   shareLink,
   summarize,
   totalSeconds,
-} from '../lib/intervals.js';
-import { unlockAudio } from '../lib/timerCues.js';
-import TimerRunner from './TimerRunner.jsx';
+} from './lib/intervals.js';
+import { unlockAudio } from './lib/timerCues.js';
+import TimerRunner from './components/TimerRunner.jsx';
 
 const CARD_GRADIENTS = [
   'from-rose-500 to-orange-500',
@@ -321,7 +320,7 @@ function TimerEditor({ initial, onCancel, onSave, onDelete }) {
       ))}
 
       <button
-        className="btn w-full border-2 border-dashed border-neutral-700 py-3 text-neutral-300 hover:border-brand-500"
+        className="btn w-full border-2 border-dashed border-neutral-700 py-3 text-neutral-300 hover:border-rose-500"
         onClick={() => update((d) => d.blocks.push({ repeat: 1, intervals: [{ label: 'Work', seconds: 30, kind: 'work' }] }))}
       >
         + Add block
@@ -347,28 +346,39 @@ function TimerEditor({ initial, onCancel, onSave, onDelete }) {
 
 // ---------------------------------------------------------------- Page
 
-export default function IntervalTimer() {
+function Shell({ children }) {
+  return (
+    <div
+      className="mx-auto min-h-screen max-w-xl px-4 pb-10"
+      style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))', paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom))' }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export default function App() {
   const [timers, setTimers] = useState(null);
   const [running, setRunning] = useState(null);
   const [editing, setEditing] = useState(null);
   const [importText, setImportText] = useState(null); // null = closed
   const [toast, setToast] = useState('');
-  const [searchParams, setSearchParams] = useSearchParams();
 
-  const refresh = () => api.listTimers().then(setTimers);
+  const refresh = () => setTimers(store.listTimers());
 
   useEffect(() => {
     refresh();
   }, []);
 
-  // Links like /timer?import=<text> (e.g. from Claude) open the import sheet prefilled.
+  // Links like /?import=<text> (e.g. from Claude) open the import sheet prefilled.
   useEffect(() => {
-    const incoming = searchParams.get('import');
+    const params = new URLSearchParams(window.location.search);
+    const incoming = params.get('import');
     if (incoming !== null) {
       setImportText(incoming);
-      setSearchParams({}, { replace: true });
+      window.history.replaceState(null, '', window.location.pathname);
     }
-  }, [searchParams, setSearchParams]);
+  }, []);
 
   function flash(msg) {
     setToast(msg);
@@ -377,14 +387,14 @@ export default function IntervalTimer() {
 
   function start(timer) {
     unlockAudio(); // needs to happen inside the tap for iOS
-    if (timer.id) api.markTimerUsed(timer.id);
+    if (timer.id) store.markTimerUsed(timer.id);
     setRunning(timer);
   }
 
-  async function handleImportSave(timer, startNow) {
-    const saved = await api.saveTimer(timer);
+  function handleImportSave(timer, startNow) {
+    const saved = store.saveTimer(timer);
     setImportText(null);
-    await refresh();
+    refresh();
     if (startNow) start(saved);
     else flash(`Saved “${saved.name}”`);
   }
@@ -396,6 +406,7 @@ export default function IntervalTimer() {
 
   if (editing) {
     return (
+      <Shell>
       <TimerEditor
         initial={editing}
         onCancel={() => setEditing(null)}
@@ -403,25 +414,30 @@ export default function IntervalTimer() {
           editing.id
             ? async () => {
                 if (!confirm(`Delete “${editing.name}”?`)) return;
-                await api.deleteTimer(editing.id);
+                store.deleteTimer(editing.id);
                 setEditing(null);
                 refresh();
               }
             : null
         }
         onSave={async (t) => {
-          await api.saveTimer(t);
+          store.saveTimer(t);
           setEditing(null);
           refresh();
         }}
       />
+      </Shell>
     );
   }
 
   return (
+    <Shell>
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xl font-bold text-neutral-50">Interval Timer</h2>
+        <h1 className="flex items-center gap-2.5 text-2xl font-black tracking-tight text-neutral-50">
+          <img src="/icon.svg" alt="" className="h-9 w-9 rounded-xl" />
+          Intervals
+        </h1>
         <div className="flex gap-2">
           <button className="btn-secondary" onClick={() => setImportText('')}>
             ⤓ Import
@@ -482,7 +498,7 @@ export default function IntervalTimer() {
       {createPortal(
         <>
       {toast && (
-        <div className="fixed bottom-24 left-1/2 z-40 -translate-x-1/2 rounded-full bg-neutral-100 px-4 py-2 text-sm font-semibold text-neutral-900 shadow-lg">
+        <div className="fixed bottom-8 left-1/2 z-40 -translate-x-1/2 rounded-full bg-neutral-100 px-4 py-2 text-sm font-semibold text-neutral-900 shadow-lg">
           {toast}
         </div>
       )}
@@ -494,5 +510,6 @@ export default function IntervalTimer() {
         document.body
       )}
     </div>
+    </Shell>
   );
 }

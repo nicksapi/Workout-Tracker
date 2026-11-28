@@ -279,7 +279,7 @@ export function serializeTimer(timer) {
 }
 
 export function shareLink(timer) {
-  return `${window.location.origin}/timer?import=${encodeURIComponent(serializeTimer(timer))}`;
+  return `${window.location.origin}/?import=${encodeURIComponent(serializeTimer(timer))}`;
 }
 
 export function totalSeconds(timer) {
@@ -354,5 +354,5 @@ Rules:
 - Intervals are colored by label: words like rest/recover/walk/easy = rest, warm = warm-up, cool = cool-down, anything else = work. Force a type by adding [work], [rest], [warmup] or [cooldown] at the end of a line.
 
 After the code block, also give me this link with the block's text URL-encoded after "import=" so I can tap to load it:
-${window.location.origin}/timer?import=`;
+${window.location.origin}/?import=`;
 }

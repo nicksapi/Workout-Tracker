@@ -9,18 +9,16 @@ export default function Settings() {
   const fileInputRef = useRef(null);
 
   async function refreshStats() {
-    const [exercises, workouts, templates, timers] = await Promise.all([
+    const [exercises, workouts, templates] = await Promise.all([
       api.listExercises(),
       api.listWorkouts({ limit: 1000 }),
       api.listTemplates(),
-      api.listTimers(),
     ]);
     setStats({
       exercises: exercises.length,
       custom: exercises.filter((e) => e.is_custom).length,
       workouts: workouts.length,
       templates: templates.length,
-      timers: timers.length,
     });
   }
 
@@ -80,7 +78,6 @@ export default function Settings() {
             <li>{stats.exercises} exercises ({stats.custom} custom)</li>
             <li>{stats.workouts} workouts logged</li>
             <li>{stats.templates} templates</li>
-            <li>{stats.timers} interval timers</li>
           </ul>
         )}
       </div>
