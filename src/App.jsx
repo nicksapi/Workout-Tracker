@@ -4,9 +4,11 @@ import WorkoutHistory from './components/WorkoutHistory.jsx';
 import ExerciseLibrary from './components/ExerciseLibrary.jsx';
 import MuscleCoverage from './components/MuscleCoverage.jsx';
 import Settings from './components/Settings.jsx';
+import IntervalTimer from './components/IntervalTimer.jsx';
 
 const TABS = [
   { to: '/', label: 'Log', icon: '🏋️', end: true },
+  { to: '/timer', label: 'Timer', icon: '⏱️' },
   { to: '/history', label: 'History', icon: '📈' },
   { to: '/exercises', label: 'Exercises', icon: '📚' },
   { to: '/coverage', label: 'Coverage', icon: '🧍' },
@@ -28,6 +30,7 @@ export default function App() {
       <main className="flex-1 px-4 pb-24 pt-4">
         <Routes>
           <Route path="/" element={<WorkoutLogger />} />
+          <Route path="/timer" element={<IntervalTimer />} />
           <Route path="/history" element={<WorkoutHistory />} />
           <Route path="/exercises" element={<ExerciseLibrary />} />
           <Route path="/coverage" element={<MuscleCoverage />} />

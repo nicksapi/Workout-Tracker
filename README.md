@@ -17,6 +17,12 @@ browser's IndexedDB storage, on your device.
 - **Muscle Coverage** — a front/back body map shaded by how much volume
   you've hit per muscle group over the last 7 or 30 days, with a percentage
   breakdown legend.
+- **Interval Timer** — HIIT / running interval timers with huge, color-coded
+  countdown digits (red = work, green = rest, yellow = warm-up, blue =
+  cool-down), beeps for the last 3 seconds, spoken cues ("Round 3. Sprint"),
+  vibration, and the screen kept awake while it runs. Build timers with
+  repeat blocks in the editor, or import them from text (see below). Comes
+  with Tabata, HIIT 40/20, Run/Walk, Sprint Intervals and EMOM presets.
 - **Backup/restore** — export everything to a JSON file and import it again
   (e.g. when moving to a new phone) from the Settings tab.
 
@@ -35,6 +41,43 @@ address bar — like any other app. It works offline after the first load.
 nothing syncs automatically. If you switch phones, use **Settings → Export
 backup** on the old device and **Settings → Import backup** on the new one
 to carry your history over.
+
+## Interval timers from Claude
+
+Timers can be imported from a simple text format that Claude (or you) can
+write:
+
+```
+# Hill Repeats
+Warm-up jog 10:00
+6x
+  Hill sprint 45s
+  Walk down 1:30
+Cool-down 5:00
+```
+
+- `# Name` sets the name. Each interval is a label and a time: `45s`,
+  `1:30`, `2m`, `1m30s`.
+- `6x` repeats the indented lines under it. Inline works too:
+  `8x Sprint 20s, Rest 10s`.
+- Color/type comes from the label (rest/recover/walk/easy → rest, warm →
+  warm-up, cool → cool-down, anything else → work). To set it explicitly,
+  add `[work]`, `[rest]`, `[warmup]` or `[cooldown]` to the line.
+- JSON works too: `{"name": "...", "blocks": [{"repeat": 8, "intervals":
+  [{"label": "Sprint", "seconds": 20, "kind": "work"}]}]}`.
+
+**Workflow:** Timer tab → **Import** → **Copy instructions for Claude**.
+Paste those into a Claude chat, or save them in a Claude Project or your
+Claude memory once so you don't have to paste them every time. Then ask
+something like "give me a 25-minute HIIT session". Copy Claude's reply →
+**Import** → **📋 Paste** → **Save & start**.
+
+Links in the form `https://<your-app>/timer?import=<url-encoded text>` open
+the import screen prefilled. Note: on iPhone, a home-screen app keeps its
+data separately from Safari, so a link opened in Safari saves to Safari's
+copy. Use copy/paste to import into the installed app. Each timer's **Share**
+button copies its text and a link, so you can send it back to Claude to
+tweak.
 
 ## Run / deploy it
 
@@ -66,6 +109,8 @@ Everything lives in IndexedDB (see `src/lib/db.js`), in three object stores:
   needed for a single-user local app.
 - `templates` — a reusable named workout, with its own embedded exercises
   list (target sets/reps/weight).
+- `timers` — interval timers: `{ name, blocks: [{ repeat, intervals: [{
+  label, seconds, kind }] }] }` (see `src/lib/intervals.js`).
 
 `src/lib/api.js` is the data-access layer the UI calls — same shape
 regardless of what's backing it, so the components don't know or care that

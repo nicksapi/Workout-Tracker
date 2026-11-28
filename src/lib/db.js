@@ -1,15 +1,16 @@
 import { openDB } from 'idb';
 import { SEED_EXERCISES } from './seedExercises.js';
+import { PRESETS } from './intervals.js';
 
 const DB_NAME = 'workout-tracker';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 let dbPromise;
 
 export function getDB() {
   if (!dbPromise) {
     dbPromise = openDB(DB_NAME, DB_VERSION, {
-      upgrade(db, oldVersion) {
+      upgrade(db, oldVersion, _newVersion, tx) {
         if (oldVersion < 1) {
           const exercises = db.createObjectStore('exercises', { keyPath: 'id', autoIncrement: true });
           exercises.createIndex('name', 'name', { unique: true });
@@ -26,6 +27,15 @@ export function getDB() {
         if (oldVersion < 2) {
           // Routine guidance was removed — drop the now-unused store.
           if (db.objectStoreNames.contains('routines')) db.deleteObjectStore('routines');
+        }
+        if (oldVersion < 3) {
+          // Interval timers, seeded once with a few presets (users can delete them).
+          db.createObjectStore('timers', { keyPath: 'id', autoIncrement: true });
+          const store = tx.objectStore('timers');
+          const base = Date.now();
+          PRESETS.forEach((preset, i) => {
+            store.add({ ...preset, created_at: new Date(base - i * 1000).toISOString() });
+          });
         }
       },
     }).then(async (db) => {
