@@ -3,7 +3,8 @@
 // where the browser doesn't support it.
 
 const PREFS_KEY = 'workout-tracker:timer-prefs';
-const DEFAULT_PREFS = { sound: true, voice: true, vibrate: true };
+// Voice is off by default: on iPhone, spoken cues pause music apps.
+const DEFAULT_PREFS = { sound: true, voice: false, vibrate: true };
 
 export function loadPrefs() {
   try {
@@ -41,36 +42,52 @@ function mixWithOtherAudio() {
 
 mixWithOtherAudio();
 
-/** Must be called from a tap/click handler so iOS lets audio + speech play. */
-export function unlockAudio() {
+/**
+ * Prepare audio for a timer run. Must be called from a tap/click handler so
+ * iOS allows it. Only touches what's switched on: with beeps off no audio
+ * context is created, and with voice off speech is never used, so the app
+ * leaves Spotify/other audio completely alone.
+ */
+export function unlockAudio({ sound = true, voice = false } = {}) {
+  if (sound) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        mixWithOtherAudio(); // must be set before audio starts
+        if (!ctx || ctx.state === 'closed') ctx = new AC();
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  if (voice) {
+    try {
+      // An empty utterance inside the tap lets later announcements play on iOS.
+      if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+/** Fully let go of audio so other apps can play freely. */
+export function releaseAudio() {
   try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    mixWithOtherAudio(); // must be set before audio starts
-    if (!ctx) ctx = new AC();
-    if (ctx.state === 'suspended') ctx.resume();
-    // A silent blip fully unlocks output on iOS.
-    const buf = ctx.createBuffer(1, 1, 22050);
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.connect(ctx.destination);
-    src.start(0);
+    window.speechSynthesis?.cancel();
   } catch {
     /* ignore */
   }
-  try {
-    if ('speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(' ');
-      u.volume = 0;
-      window.speechSynthesis.speak(u);
-    }
-  } catch {
-    /* ignore */
+  if (ctx) {
+    const c = ctx;
+    ctx = null;
+    // Let the last beep finish before closing.
+    setTimeout(() => c.close().catch(() => {}), 1200);
   }
 }
 
 function tone(freq, duration, when = 0, volume = 0.6) {
-  if (!ctx) return;
+  if (!ctx || ctx.state === 'closed') return;
   if (ctx.state === 'suspended') ctx.resume();
   const t = ctx.currentTime + when;
   const osc = ctx.createOscillator();
