@@ -23,11 +23,30 @@ export function savePrefs(prefs) {
 
 let ctx = null;
 
+/**
+ * Ask the browser to mix our beeps with whatever else is playing (Spotify,
+ * podcasts) instead of taking over the audio and pausing it. Uses the Audio
+ * Session API (Safari/iOS 16.4+). Elsewhere this is a no-op, and on Android
+ * Web Audio beeps already don't pause other apps' audio.
+ */
+function mixWithOtherAudio() {
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'ambient') {
+      navigator.audioSession.type = 'ambient';
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
+mixWithOtherAudio();
+
 /** Must be called from a tap/click handler so iOS lets audio + speech play. */
 export function unlockAudio() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
+    mixWithOtherAudio(); // must be set before audio starts
     if (!ctx) ctx = new AC();
     if (ctx.state === 'suspended') ctx.resume();
     // A silent blip fully unlocks output on iOS.
