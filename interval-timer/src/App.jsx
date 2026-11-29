@@ -12,7 +12,7 @@ import {
   summarize,
   totalSeconds,
 } from './lib/intervals.js';
-import { unlockAudio } from './lib/timerCues.js';
+import { loadPrefs, unlockAudio } from './lib/timerCues.js';
 import TimerRunner from './components/TimerRunner.jsx';
 
 const CARD_GRADIENTS = [
@@ -80,7 +80,7 @@ function ImportSheet({ initialText = '', onClose, onSave }) {
   }
 
   async function save(start) {
-    if (start) unlockAudio(); // must run inside the tap for iOS audio
+    if (start) unlockAudio(loadPrefs()); // must run inside the tap for iOS audio
     setSaving(true);
     try {
       await onSave(timer, start);
@@ -386,7 +386,7 @@ export default function App() {
   }
 
   function start(timer) {
-    unlockAudio(); // needs to happen inside the tap for iOS
+    unlockAudio(loadPrefs()); // needs to happen inside the tap for iOS
     if (timer.id) store.markTimerUsed(timer.id);
     setRunning(timer);
   }
@@ -492,7 +492,8 @@ export default function App() {
       </div>
 
       <p className="px-2 text-center text-xs text-neutral-500">
-        Tip: turn your ringer on (iPhone) so you hear the beeps. The screen stays awake while a timer runs.
+        Beeps play over your music (iPhone: ringer must be on). Voice cues 🗣️ are off by default because on
+        iPhone they pause Spotify. The screen stays awake while a timer runs.
       </p>
 
       {createPortal(

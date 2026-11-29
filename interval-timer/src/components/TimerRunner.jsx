@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KINDS, buildSteps, formatClock, formatDuration } from '../lib/intervals.js';
-import { cues, keepScreenOn, loadPrefs, savePrefs, speak, vibrate } from '../lib/timerCues.js';
+import { cues, keepScreenOn, loadPrefs, releaseAudio, savePrefs, speak, unlockAudio, vibrate } from '../lib/timerCues.js';
 
 function IconButton({ onClick, label, children, className = '' }) {
   return (
@@ -96,6 +96,9 @@ export default function TimerRunner({ timer, onClose }) {
     },
     [steps, announce]
   );
+
+  // Release the audio channel when the timer screen closes so music apps can play.
+  useEffect(() => releaseAudio, []);
 
   // Speak "Get ready" on open.
   useEffect(() => {
@@ -201,7 +204,6 @@ export default function TimerRunner({ timer, onClose }) {
   function close() {
     const midWorkout = !done && (index > 0 || remainingMs < steps[0].seconds * 1000 - 1000);
     if (midWorkout && !confirm('End this workout?')) return;
-    window.speechSynthesis?.cancel();
     onClose();
   }
 
@@ -209,6 +211,9 @@ export default function TimerRunner({ timer, onClose }) {
     const updated = { ...prefs, [key]: !prefs[key] };
     setPrefs(updated);
     savePrefs(updated);
+    if (key === 'voice' && !updated.voice) window.speechSynthesis?.cancel();
+    if (key === 'sound' && !updated.sound) releaseAudio();
+    if (updated[key]) unlockAudio({ [key]: true, ...(key === 'voice' ? { sound: false } : {}) });
   }
 
   const step = steps[index];
