@@ -12,6 +12,7 @@ CATS = {'openings-white': 'opening', 'openings-black': 'opening', 'openings-your
 CDIR = os.path.join(HERE, '..', '.cache'); os.makedirs(CDIR, exist_ok=True)
 OUT = os.path.join(HERE, '..', 'public', 'data'); os.makedirs(OUT, exist_ok=True)
 pool = Pool()
+PLANS = load_plans()
 ALT, OK = 2.5, 6.0      # win% lost: up to ALT is "also great", up to OK is "playable", beyond is a mistake
 LENGTH = dict(opening=9, transform=9, defense=8, endgame=8)   # how many moves the main line is carried to
 BRANCH = 4              # how many moves a line lasts once the player picks a strong alternative
@@ -99,6 +100,9 @@ def node(b, line, left, main_line, prev, took):
                 b.pop()
             b.pop()
         if not o['n']: del o['n']
+    if not main_line and 'n' not in o:                               # the plans once a side line is over
+        a = b.copy(stack=False); a.push(mm)
+        if not a.is_game_over(): x = brief(a, 'w' if me else 'b'); o['e'] = ['White ' + x[1], 'Black ' + x[2]]
     o['m'] = ';'.join(','.join(map(str, m)).rstrip(',') for m in moves)
     return o
 
@@ -113,6 +117,7 @@ def puzzle(a):
     auto = brief(b, e['side'])
     d['intro'] = e['intro'] or auto[0]
     d['aims'] = [('White wants to ' + e['white'] + '.') if e['white'] else 'White ' + auto[1], ('Black wants to ' + e['black'] + '.') if e['black'] else 'Black ' + auto[2]]
+    d['op'], d['big'], d['next'] = (lambda x: (x[:2], x[2], x[3]))(PLANS.get(e['title'], ['', '', '', '']))
     d['tree'] = node(b, rest, max(LENGTH[cat], (len(rest) + 1) // 2), True, prev, took)
     n, x = 0, d['tree']
     while x:

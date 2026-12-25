@@ -1,0 +1,287 @@
+fantasy | Fantasy Variation (3.f3) | Caro-Kann Defense
+White gives up some king safety for a full pawn centre and, after the trade on e4, an open f-file pointing at f7. White wants open lines and quick development before Black is settled. Black wants to break up the d4 and e4 pawns with ...e5 and pieces, because once they fall White's loosened kingside is just a weakness.
+
+fantasyclosed | Fantasy Variation (3.f3) | Caro-Kann Defense, French-style with ...e6
+The centre stays closed, so plans matter more than single moves. White keeps the e4 and d4 pawns, castles long and pushes the kingside pawns. Black gets rid of the passive light bishop with ...b6 and ...Ba6, then opens the c-file with ...c5.
+
+fantasye5 | Fantasy Variation (3.f3) | Caro-Kann Defense, ...e5 counterattack
+Black gives up a pawn to use the hole that f3 leaves around White's king. White's long-term trumps are the extra pawn and later the bishop pair, so White is happy to lose the right to castle as long as pieces come out with tempo. Black must make threats quickly or simply be a pawn down.
+
+fantasyg6 | Fantasy Variation (3.f3) | Caro-Kann Defense, Gurgenidze setup with ...g6
+White has all the space and a solid chain on dark squares. The long-term idea is to shut the g7 bishop out and then attack the king it was meant to protect. Black has to undermine the chain with ...c5 or ...f6 before White's pieces are ready.
+
+fantasynf6 | Fantasy Variation (3.f3) | Caro-Kann Defense, ...Nf6 lines
+The game turns into an Advance French where Black has lost time with the knight. White owns the kingside space and plays there. Black's counterplay is on the queenside and against d4, usually with ...c5 and pawn pushes.
+
+scandiqa5 | King's pawn opening (1.e4) | Scandinavian Defense, main line with ...Qa5
+Black accepts losing a little time with the queen in return for a sturdy pawn shape: ...c6, ...e6 and the light bishop outside the chain. White has more space and faster development and must use them before Black is comfortable. If the pieces get traded off quietly, Black has no problems at all.
+
+scandiqd6 | King's pawn opening (1.e4) | Scandinavian Defense, ...Qd6
+On d6 the queen keeps an eye on the centre but can be hit again by bishops and knights. White wants to win time off her and hold more space with d4. Black wants ...c6 or ...a6, a developed light bishop and a solid shape before White's lead tells.
+
+scandiqd8 | King's pawn opening (1.e4) | Scandinavian Defense, ...Qd8
+Black has gone back to a safe square and is simply behind in development. White has two extra moves and the bigger centre, and should use them to get active pieces, not to rush an attack. Black plans ...c6 and ...e6 and hopes solid is enough.
+
+scandinf6 | King's pawn opening (1.e4) | Scandinavian Defense, Modern with ...Nf6
+Black takes back on d5 with a knight and lets White have a broad pawn centre to shoot at. White wants to push the knight around, develop behind the pawns and keep the space. Black will fianchetto and strike with ...c5, ...e5 or ...Bg4 to show the pawns are a target.
+
+scandiport | King's pawn opening (1.e4) | Scandinavian Defense, Portuguese Gambit
+Black leaves the d5 pawn and plays for speed. White keeps the pawn as long as it does not cost too much time, and uses it to gain space. Black needs open files and quick threats, so every calm developing move helps White.
+
+scandiice | King's pawn opening (1.e4) | Scandinavian Defense, Icelandic Gambit
+Black opens the e-file while White's king is still in the middle. White is a pawn up in theory, but king safety comes first and giving the pawn back is fine. Black lives on active bishops and pressure down the e-file.
+
+scandiqe5 | King's pawn opening (1.e4) | Scandinavian Defense, ...Qe5+
+Black's queen has moved twice before any other piece, and she will be chased again. White wants to block, castle and gain time on the queen while grabbing the centre. Black hopes to castle long quickly and use the d-file.
+
+scandie5 | King's pawn opening, pushed to e5 | Scandinavian Defense, 2.e5
+The centre is locked like in a French, with one big difference: Black's light bishop is not stuck behind the pawns. White's space is on the kingside. Black attacks the base of the chain on d4 with ...c5 and ...Nc6, and usually has the easier plan.
+
+fradv | Advance Variation (3.e5) | French Defense
+The pawn chains decide the plans. White's e5 pawn gives space on the kingside, so White defends d4 and later plays there. Black attacks d4 with ...c5, ...Nc6 and ...Qb6, and tries to find a job for the light bishop, which is stuck behind e6 and d5.
+
+frmb | Advance Variation, Milner-Barry Gambit | French Defense
+White treats the d4 pawn as a price for time. The black queen ends up in the middle of the board where every developing move can hit her. Black has an extra central pawn and will be better in the long run if the king gets safe.
+
+frwin | Winawer: 3.Nc3 with e5 and a3 | French Defense, Winawer Variation (...Bb4)
+Black gives up the dark-squared bishop to break White's queenside pawns. That leaves the dark squares around Black's king weak, so White looks to the kingside. Black counterattacks on c3, d4 and e5 and often castles long.
+
+frstein | Classical French, Steinitz (4.e5) | French Defense, Classical (...Nf6)
+White builds a wedge with e5 and f4 and wants to keep a piece on d4 in front of it. With the wedge in place the kingside belongs to White. Black breaks with ...c5, trades pieces on d4 and then looks for play on the c-file and with ...f6.
+
+frrub | Classical French (3.Nc3) | French Defense, Rubinstein (...dxe4)
+Black gives up the centre early to get rid of tension and develop easily. White keeps more space and freer pieces and will aim them at the kingside. Black will free the position with ...c5 and get the light bishop to b7 or d7.
+
+fnscotch | Four Knights, Scotch Variation (4.d4) | Four Knights Defense
+The centre opens early and most minor pieces will be traded. Black gets the half-open b-file and active bishops but a split pawn shape with c6 and d5. White has the healthier pawns and wants to press them, while Black wants activity before that matters.
+
+fnspan | Four Knights, Spanish Variation (4.Bb5) | Four Knights Defense
+Nothing is forced and both sides copy each other for a while. White gives up some pawn structure for the bishop pair and hopes to open the centre with d4 later. Black keeps the centre closed and uses the knights against White's doubled c-pawns.
+
+fnfork | Four Knights, Italian Variation (4.Bc4) | Four Knights Defense
+White has put the bishop on its most active square while the e4 pawn is thinly protected. Both sides are fighting for the d5 and e4 squares. Whoever ends up with the pawn centre and the bishops has the easier game, so central tactics come before quiet development here.
+
+fnrub | Four Knights, Spanish Variation (4.Bb5) | Four Knights Defense, Rubinstein (...Nd4)
+Black refuses to defend passively and breaks the symmetry. A pawn may be given for fast development and open lines for the bishops. White has to decide between holding an extra pawn with slightly awkward pieces and simplifying to an equal game.
+
+fnglek | Four Knights, Glek System (4.g3) | Four Knights Defense
+White plays for the long diagonal instead of a quick fight in the centre. If the centre stays closed, White castles and slowly expands on the kingside with h3, f4 or g4. Black should use the slower pace to open or claim the centre.
+
+three | Three Knights Opening | Three Knights with ...Bc5
+Black put the bishop on an active square where a pawn fork can hit it. White wants to use that to build a big pawn centre with d4 and e4. Black needs quick piece play against the centre, because in a quiet game White just has more space.
+
+halloween | Four Knights, Halloween Gambit (4.Nxe5) | Four Knights Defense
+White gives a whole knight for a rolling pawn centre and some tempo moves. It only works if Black gets pushed around and panics. Black wants to give ground, return some material if needed, and reach a position where the extra piece decides.
+
+belgrade | Four Knights, Belgrade Gambit (5.Nd5) | Four Knights Defense
+White leaves the e4 pawn hanging to get a dominant knight and open lines. The gambit relies on Black grabbing too much. Black is at least equal by developing, trading the d5 knight and keeping the king safe.
+
+qgdex | Queen's Gambit, Exchange Variation | Queen's Gambit Declined
+The pawns are fixed in the Carlsbad structure: White has the half-open c-file, Black the half-open e-file. White plays either the minority attack with b4-b5 to create a weak c6 pawn, or f3 and e4 in the centre. Black uses the e4 square, trades pieces and looks at the kingside.
+
+qgdorth | Queen's Gambit (2.c4) with Bg5 | Queen's Gambit Declined, Orthodox
+White has a small space edge and pressure on d5. Black is solid but a little cramped, and the c8 bishop is the problem piece. White tries to keep the pressure without letting Black free the game with ...c5 or ...e5.
+
+qgdtart | Queen's Gambit (2.c4) with Bg5 | Queen's Gambit Declined, Tartakower setup
+Black's plan is to swap off the pieces that White uses for pressure and then free the game with ...c5. That often leaves hanging pawns on c5 and d5, which control space but need protection. White will try to blockade and attack those pawns.
+
+qgdlasker | Queen's Gambit (2.c4) with Bg5 | Queen's Gambit Declined, Lasker Defense
+Black is a bit cramped, and the cure for a cramped position is trading pieces. After the swaps White still has slightly more space. Black needs one freeing pawn break and a good square for the c8 bishop, and then the game is level.
+
+qgdbf4 | Queen's Gambit with Bf4 | Queen's Gambit Declined
+White develops the bishop to an active diagonal and hopes for a quiet space edge. Because the bishop has left the queenside, b2 and c3 are softer than usual. Black wants to open the centre before White has castled, even if it costs an isolated d-pawn.
+
+catalan | Catalan Opening (d4, c4 and g3) | Queen's Gambit Declined
+The whole game turns around White's bishop on the long diagonal, which presses on d5 and b7. White is ready to give a pawn for a while to open that line. Black needs a way to oppose the bishop and to get ...c5 in, and then has a comfortable game.
+
+slav | Queen's Gambit (2.c4) | Slav Defense
+Black supports d5 with the c-pawn so that the light bishop can come out. White gets the bigger centre and will aim for e3-e4. Black's pieces are active for now, especially on b4 and f5, and they try to hold e4 back.
+
+qga | Queen's Gambit (2.c4) | Queen's Gambit Accepted
+Black takes the pawn not to keep it but to gain time while White wins it back. White gets the centre and active bishops. Black must hit the centre with ...e5 or ...c5 soon, otherwise White just has more space.
+
+qgaiqp | Queen's Gambit (2.c4) | Queen's Gambit Accepted, classical line
+White has an isolated pawn on d4. It gives space, open files and good squares for the pieces, but it becomes weak once pieces are traded. So White needs action in the middlegame, and Black wants to block d5, swap pieces and win the ending.
+
+dragon | Open Sicilian, Yugoslav Attack | Sicilian Defense, Dragon Variation
+Opposite-side castling means a race. White opens the h-file with h4-h5 and wants to trade the g7 bishop, which holds Black's king together. Black attacks along the c-file and the long diagonal, and giving up the exchange on c3 is often good.
+
+najeng | Open Sicilian, English Attack (Be3 and f3) | Sicilian Defense, Najdorf Variation
+White castles long and pushes the g-pawn to chase the f6 knight, because that knight guards the hole on d5. Black accepts the hole in exchange for a firm centre and quick queenside play with ...b5. Whoever controls d5 at the right moment is usually better.
+
+najbe2 | Open Sicilian (6.Be2) | Sicilian Defense, Najdorf Variation
+White castles short and plays a positional game for the d5 square. Black takes space with the e-pawn and accepts a backward d-pawn. The long-term question is whether Black can play ...d5; if it works, Black is at least equal.
+
+najbg5 | Open Sicilian (6.Bg5) | Sicilian Defense, Najdorf Variation
+This is the sharpest Najdorf. White castles long, pushes f4 and g4, and wants to open lines in front of the black king. Black's counterplay comes from the c-file, ...b5-b4 and hitting e4, so time matters more than pawns.
+
+najbc4 | Open Sicilian, Fischer Attack (6.Bc4) | Sicilian Defense, Najdorf Variation
+White aims the bishop at e6 and f7 and wants f4-f5 or e5 to open lines for it. Black shuts the diagonal with a pawn on e6 and gains time on the bishop with the b-pawn. If the e6 point holds, Black's queenside play and pressure on e4 take over.
+
+maroczy | Maroczy Bind (c4 and e4) | Sicilian Defense, Accelerated Dragon
+White's pawns on c4 and e4 clamp the d5 square, so Black has no easy pawn break. White's plan is slow: keep pieces on, take space and only open the game when ready. Black wants trades and then ...b5 or ...a5 to loosen the bind.
+
+alapin | Alapin Variation (2.c3) | Sicilian Defense
+White prepares d4 so that a pawn can recapture there, and avoids the open Sicilian. Often White ends up with an isolated d-pawn and active pieces. Black hits e4 at once, trades pieces and later plays against d4.
+
+sveshnikov | Open Sicilian | Sicilian Defense, Sveshnikov Variation
+Black accepts a permanent hole on d5 and a backward d-pawn. In return Black gets space, the bishop pair and active play with ...f5. White wants a knight that stays on d5 for good, and opens the queenside with a4.
+
+taimanov | Open Sicilian | Sicilian Defense, Taimanov Variation
+Black keeps the centre pawns flexible and develops around the queen on c7. White usually castles long and starts the g-pawn. Black pressures c3 and e4 and looks for the freeing ...d5, which hurts most when White is busy on the wing.
+
+morra | Smith-Morra Gambit | Sicilian Defense
+White gives a pawn for quick development and the open c- and d-files. The bishop on c4 and the push e5 are the main weapons. Black is fine with the extra pawn if the king gets castled and the d6 and e6 points hold.
+
+grandprix | Grand Prix Attack (Nc3 and f4) | Sicilian Defense
+White plays directly for the king: Bc4 or Bb5, f4-f5 and the queen to h4. The centre is not very firm behind all that. Black fianchettoes, watches the f5 and e6 squares and strikes in the centre with ...d5, which is the best answer to an early wing attack.
+
+closed | Closed Sicilian (Nc3 and g3) | Sicilian Defense
+White keeps the centre closed and builds slowly on the kingside with Be3, Qd2 and f4. Black has the queenside and the d4 square. It is a race of plans, but a slow one, so good squares matter more than single tempi.
+
+rossolimo | Rossolimo Attack (3.Bb5) | Sicilian Defense
+White is ready to give the bishop for the c6 knight to double Black's pawns and keep the game closed. In return Black gets the bishop pair and firm control of d4. White will look for a slow squeeze and the a4 or b4 breaks, Black for open lines.
+
+moscow | Moscow Variation (3.Bb5+) | Sicilian Defense
+White trades light-squared bishops and avoids sharp theory. White gets a pawn centre with c3 and d4. Black has lost the piece that is often passive anyway, so a French-like structure with ...d5 suits Black well.
+
+bowdler | Bowdler Attack (2.Bc4) | Sicilian Defense
+White points at f7 before Black has weakened anything. The bishop is easily shut out by a pawn on e6, and then a pawn on d5 gains time on it. White's best plan is quiet development. Black wants the centre pawns and quick castling.
+
+opensic | Open Sicilian | Sicilian Defense, Classical setup (...Nc6 and ...Nf6)
+White trades a centre pawn for a wing pawn and gets space and faster development. Black gets two centre pawns against one and the half-open c-file. If Black ever plays ...d5 without a problem, the opening has been a success.
+
+classical | Open Sicilian | Sicilian Defense, Classical Variation
+Black develops both knights first and keeps the pawn shape flexible. White tries to disturb that with an early bishop move and often castles long. Black holds the centre with ...e6 and plays on the c-file and with ...b5.
+
+italian | Italian Game (3.Bc4) | Italian, Giuoco Piano setup
+A slow manoeuvring game with all the pieces on. White prepares d4 with c3 and moves the b1 knight round to the kingside. Black mirrors much of it and waits for a good moment for ...d5. Nobody should hurry, because the side that opens the centre too early usually suffers.
+
+twoknights | Italian Game (3.Bc4) with Ng5 | Two Knights Defense
+White breaks the rule about moving a piece twice in order to attack f7 at once. Black can answer by giving a pawn for the initiative and quick development. White's extra pawn is small, and Black's open lines are real, so activity is the main thing.
+
+friedliver | Italian Game, Fried Liver Attack | Two Knights Defense
+White gave a knight to pull the king into the centre, with the pinned d5 knight as the target. White needs quick threats before Black is organised. Black is a piece up and wants to support d5, trade queens or pieces and walk the king to safety.
+
+traxler | Italian Game (3.Bc4) with Ng5 | Two Knights Defense, Traxler Counterattack
+Both sides attack the weakest square next to the enemy king. Black gives up material for a direct attack on f2. White should win material, move the king to a safe square and then come back with the pieces.
+
+evans | Italian Game, Evans Gambit (4.b4) | Italian, Giuoco Piano
+White gives a wing pawn to win time and build a big centre with c3 and d4. The pressure goes against f7 along the b3 and c4 squares. Black is happy to give the pawn back if it means getting castled with a healthy position.
+
+ruy | Ruy Lopez (3.Bb5) | Ruy Lopez, Closed Defense
+White keeps long-term pressure on e5 and prepares the centre with c3 and d4. Black gains queenside space, holds e5 and looks for ...c5 or ...d5. The tension can last many moves, and the side that knows its regrouping plan does better.
+
+fishing | Ruy Lopez (3.Bb5) | Berlin Defense, Fishing Pole Trap
+Black offers a knight on g4 so that the h-file opens against the castled king. The rest of Black's army is asleep. White should leave the bait and open the centre, where Black's king still stands.
+
+petrov | King's knight opening (2.Nf3) | Petrov Defense
+Black answers the attack on e5 with one on e4. The pawns get traded and the game becomes symmetrical, with a black knight on e4. White uses the extra move to put pressure on that knight with c4 and Re1. Black tries to keep it there or trade it.
+
+stafford | King's knight opening (2.Nf3) | Petrov Defense, Stafford Gambit
+Black has given a pawn for open lines and a set of traps around f2 and g4. There is no lasting compensation. White should close the diagonals, develop behind a small centre and slowly use the extra pawn.
+
+philidor | King's knight opening with 3.d4 | Philidor Defense
+Black holds the centre with a modest pawn on d6 and a slightly passive bishop on e7. White has more space and can choose which side to castle on. Black looks for trades and for ...d5 or ...c5 to get some air.
+
+pirc | Austrian Attack (4.f4) | Pirc Defense
+White takes the whole centre with three pawns and wants to push e5 or f5. Black lets that happen in order to attack the centre with ...e5 or ...c5 and the g7 bishop. If the centre stands, White gets a kingside attack; if it falls apart, Black takes over.
+
+alekhine | King's pawn opening (1.e4) | Alekhine Defense
+Black tempts the white pawns forward with the knight and then attacks them. White has real space, and it is worth keeping, but every further pawn push needs a reason. Black wants to trade pieces and hit d4 and e5.
+
+mieses | Scotch Game (3.d4) | Scotch, Mieses Variation
+White gets a space-gaining pawn on e5 and Black gets quick play against it. Both queens stand on the e-file for a while, which blocks the bishops. Black wants to break the e5 pawn or open lines before White untangles.
+
+scotchgambit | Scotch Gambit (4.Bc4) | Scotch, Two Knights setup
+White prefers quick development over taking back on d4. The push to e5 tries to drive the f6 knight away and open lines at f7. Black needs a central counter-blow, and with that in place the centre and the bishops are at least equal.
+
+vienna | Vienna Gambit (3.f4) | Vienna Game, Falkbeer Defense
+White wants the f-file and a pawn on e5. The move f4 also weakens White's own king. Black strikes back in the centre and plants a knight on e4, which gives active play for both sides.
+
+kg | King's Gambit (2.f4) | King's Gambit Accepted
+White gives a pawn for the f-file and a centre of e4 and d4. White's king is less safe than usual. Black can either hold the f4 pawn with pawn moves or give material back for quick development. Both are good, but mixing them is not.
+
+wayward | Wayward Queen Attack (2.Qh5) | King's pawn defense (1...e5)
+White brings out the queen to threaten a quick mate and the e5 pawn. Once the first threats are met, the queen is a target. Black gets free developing moves and good control of the centre.
+
+shilling | Italian Game (3.Bc4) | Blackburne Shilling Gambit (3...Nd4)
+Black leaves e5 unprotected and hopes White grabs it. The knight on d4 has moved twice and Black has nothing else out. White gets a lasting edge in the centre with simple moves.
+
+kidmdp | Classical Variation (Nf3 and Be2) | King's Indian Defense, Mar del Plata
+The centre is locked with White's pawns pointing at the queenside and Black's at the kingside. White opens the c-file with c5 and wins material there. Black pushes the f-, g- and h-pawns at the king. White's attack wins pawns, Black's attack gives mate, so Black should almost never stop to defend.
+
+kidclass | Classical Variation (Nf3 and Be2) | King's Indian Defense
+White has taken the full centre. Black allowed this on purpose and will fix it with a pawn on e5, so that the plans become clear: White on the queenside, Black on the kingside. If White closes the centre, a race starts.
+
+kidbay | Bayonet Attack (9.b4) | King's Indian Defense, Mar del Plata
+White skips all preparation and starts c5 at once. The centre is closed, so Black has to be just as direct on the kingside. The f4 and e6 squares decide a lot: Black wants a knight on f4, White one on e6.
+
+kidsam | Sämisch Variation (5.f3) | King's Indian Defense
+White supports e4 with a pawn, plans Be3 and Qd2, and often castles long and attacks with the h-pawn. The price is slow development and weak dark squares. Black should open the centre or the long diagonal with ...c5 or ...e5 before the attack starts.
+
+kidfour | Four Pawns Attack (5.f4) | King's Indian Defense
+White has the biggest centre in chess and little behind it. If it stays, Black gets crushed. Black must attack it from both sides with ...c5 and ...e6 so that lines open while White's king is in the middle.
+
+kidg3 | Fianchetto Variation (g3) | King's Indian Defense
+White's g2 bishop protects the king and stops Black's usual pawn storm. So the game is about squares, not mate. White has more space and the d5 square. Black gives up the centre with ...exd4 and presses on e4 and c4 with pieces.
+
+kidaver | Averbakh Variation (Be2 and Bg5) | King's Indian Defense
+The bishop on g5 makes Black's usual plan awkward. White keeps the option to castle on either side. Black changes direction and attacks the centre from the c-file side, which opens the long diagonal for the g7 bishop.
+
+kidpetr | Petrosian Variation (7.d5) | King's Indian Defense
+White closes the centre early and pins the f6 knight to slow down ...f5. Then White wants b4 and c5. Black first slows the queenside with a pawn on a5, gets out of the pin and only then starts the f-pawn.
+
+kidex | Exchange Variation (7.dxe5) | King's Indian Defense
+White takes the sting out of the game with a queen trade. White hopes to use d5, but Black has a matching square on d4 and White's c4 pawn has weakened it. With accurate play Black is equal and can even play for more in the ending.
+
+kidh3 | Makogonov Variation (5.h3) | King's Indian Defense
+White covers g4 and may even play g4 to stop Black's kingside attack. That makes White's own king less sure where to live. Black closes the centre with ...e5, holds the c5 square with ...a5 and still breaks with ...f5.
+
+kidlondon | London System | King's Indian Defense setup
+White has a safe pyramid of pawns and no big threats. The f4 bishop bites on d6 and is not very active. Black gets a free hand and should use it for a central break, otherwise White plays easy moves all day.
+
+kidh4 | Averbakh with an early h4 | King's Indian Defense
+White starts a wing attack before the pieces are out and with the king on e1. The classic answer to a wing attack is a break in the centre. If the e-file or c-file opens, White's king is the one in trouble.
+
+kia | King's Indian Attack (Nf3, g3 and Bg2) | Reversed King's Indian: the big centre
+White lets Black have the centre and plans to hit it with e4. It is a King's Indian with colours switched and one extra move for White. Black has space, and usually the queenside is where Black breaks through while White looks at the kingside.
+
+kiabf5 | King's Indian Attack (Nf3, g3 and Bg2) | London-style setup with ...d5 and ...Bf5
+Black builds a small solid centre and gets the light bishop out before closing the door with ...e6. White will push e4 with tempo at some point. Black needs a safe square for the bishop and then gains space on the queenside.
+
+kiafr | King's Indian Attack (d3 and g3) | Sicilian or French setup with ...e6 and ...c5
+When White pushes e5 the board splits. White's pieces head to the kingside with h4, Nf1-h2-g4 and Bf4. Black's pawns run on the queenside with ...b5 and ...a5. It is a pure race, and an open file on the queenside is worth more than defending moves.
+
+london | London System (2.Bf4) | Queen's pawn defense with ...d5
+White uses the same setup every game: a pawn triangle on c3, d4 and e3 with a knight aiming for e5. From there come f4 and an attack on h7. Black should question b2 and d4 early, trade the strong bishop and stay alert to the e5 knight.
+
+englund | Queen's pawn opening (1.d4) | Englund Gambit (1...e5)
+Black gives a pawn to set traps around b2 and f4. After correct play White is a healthy pawn up with a lead in development. White only has to avoid one or two cheap tactics.
+
+english | English Opening (1.c4) | Reversed Sicilian (1...e5)
+It is an Open Sicilian with colours switched. White gives Black the space and uses the g2 bishop and the half-open c-file on the queenside. Black has the freer game but must not overextend, because White has the extra move.
+
+modern | King's pawn opening with d4 | Modern Defense
+Black lets White take the centre and waits to attack it with ...c5, ...e5 or ...b5. White should build a firm centre and develop everything before starting an attack. Early lunges are what Black hopes for.
+
+moderne6 | King's pawn opening with d4 | Modern Defense, ...e6 and ...Ne7 setup
+Black hides behind small pawn moves and has no knight on f6, so the kingside dark squares and h5 are hard to cover. White owns the space and can attack directly. Black hopes that White opens the position too early.
+
+owen | King's pawn opening with d4 | Owen's Defense (1...b6)
+Black controls e4 from the side with a bishop and hopes the centre becomes a target. White has a perfect pawn centre and should support it with pieces, then push e5 when it gains time. Black will hit back with ...c5.
+
+owenf5 | King's pawn opening with d4 and Bd3 | Owen's Defense, Matovinsky Gambit (...f5)
+Black opens the long diagonal at the cost of the king's cover. Material may be lopsided for a while, but the black king is the main thing on the board. White needs forcing moves and quick development, not a careful defence.
+
+chigorin | Queen's Gambit (d4 and c4) | Chigorin Defense (...Nc6)
+Black develops quickly and is ready to trade bishops for knights. The cost is the centre, because the c-pawn cannot help. White accepts slightly loose pawns in return for a big mobile centre and the two bishops.
+
+baltic | Queen's Gambit (d4 and c4) | Baltic setup (...Bf5 against d4)
+Black solves the problem of the light bishop at once. The queenside is a little bare without it, so White looks at b7 and d5. If Black gets through the next few moves, the position is solid like a Slav.
+
+albin | Queen's Gambit (2.c4) | Albin Countergambit (2...e5)
+Black gives a pawn for a wedge on d4 that cramps White. The wedge is also a target. White should attack it with knights and return the extra pawn if that gives a free game. Black plays for quick castling long and an attack.
+
+budapest | Queen's Gambit setup (d4 and c4) | Budapest Gambit (2...e5)
+Black gets the pawn back most of the time and has easy development. White keeps more space, the d5 square and often the bishop pair. White plays on the queenside with a3 and b4 or c5, Black looks for piece play against the king.

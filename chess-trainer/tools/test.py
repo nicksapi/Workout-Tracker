@@ -33,6 +33,7 @@ for p in P:
         if b.san(chess.Move.from_uci(u)) != s: bad.append(p['title'] + ': lead-in mislabelled')
         b.push_uci(u)
     if not p.get('intro') or len(p.get('aims', [])) != 2: bad.append(p['title'] + ': no briefing')
+    if not p.get('big') or not p.get('next') or (p['cat'] != 'endgame' and not all(p['op'])): bad.append(p['title'] + ': content/plans.txt lacks the openings, the bigger picture or what comes next')
     if p['id'] not in T or T[p['id']][0] != p['part']: bad.append(p['title'] + ': tree missing'); continue
     n = T[p['id']][1]; walk(p, b, n, ''); k = 0
     while n:
@@ -41,6 +42,7 @@ for p in P:
         n = (n.get('n') or {}).get(m[0], [0, 0, None])[2]
     if k != p['n'] or k < 3: bad.append(f"{p['title']}: {k} moves, index says {p['n']}")
     lengths[k] += 1
+for t in load_plans().keys() - {p['title'] for p in P}: bad.append(t + ': in content/plans.txt but not a position')
 if len({p['id'] for p in P}) != len(P): bad.append('duplicate ids')
 print(len(P), 'positions,', nodes, 'decisions,', dict(st), dict(collections.Counter(p['cat'] for p in P)), 'line lengths', dict(sorted(lengths.items())))
 print('\n'.join(bad) or 'all good'); sys.exit(bool(bad))

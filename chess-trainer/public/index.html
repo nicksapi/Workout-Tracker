@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opening to endgame trainer</title>
-<meta name="claude:search" content="A chess puzzle trainer for positions from common openings. Each position opens with a short summary and the plan for both sides, then you play a line of about eight moves with a reason for every move by you and your opponent. Covers openings, middlegame plans, defending attacks and endgames. Wrong moves get a subtle hint, strong second-best moves can be played on. Green and cream board on a dark page. Similar to chess.com or Lichess puzzles.">
+<meta name="claude:search" content="A chess puzzle trainer for positions from common openings. Each position names the openings played and explains the bigger picture and the plan for both sides, then you play a line of about eight moves with a reason for every move. The end says what comes next, and you can play on against Stockfish. Full screen mode with an engine panel. Covers openings, middlegame plans, defending attacks and endgames. Wrong moves get a subtle hint, strong second-best moves can be played on. Green and cream board on a dark page. Similar to chess.com or Lichess puzzles.">
 <meta name="theme-color" content="#262421">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -23,24 +23,39 @@
 <main class="wrap">
   <section id="stage" aria-label="Chess board">
     <div id="top" class="strip"></div>
-    <div id="board"></div>
+    <div id="frame">
+      <div id="bar" aria-hidden="true"><i></i><b></b></div>
+      <div id="board"></div>
+    </div>
     <div id="bottom" class="strip"></div>
     <div id="nav">
-      <button id="first" aria-label="Go to the first move">⏮</button>
-      <button id="prev" aria-label="Back one move">◀</button>
-      <button id="fwd" aria-label="Forward one move">▶</button>
-      <button id="last" aria-label="Go to the current position">⏭</button>
-      <button id="flip">Flip</button>
-      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="first" title="First move" aria-label="Go to the first move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+      <button id="prev" title="Back" aria-label="Back one move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l-9 7 9 7z"/></svg></button>
+      <button id="fwd" title="Forward" aria-label="Forward one move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l9 7-9 7z"/></svg></button>
+      <button id="last" title="Current position" aria-label="Go to the current position"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+      <button id="replay" title="Replay the moves" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M5 12a7 7 0 1 0 2.2-5.1M4.5 4v4.5H9"/></svg><span>Replay</span></button>
+      <button id="flip" title="Flip the board"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg><span>Flip</span></button>
+      <button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="line on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="line off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      <button id="full" title="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
     </div>
   </section>
   <section id="panel">
-    <p id="where"></p>
-    <h2 id="task">Loading positions</h2>
-    <div id="steps" aria-hidden="true"></div>
-    <div id="say" role="status" aria-live="polite"></div>
+    <div id="text">
+      <p id="where"></p>
+      <h2 id="task">Loading positions</h2>
+      <div id="steps" aria-hidden="true"></div>
+      <div id="say" role="status" aria-live="polite"></div>
+    </div>
     <div id="acts"></div>
-    <div id="moves" aria-label="Moves"></div>
+    <div id="side">
+      <div id="engine" aria-label="Engine">
+        <div class="head"><b>Engine</b><span id="deep"></span><button id="eng" role="switch" aria-checked="true" aria-label="Engine lines"></button></div>
+        <ol id="lines"></ol>
+        <p id="enote"></p>
+        <button id="peek" hidden>Show lines</button>
+      </div>
+      <div id="moves" aria-label="Moves"></div>
+    </div>
     <div id="filters">
       <label for="fam">Opening<select id="fam"></select></label>
       <label for="side">Colour<select id="side"><option value="">Both</option><option value="w">White</option><option value="b">Black</option></select></label>
@@ -52,9 +67,12 @@
   <h2>Your record</h2>
   <div id="bars"></div>
   <div id="weak"></div>
-  <p class="fine">Every move was checked with Stockfish 16. Scores are in pawns from your side of the board. On a computer you can draw arrows with the right mouse button. Missed positions come back sooner. Staunty pieces by sadsnake1, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p class="fine">Every move was checked with Stockfish 16. Scores are in pawns from your side of the board. On a computer you can draw arrows with the right mouse button. Missed positions come back sooner. Pieces: Chessiro set (MIT), based on the work of Colin M.L. Burnett. Engine in the page: <a href="vendor/stockfish-LICENSE.txt">Stockfish 19 lite, GPLv3</a>. Move rules: chess.js (BSD).</p>
 </div></section>
 <script src="pieces.js"></script>
+<script src="vendor/chess.js"></script>
+<script src="explain.js"></script>
+<script src="engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

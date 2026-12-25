@@ -115,7 +115,7 @@ intro: All pawns are on one wing and you are one pawn down.
 white: create a passed pawn
 black: keep the rook active and the pawns solid
 plan: Keep the rook active and put pawns on h5 and g6. This is a draw that you must know.
-fen: 5k2/5ppp/8/8/8/1R3P2/r5PP/6K1 b - - 0 1
+fen: 5k2/5ppp/8/8/4P3/1R3P2/r5PP/6K1 b - - 0 1
 * 1... h5 {The right setup. It stops White gaining space with g4 and h4.} 2. h4 g6 {Solid.} 3. Rb7 Ra5 {Keep the rook active and defend sideways.} 4. Kf2 Kg7 {Stay near the pawns.}
 
 ## Outside passed pawn as Black | Pawn endings | b | side

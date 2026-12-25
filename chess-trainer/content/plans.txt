@@ -1,0 +1,476 @@
+# openings-white
+Fantasy Variation: the open f-file | fantasy;w=King's pawn opening, heading for the Fantasy (3.f3) | You are two pawns up, but your queenside still sleeps. Castle first, so the rook joins the attack on f7, then bring out the c1 bishop and b1 knight. Black needs quick threats, so trades are good for you.
+Fantasy Variation: the f7 bomb | fantasy | It is over: Black can only block with ...g5, and Bxg5 is mate. The point to keep is that a pawn on a1 does not matter when every one of your moves is a check.
+Fantasy Variation: solid 3...e6 | fantasyclosed | Castle long and start g4, because the kingside is where you have more room. Black will aim everything at ...c5, so keep the d4 pawn well covered and think twice before you open the centre yourself.
+Fantasy Variation: 3...e5 counter | fantasye5 | You have an extra pawn and two bishops. The rook already left h1, so walk the king to f2, play Be3 and use c5 for a knight or bishop. Then your extra kingside pawns can start moving.
+Fantasy Variation: 3...g6 | fantasyg6 | When ...b4 comes, the c3 knight goes to e4 and then c5, where it dominates. Castle long, then open the kingside with g4 and f5 while the g7 bishop stares at your e5 pawn.
+Fantasy Variation: 3...Nf6 | fantasynf6 | Finish development with Nbd2 and get the light bishop to h3 or g2. The break you want is f5, which opens Black's king and frees your e3 bishop. Black goes for ...b3 or ...a4, so do not open that side for them.
+Main line with ...Qa5 | scandiqa5;b=Scandinavian Defense | Castle long and then use the queen on f6 as a target with Bg5 or Ne5. After that g4 gains more time on the f5 bishop. Black wants ...Nd7 and quick castling, so act before that is done.
+Modern ...Qd6 | scandiqd6 | Kings are on opposite sides, so pawns can run. Bf4 hits the queen, the e2 knight can go to f4 or g3, and the b- and c-pawns open lines at the king on c8. Meet ...Nb4 calmly by covering c2.
+Retreat 3...Qd8 | scandiqd8 | You have the bishop pair and an easy lead in development. If Black takes on c3, take back with the queen to keep the pawns healthy. Then play Bd3 and push the g- and h-pawns, since Black will probably castle there.
+Modern 2...Nf6 | scandinf6 | Castle, then use the a-pawn: a5 pushes the b6 knight away again. Put the rooks on c1 and d1 and keep the space. Black needs trades to breathe, so avoid the ones that help.
+Portuguese 3...Bg4 | scandiport | You are a pawn up with a lot of space. h5 asks the g6 bishop where it wants to live, then Nge2, Bf4 and castling long finish your setup. Do not leave the king in the middle for much longer.
+Icelandic Gambit | scandiice | The king on e1 is your only worry, so offer the queen trade on the e-file and develop the f1 bishop. After that the black pawn on b3 and the knight on a5 are both loose and can be collected.
+Check on e5 | scandiqe5 | The black queen is short of squares and the c6 knight is attacked. Black's best is to give the exchange on d5, and then you simply trade queens and win the ending. Otherwise Be3, f4 and pressure on c7 keep her running.
+Advance: 5...Qb6 6.a3 | fradv | The queenside is locked, so play on the kingside: h5, Kg2 and a rook to h1 gain more space there. Watch b3, the hole behind your a-pawn. Black will try ...f6, and you want pieces ready for when that opens the centre.
+Advance: 5...Bd7 | fradv | Black's pawns on e6 and f6 are a little loose. Trade on f5 at the right moment or play g3 and Nf4 to press e6, with a rook on e1. Black wants to castle and push ...e5, so keep that square covered.
+Milner-Barry Gambit | frmb;w=Advance Variation (3.e5) | You are a pawn down with free development. If the queen goes back to d4, you can repeat with Nc3 and take a draw, or play on with Be3 and Qg4. The longer you wait, the more Black's extra pawn counts.
+Winawer: main line | frwin;w=Classical French (3.Nc3) | Black takes on e5, and you finish developing with Rd1 and a rook swing to h3. That also rounds up the c3 pawn. In the long run your passed h-pawn is the trump, so trades suit you.
+Classical: Steinitz | frstein;w=Classical French (3.Nc3) | If the queen takes b2, answer Rb1 and then Nb5 with strong threats. If she trades on d2, your king is well placed in the middle and a knight on d4 beats the bishop on c8. Keep e5 and f4 firm.
+Rubinstein 3...dxe4 | frrub | Your bishops point at the kingside. Bring the queen to f3 or h5, put a rook on e1 and think about taking on f6 to break the pawns there. Black wants ...e5 or ...Bd7 and trades.
+Scotch Four Knights | fnscotch;w=Four Knights (3.Nc3) | Bring the queen to f3 and the rooks to e1 and d1. All your pressure goes against f6, d5 and c6. The knight can go to e2 and then d4 or g3. Black will use the b-file, so be ready to protect b2.
+Spanish Four Knights | fnspan;w=Four Knights (3.Nc3) | If Black takes the bishop on c4, take back so that your knight stays active, then head for f5 through f1 and e3. After ...g5 the bishop drops to g3 and Black's king has fewer pawns around it. The d4 break is your long-term goal.
+Fork trick | fnfork | You have two bishops in an open position. Play ...Bb7 to rule the long diagonal and put both rooks on the e-file. The c5 pawn keeps White's pieces out of d4, so there is no rush.
+Fork trick: 5.Bxf7+ | fnfork | You own the centre and White's king has no cover. ...Be7 will hit the knight on h4, then the king goes to h7 and the h8 rook joins in. Open the f-file only when both rooks can use it.
+Rubinstein ...Nd4 | fnrub;b=Four Knights Defense | You gave a pawn for free piece play. Trade on e5, bring the e8 knight to f6 and get the c8 bishop out. White's pieces on d3 and e3 are clumsy, so keep the game open and aim at the kingside.
+Rubinstein: the 5.Nxd4 trade | fnrub | A level ending without queens. Castle, get the light bishop to f5 or e6 and contest the e-file with your rooks. White's doubled c-pawns are your long-term target.
+Scotch Four Knights as Black | fnscotch | The next idea is ...d4. It hits the c3 knight and opens the long diagonal for the b7 bishop. The rook on b8 already presses b2. If White trades on f6, your bishops get even better.
+Glek 4.g3 | fnglek | When the knight comes back to e4, tuck the bishop on e7 and gain space with ...f5. Your rook on b8 protects b7 so the light bishop is free to move. White will press on the b-file and the long diagonal, so keep c6 solid.
+Exchange QGD: classical setup | qgdex;w=Queen's Gambit (2.c4) | After the trades on h4, play b4 and then b5 to leave Black with a weak pawn on c6 or d5. Put rooks on b1 and c1 to back it up. Black has only one plan against that: activity on the kingside.
+Exchange QGD: punishing ...Bf5 | qgdex | The g6 bishop is locked in behind its own f-pawns, so you are almost playing with an extra piece on the queenside. Push a4 and a5, bring the knight to f3 and e5 and open a file with b3.
+Orthodox with Bg5 | qgdorth | Castle, then take on c5 to give Black hanging pawns on c5 and d5. Your rook on c1, a knight on e5 and the queen can then attack them. Black will complete with ...Nd7 and ...Rfc8.
+Tartakower | qgdtart;b=Queen's Gambit Declined | Finish with ...Nd7 and ...Rfc8, and use ...a5 to stop White's queenside pawns. If White takes on c5, retake with the b-pawn: the pawns on c5 and d5 give you space as long as your pieces stand behind them.
+Lasker Defense | qgdlasker;b=Queen's Gambit Declined, Orthodox | Put the last piece on b7, trade on d4 and swap rooks on the c-file. Then there is nothing left for White to attack. Your queenside pawns can even give you something to play for in the ending.
+Bf4 system | qgdbf4 | You have an isolated d-pawn but very active pieces. Develop the light bishop to e6, put rooks on c8 and d8 and press on c3 and a3. White wants to castle and block d4, so make sure you stay active.
+Exchange QGD as Black | qgdex;w=Queen's Gambit, Exchange Variation | Trade the dark bishops with ...Bd6 and use the c4 square for the b6 knight. That makes the b4-b5 plan harder. A knight on e4 is the other good post. If White does nothing, start ...a5 yourself.
+Catalan: open line | catalan;b=Queen's Gambit Declined | Your e4 bishop has neutralised the one on g2. The next steps are ...Na5 or ...Nb4 and then ...c5, which frees your whole position. White needs a while to get the b1 knight into the game.
+Slav main line | slav | Prepare e4, which gains space and hits the f5 bishop. The d2 bishop can step to e1 so the d1 rook supports the centre. Black will castle and wait for a chance to play ...c5 or ...e5.
+Queen's Gambit Accepted | qga | Black takes back on f8 and the position is open with Black's king on c8. Bring the knight to f3 through d2, develop the c1 bishop with tempo and put a rook on c1. The d4 pawn looks proud but will need protection.
+Yugoslav Attack vs the Dragon | dragon;w=Open Sicilian | After the trade on d5 you recapture and hit the c6 bishop. Bring the a7 bishop back to safety, play Kb1 and only then push h4-h5. You are a pawn up, so calm moves are fine too.
+English Attack vs the Najdorf | najeng;w=Open Sicilian | Black will take on d5. Recapture and you own the light squares, because Black has no light bishop to challenge yours. Bring it to h3 or d3, use the g-file, and keep the a7-g1 diagonal in mind.
+Maroczy Bind | maroczy;w=Open Sicilian | Jump to d5 when the knight has something to hit. If Black takes, exd5 gives you the e-file and pressure on e7. Keep a4 ready against ...b5, because that break is Black's only real plan.
+Alapin 2.c3 | alapin | You have an isolated d-pawn and a lead in development. Play Nc3, put the queen on g4 or f3 and look for d5 before Black castles. If Black gets a piece to d5 and trades, the pawn becomes a burden.
+Italian: Giuoco Pianissimo | italian | You gain queenside space with a5 and keep d4 for when it works. Black has the half-open f-file and doubled e-pawns that are solid, so meet ...Nh5 and ...Qe8 by bringing the d2 knight to f1. The a1 rook can swing over from a2.
+Ruy Lopez: Closed | ruy;b=Ruy Lopez, Morphy Defense (...a6) | Black's e-pawns are doubled and isolated from their friends. Develop with Nbd2 and Qe2, put a knight on f3 and press e5. Black will use the f- and d-files, so trade a pair of rooks when you can.
+Petrov: main line | petrov | Your knight hits the f5 bishop, and c4 loosens the support of the e4 knight. Next come Nc3 or f3 to push that knight away. If it leaves, you own the e-file and the centre.
+Philidor | philidor;w=King's knight opening (2.Nf3) | Put the king on b1, then roll with g5 and h4. Nd5 is a strong jump once the f6 knight has been chased. Black's only counterplay is ...b5 and ...c5, and you are usually faster.
+Austrian Attack vs the Pirc | pirc;w=King's pawn opening with d4 and Nc3 | Deal with the d4 knight by trading it, then bring the queen to g3 or f2 against the king. The f-pawn can take on g6 when the f-file suits you. Black will push ...b5 for counterplay.
+Alekhine: Modern | alekhine | After Black retakes on d6 you can push d5 and gain more space, or keep the tension with Nc3 and b3. Your centre is strong as long as your pieces protect it, so develop the queenside before starting anything on a wing.
+# openings-black
+Mar del Plata | kidclass | The attack is set: ...g5, ...h5 and ...g4, with the e7 knight coming to g6. The rook on g8 is already behind the pawns. White pushes c5 and a5. Do not take queenside pawns, just keep opening lines at the king.
+Bayonet Attack 9.b4 | kidbay | The pawn on e6 looks dangerous but is cut off from its friends, so surround it with the queen and rooks. The f4 knight is your best piece. Push ...d5 when it opens lines for your bishop and rook.
+Sämisch 5.f3 | kidsam | Push ...h4 to kick the g3 knight, then ...f5 opens the kingside. Your e5 knight cannot be chased easily because f4 lets it go to g4. White will play a5 and b4, so keep your own play fast.
+Four Pawns Attack | kidfour | White's d6 pawn is far from home and can be picked up later with ...Nc6 and ...Qd7 or ...Nd4. First finish development. The f-file and the g7 bishop give you active play, and White's king has only just found shelter.
+Fianchetto with g3 | kidg3 | You have a bit less space, so trade the d4 knight and put the bishop on c6 against e4. ...a5 and ...Nc5 keep the queenside calm. When White pushes f4, the e4 pawn becomes easier to attack.
+Averbakh: do not play ...e5 | kidaver | Your b-pawn chases the c3 knight, and that leaves e4 without a defender. If Nd5 comes, take on e4. The c4 pawn is also weak, so your queenside play is the real plan here, not a kingside storm.
+Petrosian 7.d5 | kidpetr | Bring the bishop back to c5 or d4, where it is much better than behind its pawns. Then ...f5 opens the game for your rook. White needs b4, and your a5 pawn makes that slow.
+Exchange 7.dxe5 | kidex | Trade White's active bishop on e6 or gain time on it with ...b5. Then your rooks take the c-file and the king comes to the centre. The position is equal, and White has no targets.
+Makogonov 5.h3 | kidh3 | Bring the d7 knight to f6 and take on g4 to open the f-file. The a6 knight belongs on c5. White's king has no safe side, so opening lines is worth a pawn.
+London against your King's Indian | kidlondon | Bring the rooks to c8 and d8 and play ...Nd5 to chase the f4 bishop. ...d5 or ...e5 follows when it is ready. White's setup has no active plan, so take the centre step by step.
+King's Indian Attack: grab the centre | kia;b=...d5 and ...Nf6 setup | You hold more space everywhere. When the knight leaves c4, play ...Nd7 and ...c4 to open the queenside. White will look for f4 or a4, so keep the b5 and d4 pawns well supported.
+King's Indian Attack: solid ...Bf5 | kiabf5;b=...d5 and ...Nf6 setup | You are solid with a safe bishop on h7. When White pushes e4, answer with ...c6 and later ...b5 for queenside space. Trading the b2 bishop with ...Bf6 makes your king even safer.
+King's Indian Attack vs ...e6 and ...c5 | kiafr | Keep running with ...a4 and ...c4 so a file opens before White gets a knight to g4 and a bishop to h6. If you need a defender, ...Kh8 or a rook on e8 is usually enough. Do not touch the kingside pawns without a reason.
+Najdorf: 6.Be2 e5 | najbe2;w=Open Sicilian (3.d4);b=Sicilian Defense (2...d6) | You are ready for ...d5 or for ...Na5 and ...Nc4 along the c-file. If White jumps to d5, take with the bishop and gain time with ...e4. Your worst piece is the e7 bishop, so look for ...Nd7 and ...Bg5.
+Najdorf: 6.Bg5 | najbg5 | After White takes on e4, ...Bb7 hits the queen and the h1 rook behind her. That is why the knight could be given back. Then get your queen active and keep your own king covered by the two bishops.
+Najdorf: English Attack | najeng | After White retakes on d5, play ...Nb6 or ...f6 to open lines around the g5 pawn. The knight on h5 can come to f4. Your b- and a-pawns arrive at White's king quickly, especially while White has no c-file.
+Najdorf: Fischer 6.Bc4 | najbc4 | You are a pawn up but not castled, so the first job is ...O-O and then bringing the queen back to g6 or b7. The a4 knight is out of play. White will open the centre with c5, so do not spend time on more pawns.
+Dragon: Yugoslav Attack | dragon | The rook on c4 is ready to take on d4 or, with ...Rxc3, to break White's king cover. Bring the queen to a5 or c8 and push ...b5. White's g4 comes next, and your ...h5 pawn slows it down.
+Sveshnikov | sveshnikov;b=Sicilian Defense (...Nc6 and ...Nf6) | White gets the a4 pawn back. Protect a6 with ...a5, put the king on h8 and push ...f5, which is the break your whole setup is built for. The bishop on g5 stops White from recapturing the kingside squares.
+Taimanov | taimanov;w=Open Sicilian (3.d4);b=Sicilian Defense (2...e6) | You have broken in the centre at the right moment. Next, ...Bd7 and castling long make your king safe. The e5 knight looks at c4 and f3. White's kingside pawns have gone far ahead and need care.
+Against the Alapin | alapin | Finish with ...e6, ...Be7 and castling. Then a knight goes to d5, in front of the isolated pawn. After that trade pieces one by one, because the d4 pawn gets weaker with each trade.
+Against the Smith-Morra | morra | White may give a piece on d6 to open lines. Take it and count calmly. Otherwise castle, bring the bishop to c6 and your extra pawn on the queenside will decide the ending.
+Against the Grand Prix | grandprix | White's bishop on b3 is caught by your c4 pawn. After the queen trade on d8 your king is safe enough without queens. Take the bishop when it does not lose anything, then develop with ...Bb7.
+Against the Closed Sicilian | closed | Keep the d4 knight as long as you can, and bring the rook to b8 to support ...b4. If White pushes e5, take or trade on e2 and open the long diagonal. Your kingside pawns hold as long as you do not push them further.
+Against the Rossolimo | rossolimo | Reroute the f6 knight through e8 and c7 to e6, where it looks at d4. That square is yours for the whole game. White will try a5 and b4, and you can meet it with ...Be6 and ...c4.
+Against the Moscow | moscow | You have a French without the bad bishop. Castle, and if White trades on e4 you get a strong pawn there. Then use the c-file with your rooks and hit d4 with ...Qb5 or ...Nc6-a5.
+Against 2.Bc4 | bowdler | You have the bigger centre. The bishop goes to g6 if it is chased, the rook goes to c8, and ...d4 or ...c4 gains space when it hits something. Watch d5, because the b3 bishop never stops looking at it.
+Italian as Black | italian;b=King's pawn defense (2...Nc6) | Everything is ready for ...d5, the freeing break. Prepare it with ...Qd7 and ...Rad8. If White trades on a7 or e6 you are happy, because the f-file or the a-file opens for your rooks.
+Ruy Lopez as Black: Closed | ruy;b=King's pawn defense (2...Nc6) | Your bishop on b7 and rook on e8 press on e4. Add ...h6 to keep pieces off g5, then choose between ...Na5 with ...c5, or ...exd4 with pressure on e4. White wants to close with d5 or play Nf1-g3.
+Scotch: Mieses | mieses;b=King's pawn defense (2...Nc6) | White has to block with the queen, and after the trade on d2 you are out of the opening with an even ending. Save the d5 knight, take on e5 and use the open e- and f-files. The a6 bishop keeps c4 under fire.
+Vienna Gambit | vienna | You take on f3 with check and most pieces come off. Then develop the c8 bishop, keep your bishop on the long diagonal against b2 and use the f-file. The position is level and your king is as safe as White's.
+King's Gambit accepted, simply | kg;b=King's pawn defense (1...e5) | The f4 pawn cramps White's c1 bishop, so protect it with ...g5 when needed. Put a bishop on g4 and a knight on e4 or d5. White's d4 pawn is isolated and is your target in the long run.
+London with ...d5 | london | Queens may come off, and you have no weaknesses. Castle, put rooks on c8 and d8 and play ...e5 when the knights have been traded. The c5 bishop and g6 bishop already control White's best squares.
+English: reversed Sicilian | english;b=Black is about to choose | White's knight will come to e4 to hit the c5 bishop, so drop it to e7. Then place the other bishop on e6 and get the f-pawn moving with ...f5 when it is safe. White presses on the c-file, and your a5 pawn holds the b4 square.
+# openings-yours
+Scandinavian 4.Nf3: knight before bishop | scandiqa5 | Your structure is solid and your queen on g6 is active. Finish with ...Be7 or ...Bd6, ...Nd7 and castling. The queenside pawns gain space, but do not push them further before the king is safe.
+Scandinavian 5.Bd2: expect the discovery | scandiqa5 | Your threat on g2 costs White something. If Nh4 attacks the queen, she stays near with ...Qg4 or ...Qg5 and keeps both h4 and g2 in view. Then finish with ...Nd7 and castling long.
+Scandinavian 4.Bc4: no early panic | scandiqa5 | You can castle now and then play ...Bb7 or ...Ba6 against the queen. The b4 pawn keeps White's pieces off c3. The freeing break is ...c5, and it opens the long diagonal for your bishop.
+Scandinavian ...Bg4 5.h3: take on f3 | scandiqa5 | White has two bishops, you have a rock-solid pawn shape and active dark-square play. Castle long or short, put the knight on c5 or b6 to hit c4 and offer queen trades. The e4 pawn is a target for later.
+Scandinavian ...Bg4 5.Be2: settle in | scandiqa5 | You have traded one bishop and have no weaknesses. Bring the rooks to d8 and e8 and prepare ...c5 or ...e5 to free the game. The half-open h-file is only a small bonus, so stay patient.
+Scandinavian 2.e5: a French with a good bishop | scandie5 | White takes back on c3 and gets a backward c-pawn. Put a rook on c8, a knight on a5 heading for c4 and keep the f5 bishop. White will look for play on the kingside with Nh4 or g4, so keep the e7 knight close.
+Scandinavian 2.e5 with ...c5 | scandie5 | Your e4 pawn is strong and d4 is hanging. If White defends with Nc3, take on d4 only after counting the checks on b5. Castle soon, and use the d-file against White's loose centre.
+Glek 4.g3 vs ...Bc5 | fnglek | Both sides play on their strong wing. Yours is the kingside: Nf5, Qg3 and g5 with the f-file open behind them. Meet ...b4 by bringing the knight from c3 to e2 and g3.
+Glek 4.g3 vs ...Bb4: the e5 fork | fnglek | An even ending with two bishops for you and one knight for Black. Get off the back rank with Kg2, develop with Bf4 and take the open files. Your light bishop on e4 is a great piece, so do not trade it for the knight.
+Glek 4.g3 vs ...d5 | fnglek | After Black takes on e5, activate with Bf4 and trade rooks on the e-file. Your bishops see the whole board. The c-pawns are weak in the long run, so use the activity now, for example with a4 and Qd4.
+Three Knights ...Bc5: 4.Nxe5 | three | You have more space, a pin on f6 and every piece out. Next is f4 to chase the e5 knight, or g4-g5 if Black castles short. Keep the h4 bishop on that line, because the f6 knight holds Black's position together.
+Three Knights ...Bc5: 4...Bxf2+ | three | Black trades on f4, and you retake with the pawn, which gives you a huge centre and the g-file. Offer queens with Qf3 and then bring the king to d2. The broad pawn front plays the ending for you.
+Sicilian 2.Bc4 with 3.Nc3 | bowdler | Your knight on e4 and pawn on c4 cramp White. If White trades on e4, your new e4 pawn chases the f3 knight. Castle right after that and use ...Bb4 against the c-file.
+Sicilian 2.Bc4 and 3.Qh5 | bowdler | You have two bishops, a big centre and open files, while White's queen is far away on a4. Play ...Bd6 and ...Re8, then ...c4 to open lines. White's c1 bishop and b1 knight still have to move.
+Open Sicilian: 4...Nf6 not 4...d6 | opensic;b=Sicilian Defense (2...Nc6) | You got ...d5 in, and that solves Black's opening problems. After the trades the queens come off too and your bishops are active. Put rooks on the d- and c-files and play on the queenside.
+Classical Sicilian: 6.Bg5 | classical | Your king is safest in the centre or on f8, behind the pawns. You own the dark squares and have the bishop pair. Push ...b4 and use the c-file, and only take on f5 when White cannot recapture with a piece on f5.
+Classical Sicilian: 6.Bc4 | classical | Trade the b3 bishop and then break with ...e5 or ...b4. The rook on b8 supports the b-pawn. White is hoping for f5, so make sure e6 is covered when it comes.
+Sicilian: the Bb5 pin | opensic;w=Open Sicilian with 5.Bb5 | You threaten to take on e3 and to use b2 and c4. White will push f3, and then the trade on e3 gives you the two bishops. The long diagonal and the c-file are the places to play.
+Modern Defense: do not rush | modern | You have a firm centre with all minor pieces out. Trade on b4 or c5 only when it opens a file for your rooks. Then play Qe2, a5 to fix a6, and e5 when it wins time on the f6 knight.
+Modern with ...e6 and ...Ne7 | moderne6 | Your pieces are ready and h6 is a fixed target. Play Nd4, g4 and put the rook on h5. If Black castles long, turn the pawns to a4-a5. There is no hurry, as Black has no freeing break.
+Owen's Defense: hold e4 | owen | You have a French with extra space. Finish with Nbd2, trade on c5 if the d4 pawn gets shaky and look at h7 with the bishop and queen. Black's f8 knight guards the king but blocks a rook.
+Owen's Defense: 3...f5 trap | owenf5 | You gave a rook for a huge attack. Rg1 brings the last piece in, and the h7 pawn takes squares away from the king. Black's bishop on h1 will run to b7, so keep making threats instead of winning material back.
+French Advance: 6...Bb4+ | fradv | The black king stands in the open. Bring the h-pawn with check, open the h-file and win the pinned pieces. When Black gives material back, take it only if the attack goes on or the ending is clearly won.
+Fantasy 4...Nf6: push, do not protect | fantasynf6 | You will win back what was taken with Bxd4 or Rxd4, and Black's queenside is stripped. The b7 queen also ties the b8 knight. Develop the f1 bishop, bring the h1 rook in and look at the king stuck on e8.
+Fantasy 4...Nf6 5.e5 Nfd7 | fantasynf6 | Black has doubled e-pawns and no safe king. Castle, put the bishop on c3 and use the d6 and g5 squares for your e4 knight. You are also a pawn up, so any calm trade is welcome.
+Queen's Gambit vs ...Nc6 | chigorin;w=Queen's pawn opening with Nf3 | If Black takes on f4, e4 gives you an enormous centre. Then play e5 to chase the queen and bring the bishops to life. Your king can castle long, behind the pawns on c3 and d4.
+Queen's Gambit vs ...Bf5 | baltic;w=Queen's pawn opening with Nf3 | You have more queenside space and a strong knight on e5. Continue with Be2, castle and then b4 to open lines. The a5 knight is short of squares, so b4 can even win it.
+# your-games: White's opening | Black's opening, then the bigger picture and what comes next
+## Your game, 22 December: move 24 (Sicilian Defense)
+open: Bowdler Attack (2.Bc4) | Sicilian Defense
+big: With queens and one pair of rooks left, king safety and active pieces matter more than pawns. White's weak pawn is d3 and yours are spread but fine. The only open line is the e-file, so both sides want to own it or make it worthless.
+next: White's king steps aside and you take the knight on f3, which gives the material back. White will then have some checks, so tuck your king on g7. After that your pawns on h5 and d4 give you the easier side to play.
+## Your game, 21 December: move 13 (London System)
+open: London System (2.Bf4) with d5 | Benoni setup (...c5 and ...d6)
+big: You won the d5 pawn and have the typical Benoni bishop on g7 looking at the queenside. White has a lead in development and wants the centre open before you castle. If you get safe, the extra pawn and the queenside play are yours for the rest of the game.
+next: You are a pawn up and White's b3 pawn is weak. Bring the d7 knight to e5 to hit c4, keep the other one on b4 and pile up on the b-file. White's hope is a knight on c4, so be ready to trade it.
+## Your game, 18 December: move 11 (Four Knights)
+open: Three Knights with 4.Nxe5 | Three Knights with ...Bc5
+big: You gave pawns for time. Black's queen is deep in your half and the king is still in the middle, so this is about speed and not about counting pawns. Every trade of your active d5 knight helps Black, unless it opens lines for you.
+next: The d6 pawn locks in Black's bishop and rook on the queenside, so you are attacking with extra pieces. Bring the rook to e4 and the queen to h5 and go for the king. Do not trade queens.
+## Your game, 16 December: move 9 (Philidor Defense)
+open: King's knight opening with 3.d4 | Philidor Defense, ...Nf6 and ...Nxe4
+big: Black gave a pawn and damaged the c-pawns in return for open lines and two bishops. You have the healthier structure for the ending. The next few moves decide whether you finish development or get tied up.
+next: After Black retakes on e8, bring the queen back to c4 and develop the c1 bishop. The a7, c5 and d6 pawns are all targets. With the pieces out you have no problems at all, so do that before hunting pawns.
+## Your game, 19 December: move 10 (Four Knights)
+open: Scotch Four Knights (4.d4) | Four Knights Defense
+big: The position is wide open and full of pins, so king safety and tempo count most. Black has the c3 knight hanging, you have the f6 knight. In lines like this the side that castles first and opens the e-file usually comes out ahead.
+next: You are a pawn up in an ending with rooks and bishops. Play Be4 to hit h7, bring the rooks to the b- and d-files and keep both bishops active. Your doubled pawns do not matter much as long as the pieces do the work.
+## Your game, 17 December: move 13 (Sicilian Defense)
+open: Alapin Variation (c3) | Sicilian Defense with ...d5
+big: White used queen moves of yours to gain queenside space, and now b5 is the lever. You have better central control and the d-file. The question is whether you can castle before the a- and b-files open.
+next: Pieces come off on d2 and the position is level. Castle next, then use your active queen and bishop against c4 and f2. A knight on b4 or d4 would be ideal.
+## Your game, 11 December: move 11 (Queen's Gambit Declined)
+open: Queen's Gambit (d4 and c4) | Baltic setup (...Bf5) with ...Bb4
+big: You have the bishop pair and doubled c-pawns that control the centre. Black holds the e4 square and hopes to keep the game closed. Your long-term plan is to open the queenside with a4 and c5 or to push the e4 pieces back.
+next: Play c5 or a5 to attack b6 and open a file for your rooks, which already stand behind the pawns. A knight on e5 supports it. Black's e4 knight is strong, so be ready to challenge it with f3 or a trade.
+## Your game, 24 December: move 11 (Pirc Defense)
+open: King's pawn opening with d4 and Nc3 | Pirc Defense (from the Modern)
+big: Black opened the centre and accepted a weak pawn on d6. In return Black gets piece activity and tempo moves on your d3 bishop and b5 knight. You want to keep the bishops, win d6 and castle long.
+next: You are an exchange down for two pawns and two strong bishops. After the trade on d6 your rook owns the d-file. Push e5 and f5, keep the bishops on open lines, and Black's rooks have nothing to attack.
+## Your game, 25 December: move 8 (Caro-Kann)
+open: Fantasy Variation (3.f3) | Caro-Kann Defense with ...g6 and ...e6
+big: Black mixed ...g6 and ...e6, so the dark squares f6 and h6 are weak. You have the centre, and your king can go long. If the centre is closed, the attack with the h-pawn practically plays itself.
+next: After Black takes on c6, Bxg6 opens the king up with your rook already on the h-file. Castle long so the other rook joins. Black's e5 and d5 pawns are the only counterplay, so keep the queen near.
+## Your game, 13 December: move 12 (Other openings)
+open: Hungarian and Larsen setup (g3 and b3) | Classical centre (...d5 and ...e5)
+big: You took the centre while White fianchettoed both bishops. White already gave up the dark-squared bishop, so a1, c3, e3 and g3 are all weak. With White's king on e1, threats are worth more than a piece for a moment.
+next: You have two extra pawns and a passed d-pawn. Put rooks on d8 and e8, bring the bishop to b4 and c3 and hit e4. Your king is safe, so every trade brings the win closer.
+## Your game, 21 December: move 11 (Sicilian Defense)
+open: Smith-Morra start with 3.Qxd4 | Sicilian Defense
+big: White lost time with the queen, so you have the full centre and faster development. The price is that d5 and e5 need protection. You want to open the game while White is still arranging the bishops.
+next: You have two bishops, an extra pawn and a queen inside White's position. Play ...e4 to push the f3 knight, bring the queen back with tempo if needed and use the d-file. White's e3 pawn is a permanent target.
+## Your game, 18 December: move 20 (Four Knights)
+open: Four Knights, Glek System (g3) | Four Knights Defense
+big: You are a pawn up with better pieces, but your king has no air because of the h3 bishop. When you are ahead and the back rank is weak, trading heavy pieces solves both problems at once.
+next: You are a pawn up in a simple ending and a7 falls next. Bring the king to the centre through f1 and e2, then push c5 and d6. The bishops keep the promotion path open.
+## Your game, 15 December: move 11 (Four Knights)
+open: Queen's Gambit with Nc3 and Bg5 | Grünfeld setup (...g6 and ...d5)
+big: This is a Grünfeld: White has the centre pawns, you have the g7 bishop and pressure on d4. The tension on d5 and c4 has to be resolved. You want trades that leave the d4 pawn weak and your bishop strong.
+next: You have a strong bishop and a pawn majority on the queenside. Retake on b5 so a passed pawn appears, put a rook on d8 and enter on d2. White's knight on e1 is passive, so keep it there.
+## Your game, 22 December: move 8 (Sicilian Defense)
+open: Open Sicilian with Be2 and g4 | Sicilian Defense, Dragon setup with ...a6
+big: White attacks before castling, which leaves the kingside with holes. You have a healthy Dragon structure and the long diagonal. The question is whether g5 comes with tempo or whether you can fix the pawns first.
+next: It is a level ending with rooks. Bring a knight to c4 to hit b2 and e3, or to f6 to hit e4. Your g7 bishop is well placed and your pawns are compact, so slowly improve the king to f7.
+## Your game, 21 December: move 22 (Scandinavian)
+open: King's pawn opening (1.e4) | Scandinavian Defense, ...Qa5 and ...Qc7
+big: Black castled long and has the h-file. You have the a-, b- and c-files. In such a race you should first make sure that the first rank and h2 cannot be entered, and then open the queenside.
+next: If Black takes on c4, the b-file is yours: double rooks there and look at b7. Your queen on g5 also hits f6 and h4. Your king is a little open, so keep the queen close enough to come back.
+## Your game, 16 December: move 15 (French Defense)
+open: Alapin start (2.c3), then e5 | French Defense, Advance structure
+big: You have an Advance French where Black pushed the kingside pawns too far and left the king in the middle. The black queen is also on her own on b4. You want to open lines quickly, even at the cost of some material.
+next: You have the queen for a rook and a minor piece, with Black's king still on e8. Put the rook on b1 against b7, bring the knight to e4 and d6 and trade off the f5 knight. Do not hurry, but keep the king from castling.
+## Your game, 24 December: move 10 (Sicilian Defense)
+open: Bowdler Attack (Bc4) with Ng5 and Qxg4 | Sicilian Defense, Two Knights setup
+big: White gave the c4 bishop to pull your king out, then won a knight back. Your king is on g8 with the h8 rook shut in, but you have a full centre. If you chase the queen while developing, the centre pawns decide the game.
+next: Your bishops and the c4 and e5 pawns control the board. Free the h8 rook with ...Kh7 and develop the f8 bishop to e7 or b4. White will hit b7 and c4, so protect them before pushing on.
+## Your game, 18 December: move 9 (Caro-Kann)
+open: Caro-Kann Two Knights order, then d4 | Caro-Kann Defense, Exchange structure
+big: The structure is symmetrical with one open c-file and one open e-file. Black gave up the light bishop, so yours has no rival. You want to develop quickly and use that bishop. Black wants a good knight against a bad bishop.
+next: Trade rooks on the c-file and the ending is level. Your knight belongs on f4 or c3 to look at d5, and your kingside pawns can gain space. Keep the king near c2 to cover the entry squares.
+## Your game, 21 December: move 9 (Caro-Kann)
+open: Fantasy Variation (3.f3) | Caro-Kann Defense, French-style with ...Nf6 and ...e6
+big: You have a French structure with an extra f3 move and a bishop on d3 that looks at h7. The space is yours if the centre is closed. Black will trade the dark bishops and then attack d4 with ...c5.
+next: Take on f6 or support e5 with a rook on e1. The d4 square is a perfect home for your knight. Black's e6 pawn and c8 bishop are the weak points, so rooks belong on the e-file.
+## Your game, 17 December: move 13 (Sicilian Defense), game 2
+open: Open Sicilian with 5.Bb5 | Sicilian Defense, Classical setup
+big: White gave a bishop for a knight, so you have the two bishops and queenside space. White has a small lead in development and tries e5 to open lines at your king. If you simplify the centre and castle, the bishops take over.
+next: Your bishops point at both wings and there is no weakness in your camp. Give the king some air with ...h6, trade one pair of rooks on the d-file and aim the queen and the b7 bishop at g2.
+## Your game, 18 December: move 18 (Scandinavian)
+open: King's pawn opening (1.e4) | Scandinavian Defense, ...Qa5
+big: You have doubled f-pawns, but they cover your king and give you the e-file. White pushed f3 and g4, so the dark squares around White's king are full of holes. All your pieces should look at h2, g3 and e3.
+next: After the trade on c4 you get a pawn far up the board and a rook that sits on e3. Push ...c3, double rooks on the e-file and hit f3. White's pieces are tied to the first rank.
+## Your game, 25 December: move 9 (Italian Game)
+open: English Opening (1.c4) | Reversed Sicilian with ...d5
+big: You won a pawn on c4 but gave the light bishop for it. White has open lines and an isolated d-pawn. If you castle in time, that d-pawn and your extra pawn both speak for you.
+next: White has won the pawn back on c7, but the knight there must run. Protect c4 with ...Nb6 and double rooks on the d-file against d4. White has two bishops, so trade one of them when you can.
+## Your game, 16 December: move 20 (Sicilian Defense)
+open: Bowdler Attack (Bc4) with 3.Nh3 | Sicilian Defense with ...e6 and ...d5
+big: White traded both bishops for knights, and your centre pawns cover almost every square. The pawns on e6 and c6 need a little protection. In return you have open b- and f-files and a bishop without a rival.
+next: Both your rooks press on f3 and your bishop dominates from d4. If the knight chases it, take on b2. White can only wait, so add the queen to the attack and push the a-pawn to create a second weakness.
+## Your game, 12 December: move 11 (Caro-Kann)
+open: Fantasy Variation (3.f3) | Caro-Kann Defense, ...e5 line
+big: Early queen trades take away the point of the Fantasy, which is the attack. What remains is an open centre with an isolated e4 pawn and quick black pieces. You need to hold d4 and catch up in development.
+next: You are a pawn down, so go for activity. Use the g3 bishop on the h2-b8 diagonal, contest the d-file and push a5 to fix b7. Trading rooks and one pair of knights brings you close to a draw.
+## Your game, 23 December: move 11 (Four Knights)
+open: Four Knights, Glek System (4.g3) | Four Knights Defense with ...Bc5
+big: Your trick with Nxe5 and d4 gave you a queen in the centre and more space. Black has no weaknesses yet, but has not castled. With kings on opposite sides your pawns will run at the black king.
+next: You have a clear space edge. Play g4 to open the g- or h-file, since Black's h-pawn gives you a hook. The e5 break is the second lever. Your own king is safe on c1 for now.
+## Your game, 11 December: move 13 (Sicilian Defense)
+open: Open Sicilian with Be2 and f4 | Sicilian Defense, Dragon setup with ...a6
+big: White pushed e5 to open lines before you castled. Your d5 knight holds everything together, and the e5 pawn can become weak. If you survive the f-file pressure you will have the better structure and bishops.
+next: You are a pawn up with an active queen on h5. Bring the rook to d8, use ...Ne4 and offer trades. White's a4 knight and b3 bishop are far from their king, so the kingside is your side.
+## Your game, 13 December: move 9 (Queen's Gambit Declined)
+open: Queen's Gambit with Bg5 | Queen's Gambit Declined, Cambridge Springs setup (...Qa5)
+big: Black's queen on a5 attacks along two lines: c3 and the fifth rank. That is the whole idea of this setup. The new pawn on e4 is far from help, so if you keep your pieces safe, you can win it.
+next: After the trades your knight lands on d6, deep in Black's camp. Support it with b4 and c5 and it ties down the c8 bishop. Then double rooks on the d-file and squeeze.
+## Your game, 25 December: move 29 (Other openings)
+open: Centre Game (2.d4) | Centre Game accepted, ...g6 setup
+big: Heavy pieces and open kings mean that the first check often decides. Both back ranks are weak. The pawn count is level, so safety and a queen in the centre matter more than winning another pawn.
+next: The queen ending is balanced. Keep your queen on the long diagonal and the king near c1, and stop the g-pawn by checking from behind. If Black pushes too fast, you have a perpetual check.
+## Your game, 25 December: move 12 (Modern Defense)
+open: Queen's Gambit setup (d4, c4 and d5) | Benoni Defense with ...Be7
+big: This is a Benoni: White has the d5 space, you have the half-open e-file and the queenside pawns. You have less room, so trades help you. White's extra space only hurts if your pieces get stuck.
+next: You are a pawn up, but the queen on b2 needs a way home, so ...Qb6 or ...Ne5 comes next. Protect d6 and trade the f5 knight if you can. After that the queenside pawns win the game.
+## Your game, 13 December: move 9 (Four Knights)
+open: Stafford Gambit accepted | Petrov, Stafford Gambit with ...Bc5
+big: This is the Stafford trap at full power: queen on h4, bishop on c5 and a knight on f2. You are not going to come out better. The aim is to give back material in the best way and get the queens off.
+next: You are a piece short after Black takes on f7. Use the open e-file with Re1+ and double rooks to make it as hard as possible. The bigger lesson is earlier: in the Stafford play d3 and Be2, and do not castle into ...Qh4.
+## Your game, 16 December: move 10 (Four Knights)
+open: Four Knights, Glek System (4.g3) | Four Knights Defense with ...Bb4
+big: The centre has been cleared and the e-file is open with your king on e1. You have two bishops but doubled c-pawns. If you castle in time, the bishops give you the better long-term chances.
+next: Your rook, queen and e4 bishop look at the black king. Step to h2, bring the other rook to e1 or g1 and push f6 when it opens g7. Black's c8 bishop is still at home, so act before it comes out.
+## Your game, 11 December: move 8 (Four Knights)
+open: Three Knights against the Petrov | Petrov move order with ...Ng4 and ...Nxf2
+big: Black gave a knight to bring your king out. You have the full centre and an extra piece, but one careless move loses it back. In such positions keep the extra piece defended first and find a home for the king later.
+next: You are still a piece up. Offer queens with Qg5, because without queens your king on e2 is simply well placed. Then trade on d4 and e5, develop the bishops and win with the extra piece.
+## Your game, 21 December: move 18 (Sicilian Defense)
+open: Open Sicilian with f3 | Sicilian Defense with ...e5 and ...d5
+big: Many pieces are gone and there is one open file. White has it now with both rooks. The pawn count is level, so if you hold d7 and trade a pair of rooks the position is about equal.
+next: Offer the queen trade and bring the king to e8 so that d7 is covered. Then your e- and f-pawns can move forward. The bishops are of the same colour, so trading them leads to an even rook ending.
+## Your game, 11 December: move 9 (Owen's Defense)
+open: King's pawn opening with d4 and Bd3 | Owen's Defense (1...b6) with ...Bxg2
+big: Black took a rook on h1, but the bishop may never get out. You have two minor pieces for it once you win it. The black king on e8 and the pin on the e-file are your extra chances.
+next: The knight on e5 is pinned to the queen, so f4 or dxe5 wins it or a pawn. You then have extra minor pieces against a rook. Develop the d2 knight to e4 or f3 and avoid giving Black's rooks open files.
+## Your game, 11 December: move 18 (London System)
+open: London System (2.Bf4) | London with ...c5 and ...Qb6
+big: You won the b2 pawn but opened the h-file next to your king. With queens on, White's e5 knight and heavy pieces are dangerous. Without queens, the pawns are level and this is a normal game.
+next: It is a level ending. Bring the king to g7 and g6, where it attacks e5 with ...f6. Hold b5 with the bishop and push the a-pawn when the rooks allow it. White's e5 pawn is as weak as your b5 pawn.
+## Your game, 23 December: move 10 (Sicilian Defense)
+open: Open Sicilian with 4.Ng5 | Sicilian Defense
+big: White lost time with the knight and tries to hold a big e5 pawn. That pawn is the key to the position: if it falls, your d4 pawn and pieces take over the centre. Your g4 knight is less important than breaking e5.
+next: Trade the strong d6 bishop, then develop with ...Bb7 and ...Rc8. The f-file is open and your rook is on it. White's queenside is undeveloped, so use the next moves for ...Qh4 or ...Qf6.
+## Your game, 21 December: move 13 (Caro-Kann)
+open: Fantasy Variation (3.f3) | Caro-Kann Defense, ...Nf6 and ...g6
+big: The centre is locked, both kings have pawns running at them and Black's are closer. In a locked race you need the shortest route. The g7 bishop and the h-file are what matters, not the pawns you lose on the queenside.
+next: You gave a piece, and Black's king has almost no cover. Bring the knight from g1 to h3 and g5 and use the rook on the h-file with Rxh7+ ideas. The e6 square is a great post for the f4 knight.
+## Your game, 12 December: move 19 (Sicilian Defense)
+open: Open Sicilian | Sicilian Defense, ...e6 and ...Bc5
+big: The f-pawn push opened Black's bishop on b7 towards your king. You have the d-file and pressure on d7. The way you recapture decides who controls the long diagonal and the f-file.
+next: Black's rook on f2 aims at g2, and the c6 bishop helps. Protect g2 with the g3 rook, chase the queen with Rg5 and offer trades. With one pair of rooks gone your knight is at least as good as the bishop.
+## Your game, 12 December: move 18 (Modern Defense)
+open: Queen's Gambit (d4 and c4) | Queen's Gambit Declined with ...Be7
+big: You have a knight on a great square and Black has a passive bishop on c8. If the knight has to go back, the edge is gone. The c-file and the e5 square are your trumps for the whole game.
+next: Your rook on the seventh rank ties Black down. Black will offer a repetition with ...Rf7 and ...Rf8, and you can accept it. If you want more, bring the king to g3 and f4 and the knight to e1 to chase the d3 bishop.
+## Your game, 15 December: move 13 (French Defense)
+open: Advance Variation (3.e5) | French Defense
+big: You have the dark squares and Black's bishop on d7 is the typical bad French bishop. Black's play is on the c-file. As long as your c5 bishop or a pawn holds that point, Black stays passive.
+next: Trade queens and bishops and then take on b4. You get active rooks and a passed a-pawn soon. The e5 pawn keeps Black's king boxed in, so protect it and bring your king to the centre.
+## Your game, 12 December: move 11 (Italian Game)
+open: Queen's Gambit with Nc3 and e3 | Semi-Tarrasch Defense (...c5)
+big: Black is behind in development with the king on e8, and the a4 queen looks right at it. In open positions like this, the initiative is worth more than the structure. You want to keep the king from castling.
+next: You are the exchange up with Black's king out in the open. Offer the queen trade with Qc3, put the rook on e1 and advance the b-pawn. Black's only strong piece is the c5 bishop, so trade it.
+## Your game, 12 December: move 9 (Sicilian Defense)
+open: Grand Prix Attack (Nc3 and f4) | Sicilian Defense with ...e5
+big: You gave a piece and got a bishop back, and now your f4 bishop hangs. White's king is still in the centre with open files in front of it. Checks on the e-file are the way to solve the problem.
+next: The white knight on a8 cannot get out, so play ...Bb7 and collect it. You then have active bishops and extra pawns for the exchange. Get the king off the d-file and use your centre pawns.
+## Your game, 18 December: move 17 (Sicilian Defense)
+open: Open Sicilian | Sicilian Defense with ...e5
+big: White has a wonderful knight on d5, you have two bishops and a passed pawn after the recapture on d4. If you can open the long diagonal and the e-file, the knight will not be enough for White.
+next: Your rook jumps to e3 and hits a3 and f3, and the d4 pawn supports it. The f6 queen and b7 bishop aim at the king. White's extra d5 pawn blocks your bishop, so think about winning it back first.
+## Your game, 18 December: move 8 (Other openings)
+open: Queen's Gambit setup (d4, c4 and d5) | Benko Gambit move order (...c5 and ...b5)
+big: You opened the b-file and have a well-placed bishop on f5. White has the space but the c3 knight and the a1 rook are loose. The g7 square is waiting for your other bishop, which would then rule the diagonal.
+next: White retakes on c4 and you take on d5 with a pawn to the good. Trade queens or take on e3, then finish with ...Bg7 and castling. Your centre pawns and the b-file give you a lasting edge.
+## Your game, 25 December: move 32 (Other openings)
+open: Centre Game (2.d4) | Centre Game accepted, ...g6 setup
+big: You are under a direct mating attack on c2 and have to forget about pawns. In queen endings a perpetual check is a normal result. The safest king decides who can play for more.
+next: Black keeps giving checks and you keep checking back, so a draw is the fair result. Hold c2 and b3 and stay near the queen. Do not walk the king up the board, because Black's queen has more open lines.
+## Your game, 22 December: move 23 (Philidor Defense)
+open: King's knight opening with 3.d4 | Philidor Defense with ...Bg4
+big: You are winning in the long run with two bishops against two knights in an open position. Knights live from forks, so take their squares away first. After that the extra pawn and the bishops do the rest.
+next: Black takes the bishop, and Rf5+ trades the rooks. That leaves your bishop against a knight with two extra pawns. Bring the king to d4 to take c4 as well, then make a passed pawn.
+## Your game, 22 December: move 34 (Sicilian Defense)
+open: Grand Prix Attack (Nc3 and f4) | Sicilian Defense with ...a6
+big: A bishop against pawns: they are dangerous only while they cannot be stopped from one diagonal. Your bishop can hold both queening squares from the h2-b8 line. Then your king and h-pawn win the game.
+next: If c7 comes, take it and the last pawn falls soon. Bring the king to e6 and d6 to pick up the queenside pawns, then push the g- and h-pawns with the bishop's help. White's king cannot be on both sides.
+## Your game, 12 December: move 31 (King's Indian Defense)
+open: Queen's pawn opening with c4 | King's Indian Defense with ...Bg4
+big: A queen beats a bishop and knight if she stays away from forks. The weak white points are the pawns on a3, e4 and h3 that no piece can guard all at once. You win by attacking two things at the same time.
+next: Take on e4 as soon as it is safe, then give checks to win the bishop or more pawns. Keep the king on dark squares away from knight forks. The h6 pawn becomes a runner once White's g- and h-pawns are gone.
+## Your game, 9 December: move 25 (Sicilian Defense)
+open: Alapin Variation (2.c3) | Sicilian Defense with ...g6
+big: Your king has lost its pawn cover, and Black's queen and bishop work on the light squares. You are a pawn down. The plan is to put your bishop back in front of the king and trade queens if you can.
+next: Your king is covered by the g2 bishop. Push b5 to make a passed pawn on the queenside, because that is your best chance. Keep f2 protected and avoid the ...e4 push by staying active on the seventh rank.
+## Your game, 24 December: move 24 (Pirc Defense)
+open: King's pawn opening with d4 and Nc3 | Pirc Defense (from the Modern)
+big: You are behind in pawns, so material alone will not save you. Active squares can. Your knight has a hole on d5 where no pawn can chase it. Black wants to use the c-pawn and the bishop to break through.
+next: You have a rook for a bishop, but Black's c-pawn is close to queening. Bring the king to e2 and d3 to pick it up. The rook belongs on d4 to win d6. It is hard to hold, so stay as active as you can.
+## Your game, 12 December: move 34 (French Defense)
+open: Advance Variation (3.e5) | French Defense with ...Qb6
+big: With two extra pawns the plan is simple: king to the centre and push the connected d- and e-pawns. Black hopes for bishop checks and a knight fork. Improve your king first and the pawns will move by themselves.
+next: Your king is a giant on d5. Keep the c6 knight, hold everything protected and play a5 to open a second front. When Black gives ground, trade a pair of pieces and the passed pawns win.
+## Your game, 16 December: move 32 (Sicilian Defense)
+open: Rossolimo Attack (3.Bb5) | Sicilian Defense, ...d6 with ...exf6
+big: You have a far-advanced h-pawn and a bishop against a knight. Knights are bad at stopping rook pawns, so the h-pawn alone ties White down. White needs your g5 pawn or a queenside race to survive.
+next: Your king and bishop stop the b- and c-pawns. Then ...g4 or ...f4 opens the way for the h-pawn, and the knight cannot cover everything. Keep the bishop on the h2-b8 diagonal until the race is won.
+## Your game, 10 December: move 21 (Sicilian Defense)
+open: Italian-style Sicilian (Bc4, c3 and d4) | Sicilian Defense with ...e6 and ...d5
+big: The structure around your king is broken, but in an ending that hardly matters. Active rooks do. You should give the rook the best square, even if a pawn falls, because White's knight is also in danger on c7.
+next: Your rook is on the second rank and your d-pawn is passed, which holds the balance. Push ...d3 when it helps and bring the king up. White will take b4, and then activity is worth more than the pawn.
+## Your game, 24 December: move 32 (Sicilian Defense)
+open: Open Sicilian with g3 (from 2.Ne2) | Sicilian Defense, ...g6 with ...d5
+big: Rook and bishop against two rooks is normally losing, so you need the white king. Your bishop and rook control the light squares next to it. Your pawns can join in and make threats faster than White's extra exchange counts.
+next: Your pawns on f5, g5 and h4 are your chance: push ...f4 and ...h3+ to box in the king. White's a-pawn is fast, so the rook must be ready to go behind it. Look for a perpetual check around g2.
+## Your game, 12 December: move 27 (Sicilian Defense)
+open: Smith-Morra Gambit | Sicilian Defense, Morra accepted
+big: You have a rook, active pieces and pawns against an extra knight. The knight on c3 keeps White together. In endings a small number of pawns makes a draw likely, so trade down in the right way.
+next: You reached a rook ending that should be a draw. Put the rook on g3 to attack g4 from behind, keep the king in front of the h-pawn and push your two queenside pawns to keep White busy.
+## Your game, 8 December: move 32 (Sicilian Defense)
+open: Unusual Sicilian with 2.Qf3 | Sicilian Defense
+big: Queens are off, so the kings can fight. White's pieces look active but stand close to your king, where they can be chased. The e5 pawn is hard to hold, and activity is your compensation.
+next: Take the f3 knight at the right moment and win the h4 pawn. Your king on f5 is excellent and the g-pawn becomes passed. White plays on the queenside with the a- and b-pawns, so keep the rook flexible.
+## Your game, 15 December: move 27 (Sicilian Defense)
+open: Bowdler Attack (Bc4) with Ng5 | Sicilian Defense with ...e6 and ...d5
+big: White has a strong knight on e4 and wants open lines on the kingside. You have a bishop, a passed c-pawn mass and space on the queenside. A bishop facing two rooks on the long diagonal can turn the game at once.
+next: You have more pawns and both rooks are active. Take on f5, win the h6 pawn and then push the queenside pawns. White's rooks have only one plan on the g-file, and your king blocks it.
+## Your game, 8 December: move 30 (King's Indian Defense)
+open: Queen's Gambit setup with g3 and e3 | King's Indian Defense with ...c5
+big: With queens on and few pieces left, king safety decides. Your light squares are weak and White's g2 bishop is strong. You want your bishop out with tempo and your queen active near b3 or b1.
+next: White gives checks on d4 and d8, and you can only shuffle between g7 and g8, so this is a draw. Your bishop on h3 keeps White's king just as nervous. If White stops checking, ...Qb1+ is your own attack.
+# transform
+Fantasy: turn space into pressure | fantasy | The centre is closed, so play around it. Trade on f5 or put a knight on c4 to hit d6. Black's f4 knight is strong, so offer Bg3 or swap it off. Then your rook gets the f-file it was built for.
+Fantasy: closed centre with castling long | fantasyclosed | A check on g5 is met by f4 with tempo, and your knight goes to e4 and on to d6. You have an extra pawn on c5 and safe squares for all pieces. Black needs ...bxc5 and quick play on the b-file.
+Fantasy vs ...g6: start the h-pawn | fantasyg6 | If the queen takes on d4, Rd1 chases her and h5 opens the file at the king. Black's queen can give a check or two, so step to f1 calmly. Your extra development and the g- and h-files decide.
+Scandinavian: the d2 bishop wakes up | scandiqa5 | Take back on g3 with the f-pawn so your rook gets the f-file. Then Ne5 hits the queen and the pawns. Black is not castled yet, and c4 followed by d5 would open the position when you are ready.
+Scandinavian: use the big centre | scandinf6 | Your d5 pawn is strong and both bishops are ready to go. If Black gives the exchange on f4, take it and collect c7 next. After that push the d-pawn and trade queens.
+Scandinavian ...Qd6: harass the queen | scandiqd6 | When the f6 knight moves to h5, e6 uncovers your f4 bishop against the queen on b8. That is the idea to look for. If Black avoids it, castle and use the big e5 space edge.
+French Advance: keep the f5 knight under control | fradv | The c5 knight is your strongest piece, so support it with b4. Take on f5 when Black has to spoil the pawns, then a rook on e1 and the queen can swing to the kingside. The e5 pawn gives you the room for that.
+French Advance: defend d4 and gain space | fradv | Black will open the a-file with ...a5. Hold b4, bring a knight to d4 and castle. The g6 knight is short of squares and your dark squares are strong. A slow squeeze is better than a quick attack here.
+Steinitz French: h-pawn before anything | frstein | If Black answers ...g6, the dark squares f6 and g7 are open for your queen for the rest of the game. Chase the queen on a2 with Ra1 and bring the knight from b2 to d3 and f4. Your king is airy, so do not lose time.
+Winawer Poisoned Pawn: the h-pawn runs | frwin | Your h-pawn is two squares from h7 and cannot be stopped easily. Trade pieces, starting with Bb5+ or Bf3 against the g2 rook. Black hopes for ...d4 and a quick castling long.
+Scotch Four Knights: pressure on f6 and d5 | fnscotch | An even ending with a small plus for you, because Black's pawns are split. Put a rook on d1, trade the bishops and use the knight against h6, f6 and c5. The f-pawn can go to f4 to push the e5 bishop.
+Spanish Four Knights: keep the bishops | fnspan | Push the f4 knight away with g3 or take it when it helps. Your bishops on b3 and c1 are better than the knights once the game opens. A rook on d1 and a5 for queenside space are useful quiet moves.
+Exchange QGD: minority attack | qgdex | Black takes back on f5, and Qb3 hits d5 and b6 together. That is exactly the kind of weakness the minority attack should create. Bring the a1 rook to c1 and keep trading minor pieces.
+Exchange QGD: the f3 and e4 plan | qgdex | You have your centre. The next choice is e5 to go for the king or exd5 and play against c6 and d5 on the e-file. The e2 knight belongs on f4. Make sure d4 stays protected.
+Slav: build e4 and gain time | slav | Black retakes on g6. The queen on h3 and a knight on g5 look at h7, and a rook can swing over the third rank. Black's play is on the c-file and b4, so keep an eye on b2 but stay on the kingside.
+Isolated pawn: break with d5 | qgaiqp | The structure has turned round: now Black has the isolated d-pawn. Your queen may be chased by ...Rc7, then put a knight on d4 and pile up on d5. Your king is safe, so there is no hurry.
+Maroczy: squeeze, do not rush | maroczy | Put a knight on d5 and answer trades by keeping the bind. The f5 push opens the kingside when your pieces are ready. Black has only the a5-a4 lever, so watch b3.
+English Attack: g4 and g5 | najeng | Your d5 pawn is passed and supported. Hit c5 with the queen and bishop, open the queenside with cxb5 when it helps and get the f1 bishop to h3. Black wants ...e4 to open the e7 bishop.
+Yugoslav Attack: safety, then storm | dragon | You are a pawn up and your d5 knight rules the board. Bring the other one to f4 against h5 and put the bishop back on e3 or d4. Trades of minor pieces kill Black's attack on the c-file.
+Italian: patient manoeuvres | italian | The queen goes to g3, a knight to g6 and the d2 knight to c4 or f3. Double rooks on the f-file. Your pawn front on d3, e3 and e4 covers all the squares Black's knights would like.
+Ruy Lopez: close with d5 and play a4 | ruy | You have a protected space edge and Black's queenside pawns are gone. Bring a knight to c4, trade the b5 bishop and push the c-pawn. The a-file will be contested, so get the c1 bishop out to connect.
+Philidor: use the extra space | philidor | Your bishop on e2 hits the h5 knight and the g-file is open for the d1 rook. Double there and aim at g7. The a4 knight can go to b6. Black's c4 push only helps if the bishops wake up, so stay fast.
+Mar del Plata: ...g5 and the pawn storm | kidmdp | Everything is ready for ...g4, backed by the rook on g7 and the h-pawn. White's king ran back to g1, and lines will open right there. Keep the c8 bishop, because it is the piece that sacrifices on h3 or g4.
+Mar del Plata: patience before ...f4 | kidmdp | Push ...g3 or take on f3 to open the g-file for your rook. The h6 and e6 bishops both point at White's king. White's pawns on the queenside are far, but they do not give mate.
+Exchange KID: neutralise the d5 bishop | kidex | Your rooks hit b2 and e4, and the passed d-pawn takes space. White's king comes to d3 to block it. Play ...Rb6 with pressure on b2 and slowly bring the king out. Your bishop is a bit better than the knight.
+Petrosian KID: open a second front | kidpetr | Your bad bishop has become a good one on g5. Double on the a-file, since that is the only open line, and bring a knight to h5 and f4. White will try c5, and your knights on a6 and f6 watch that.
+Sämisch KID: do not lose the initiative | kidsam | You have an extra pawn and the d3 square for your knight. After Bb4 play ...Nd3 and keep hitting. Your d6 pawn can fall, but the open centre and the g7 bishop are worth more.
+Fianchetto KID: pile up on e4 | kidg3 | Bring the knight back to c5 to look at d3 and e4, and use ...Ng7 to keep the kingside safe. ...a3 may loosen the queenside. White has more space, so your pieces should stay on active squares.
+Bayonet: meet the g5 knight | kidbay | The e6 pawn is cut off and will fall to your rook. You are an exchange up for a pawn, so trades favour you. White still has activity on the light squares, so put the king on g7 or h8 first.
+Tartakower: hanging pawns done right | qgdtart | Your pawns on c5 and d5 control the centre. Push ...a4 to trade the b3 pawn, and keep ...d4 for the moment it opens the e6 bishop. White has to sit and wait, while your rooks have the b- and d-files.
+Lasker: free yourself | qgdlasker | All problems are solved: the bishop is traded and your knight on c5 is stable. Put rooks on c8 and d8 and centralise the queen on d5. A small white space edge is all that remains, and it is not enough to win.
+Exchange QGD: hold and regroup | qgdex | Your knight heads for d6 through c8, the ideal square against the minority attack. From there it covers b5 and jumps to e4 or c4. The queen and rooks are ready to answer b4 with ...a5.
+Bf4 QGD: hit back in the centre | qgdbf4 | You have two bishops and an isolated d-pawn that is easy to protect. Develop with ...Be6 and put the rooks on c8 and d8. Attack b2 and look for ...d4 to open the game for the bishops.
+Catalan: neutralise the g2 bishop | catalan | Kick the e5 knight with ...f6 and play ...c5, the move that frees your position. Your knight on e4 and queen on d5 are both very active. White's weak light squares around the king are a bonus.
+Najdorf: fight for d5 | najbe2 | You have a strong pawn on e4 and a bishop pointing at h2. Bring a rook to e8, the queen to d7 and start a kingside attack with ...Ng4 or ...f5. White's extra space on the queenside is blocked for now.
+Najdorf: g5 has arrived | najeng | White takes on d5, and then ...f6 opens the f-file for your rook. Your queen on c4 already presses d5 and c2. White's bishop has gone, so the light squares belong to you.
+Dragon: strike on the c-file | dragon | A lot of pieces came off: White takes on f6 and then on d2. You are the exchange down for a pawn, so use the bishop on c6 against f3 and push the centre pawns. The king comes to f7. Activity is needed for a draw.
+Sveshnikov: activate the bishop | sveshnikov | Your bishops on e4 and f4 cut through White's uncastled position. Bring the queen to c5 or b7 and put a rook on the open file. White has an extra queenside pawn, so keep the threats coming.
+KIA French: win the race | kiafr | You broke through first. After the trade on d4 your queen takes back and hits b2, e5 and f2. White's pieces on the kingside have no targets. Take the e5 pawn and trade queens.
+KIA with a full centre: queenside space | kia | White takes back on d5 and the game is level and open. Play ...Rad8 to hit that bishop, trade the light bishops and use ...f5 and ...c4 to take the centre again. White's e-pawn needs watching.
+Scotch Four Knights: the f6 pin | fnscotch | Your d4 bishop is the best piece on the board. Bring the king to g6 through h7, use ...a5 to stop b4 and contest the d-file. The doubled f-pawns hold the centre, so the ending is level.
+Fork trick: use the two bishops | fnfork | You get rooks and passed pawns against two minor pieces. After the recapture on b3 your rook is active and the a-pawn can run. Trade one pair of rooks and push the a-pawn with the other rook behind it.
+Alapin: play against the isolated pawn | alapin | White wins the c6 pawn back and the position is even. Play ...Nd7 and ...Qe5 to centralise. Then a rook on b8 presses b2, and your compact kingside gives White nothing to attack.
+Closed Sicilian: hold the centre, then expand | closed | Push ...f4 to take space and lock out the g2 bishop's friends. Your knights on d4 and e7 support it, and c4 opens the queenside later. White's g4 pawn left holes on f4 and h4.
+Against the London: open the centre | london | The break is ...e5, and your rook on e8 supports it. If White closes with b5, the knight goes to a5 and c4. White's attack is gone because the strong bishop has been traded.
+Ruy Lopez: open the c-file | ruy | White takes the e7 bishop back, and ...Be6 leaves you with an active queen and a pawn mass on b5 and c5. Trade queens on b3 if asked, then push the c-pawn with a rook behind it.
+Reversed Sicilian: space and safety | english | If White takes on d4, ...b5 chases the queen first and keeps your centre healthy. The d5 bishop neutralises the one on g2. White's rooks on the c-file have only c7 to look at, so keep it covered.
+Taimanov: hit c4 and d5 | taimanov | Both sides have hanging pieces, so calculate forcing moves first. White will strike with Nf5 against e6 and d6. Your f4 knight hits e2 and your king is castled. Trade queens if you get the chance and use the e-file.
+# defense
+Survive the Fried Liver | friedliver | You return the knight and get your king to c8 behind ...Bd7. Then the open lines work for you too. White has pawns for the piece, so trade queens and develop the f8 bishop to d6 with tempo.
+Knight attack on f7: 4.Ng5 | twoknights | White takes on d3 and you castle. You are a pawn down with a big lead in development. Put the queen on c7, a rook on e8 and the bishop on f5, and use ...c5 to bring the a5 knight back into the game.
+Refute the Halloween Gambit | halloween | You are a clear piece up. If White plays c3, do not grab more than one pawn. Develop with ...Be7 and ...O-O, give back a pawn if it helps and trade queens. The knights on c6 and g6 hold the centre.
+Belgrade Gambit: stay calm | belgrade | You have an extra pawn on d4 and no problems. Trade the f3 knight to keep the pawn safe, castle and put the rooks on the e-file. White has some light-square play, so meet h3 by taking on f3.
+Smith-Morra: the e5 shock | morra | You are still a pawn up, even if it is an isolated one on d6. Put the bishop on c6, trade the c4 bishop with your e5 knight and use the d6 pawn to control e5. Every trade makes the attack weaker.
+Grand Prix: f5 is thrown at you | grandprix | The attack is over and the position is even. Offer the queens, double rooks on the f-file and use the g7 bishop. White's b2 pawn is weak and your centre pawns can start moving.
+Dragon: stop h4-h5 | dragon | Trade the bishops on g7 with the king and then ...e5 kicks the d4 knight. The c2 square is under fire from your queen and rook. White's h-file attack is blocked, so your centre pawns can roll.
+Najdorf: f5 and g6 are coming | najbg5 | Material is level and both kings are a bit open. Bring the c8 bishop to d7 and b5 to trade White's attacker on f1. Then the knight goes to c4 or a4 and the attack changes sides.
+Najdorf: e5 with the f-file open | najbc4 | You hit e5 and will win it soon. White's queen and rook stand near your king, but g6 and the e7 bishop hold. A check on c5 wins time if the bishop leaves e3. After that ...b4 pushes the last defender away.
+London: the Ne5 and f4 attack | london | Your knights cover f5, e4 and f7, so h6 ideas do not break through. Play ...f6 to chase the e5 knight and trade on d4 to open the c-file. The rook on c8 is already there. White has to castle at some point.
+Sämisch: h4-h5 at your king | kidsam | White's king is in the middle and the centre is open. If e5 comes, the knight goes to e8, c7 and e6, where it hits d4. Your rook on b8 presses b2. Keep the pawn on h5 and White's attack does not move.
+King's Indian: early h4 | kidh4 | If White takes on c4, ...b5 gains time and ...Nxe4 becomes a threat. Your d7 knight wants c5 against e4 and d3. The h6 pawn locks White's own h-file, so your king is safer than it looks.
+KIA: h4, Bf4 and Ng5 | kiafr | You broke the e5 wedge and have the active pieces. Put a knight on d5 and push the c-pawn. White's h3 and f1 knights are out of play. Trade the e4 bishop if you can and the rest is easy.
+Evans Gambit: return the bishop to safety | evans | White's queen has to move from b5. You are a pawn up, so develop with ...Nec6 or ...d5 to open the c8 bishop. White has the space and the a3 bishop, and returning the pawn for free development is fine.
+Scotch Gambit: e5 hits your knight | scotchgambit | You have the two bishops and a solid centre. Play ...Qe7 or ...f6 to break the e5 pawn, and use the half-open b-file. White's f-pawn has moved, so the g1-a7 diagonal is open for your c5 bishop.
+Early queen attack 2.Qh5 | wayward | You hit the centre with everything developed. Trade on e4, play ...c6 to cover d5 and the b4 knight, then castle. White's queen on f3 blocks her own pieces, so open the d-file soon.
+Vienna Gambit: 5.Qf3 | vienna | White's king will not find peace. If the queen goes back, ...Qd5 offers a trade or a strong post. Your bishops on c5 and c8 have open lines and the c3 pawn takes away the d2 and b2 squares.
+King's Gambit: hold the extra pawn | kg | You are a pawn up and the pawns on f3 and g4 shut in the h1 rook. Bring the queen back to f7, develop the knights and castle long. White has a strong centre, so finish development before opening lines.
+Exchange QGD: opposite castling | qgdex | White has to take c3 with the queen. Trade queens or push ...a3 to loosen the king. The c-pawns and rooks on b8 and e8 then work together. White's kingside attack is over because the g-pawn is gone.
+King's Indian as White: meet ...g5 | kidmdp | Your c6 knight shuts the queenside down and wins the a7 pawn later. Black will throw ...h4 and ...h3 at you, so keep the g-file closed and be ready to take on h3. Trade the c8 bishop with a rook if you can.
+Fantasy: the check on h4 | fantasye5 | The queen on b2 is in trouble and your d6 pawn is strong. If Black takes on g1, take back and use Rg2 and Bc3 to gain time. Then develop the f1 bishop. Your king is fine in the centre because the queens usually come off.
+Ruy Lopez: the Fishing Pole | fishing | You are a pawn up and Black's attack has no pieces left. Your e5 knight goes to c4 to trade the d6 bishop. Then play Bg5 or Bf4 and bring the rook to e1 against the e4 pawn.
+Stafford Gambit: play d3 and stay solid | stafford | You are a pawn up with a safe king. Push f4, put a rook on e1 and use the d2 knight on b3 or c4. The black king on b8 is the next target. Every trade brings you closer to a won ending.
+Englund Gambit: watch b2 | englund | The pawns are level again, but you have the bishop pair and Black has lost many moves with the queen. The knight goes to c4 to chase her again. Then develop the f1 bishop, castle and gain space with h4-h5 or f4.
+Traxler: take and step aside | traxler | You are a rook up for a pawn, though the h8 knight is trapped for now. Play Qd2 and h3 to give the king air, trade on f6 and bring the bishop back to b3. Black's attack ends once the queens or bishops come off.
+Dragon as White: the race with ...Rc5 | dragon | You gave a piece for pawns on g6 and h5 that stand next to the king. Continue with Qg2 or gxf7+ and h6 to open the files. Black's counterplay with ...Nc4 is real, so keep each move a threat.
+Blackburne Shilling trap | shilling | You have an extra centre pawn, even if it is doubled. Play f3 against the pin, then e5 or exd5. The b3 bishop and the e-file give you easy pressure and Black has no compensation.
+Albin Countergambit | albin | You are a pawn up and the d4 wedge will fall. After Black takes on b3, Rh3 brings the rook along the third rank and wins that pawn back. Then develop with g3 and Bg2, or keep the h5 space.
+Budapest Gambit | budapest | The b4 bishop has to decide. After it goes to c5 you can trade it or play Nd4 and b4 with queenside space. Your long-term plan is c5 and pressure on the d-file. Black's kingside chances are small.
+French Advance: the poisoned b2 pawn | fradv | You have two minor pieces against a rook and pawn in an ending. Put a knight on d4 and the other on c2 or b5, and trade rooks. The knights are stronger than the rook while the files stay closed.
+# endgame
+## Opposition: win with one extra pawn
+big: In king and pawn endings the king is the strongest piece and the pawn is only the prize. The side with the extra pawn wins if the king gets in front of it with a pawn move to spare. The other side draws by standing face to face with that king.
+next: From here the pawn walks in: the king on f6 covers e7 and f7, so play e6, e7 and e8. Do not hurry with the pawn if Black's king can still get in front of it.
+## Opposition: draw a pawn down
+big: One pawn is only enough if the stronger king leads the way. Here the white king is not in front of the pawn yet. Your king wants to stay on the pawn's file and answer the white king by standing directly opposite it.
+next: White can protect the pawn only with Ke6, and that is stalemate. If White does anything else, you take on e7. Remember the last retreat: always straight back, then to the side where you face the king.
+## Lucena: build a bridge
+big: This is the most important winning position in rook endings. The pawn is one step from queening and only your king is in the way. White wins by freeing the king and having a shield ready against side and rear checks.
+next: The rooks come off and queen against bare king is a simple win. Bring the king close, cut off one rank or file at a time and watch out for stalemate.
+## Philidor: the third-rank defense
+big: Your king already stands on the queening square, which is half the draw. The other half is the rook: it has to keep the white king from getting to the sixth rank. Passive defense on the back rank loses more often than it holds.
+next: White's king has no shelter from your checks, because the pawn already stands on e6. Keep the rook far away at the bottom of the board and go on checking. If the king comes too close to your rook, just go back behind the pawn.
+## Vancura: hold against the a-pawn
+big: With a rook pawn, the white rook in front of its own pawn is almost dead. White can only win if the king reaches the pawn and frees that rook. Your rook therefore attacks the pawn from the side, so the white rook can never leave.
+next: Keep checking from the side or go back to attack the a7 pawn. White's king cannot hide without giving up the pawn. Your own king stays on g7 or h7 the whole time.
+## Four against three plus an outside pawn
+big: The pawns on the right are nearly balanced, and the a-pawn is far away from them. That makes it a decoy: Black's king must catch it, and then it is too far from the other wing. The plan is about distance, not about queening the a-pawn.
+next: Your king eats f7 and g6 while Black is busy on the a-file. After that your g- and h-pawns walk in with the king in front of them. Even ...g5 does not help Black, as you get a passed pawn first.
+## Rook behind the passed pawn
+big: A passed pawn needs its rook behind it. Each step forward gives your rook more room and takes room from Black's rook, which has to stand in front. Your king is free to walk, Black's is not.
+next: Black's rook is stuck on a8 and the king has to watch b7. Walk your king over to the kingside pawns, or to the b-file to help the pawn. Black cannot stop both.
+## Carlsbad rook ending: the weak c6 pawn
+big: In this structure a backward pawn on c6 ties Black's rook to a passive job. White has the active rook and more space. One weakness is rarely enough to win, so the plan is to fix it and then create a second one on the kingside.
+next: You have won the c6 pawn and Black looks for counterplay with the rook on the b-file. Take e4 as well, then use your passed d-pawn. The active king on f4 covers the kingside for you.
+## French ending: good knight, bad bishop
+big: Black's pawns stand on the same colour as the bishop, so it bites on its own pawns. Your knight on d4 cannot be chased. Your king can go in on dark squares, and Black has only waiting moves.
+next: Play h4 and h5 to fix the kingside pawns on light squares, then bring the king to f4 or go round to the queenside. Black can only shuffle the bishop. Break when your king and knight are both ideal.
+## Isolated pawn ending
+big: An isolated pawn is less of a problem with only one minor piece each. It gives your king c4 and e4 to look at. White wants to block d5 and use the bishop on both wings, while you want your knight and king active.
+next: Your king and knight cover all the entry squares. Wait with useful moves, put the knight back on c6 or e6 against d4 and answer g4 or h4 without creating new weak pawns. White has no way in.
+## Queen against a pawn on the seventh
+big: A queen wins against a knight pawn on the seventh, even with your king far away. The trick is to force Black's king in front of its own pawn. In that moment there is no threat and your king can take a step.
+next: Repeat the staircase: check, force the king to b1, and bring your king one step nearer. When it reaches the third rank next to the pawn, you give mate or take it.
+## Wrong bishop draw
+big: Some extra material wins nothing. A rook pawn needs a bishop that controls the corner where it queens. Here the corner is dark and the bishop lives on light squares, so your king only has to reach it.
+next: The bishop is gone, the pawn is gone and only the kings are left, so it is a draw. Look for this ending whenever you are losing: trade everything except a rook pawn with the wrong bishop.
+## Opposite bishops: hold a pawn down
+big: Opposite-coloured bishops are the best friend of the side that is behind. White's bishop can never attack what stands on dark squares. Your plan is a wall: king and bishop both guard the squares the passed pawn must cross.
+next: The wall stands. White's king cannot get past your king and dark-squared bishop, and the white bishop has nothing to hit. Shuffle the bishop on the diagonal and only move the pawns when you must.
+## Triangulate to win
+big: Neither side has a pawn move, so the whole game is about who must move. If it were Black's turn, Black would have to give way. Your king has three squares to go round, Black's has only two, and that is how you hand over the move.
+next: You have a new queen and the c-pawn is ready to follow. The win is easy: push c7 or give mate with king and queen. Just keep an eye on stalemate.
+## Four against three on one side
+big: With all pawns on one wing and rooks on the board, one extra pawn is usually not enough. The defender needs an active rook and pawns that cannot be broken easily. Sitting with the rook on the back rank is what loses.
+next: Your rook stays behind White's pawns and your h5 and g6 pawns hold the king side. If g4 comes, trade pawns, because each trade brings the draw nearer. Keep the king on g7.
+## Outside passed pawn as Black
+big: Your passed pawn on e4 is protected, so White's king can never leave it alone. Your own king is free to walk around the whole board. That freedom is what wins the game.
+next: White is out of good moves and has to let your king in through g4 or g3. Then you take f4 and push the e- and f-pawns together. If White's king leaves the e-file, the e4 pawn runs.
+## Active king wins
+big: The pawns are equal, but your king can reach e5 and Black's cannot do the same. In pawn endings that is often enough. Use your king and spare pawn moves until Black runs out of safe replies.
+next: You are two pawns up with a king in the middle of the board. Create a passed pawn on the queenside with b5 or c4 and go with it. Black's g-pawn is easy to stop because your king is near.

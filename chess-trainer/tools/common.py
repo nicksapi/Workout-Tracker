@@ -24,6 +24,28 @@ def parse_file(path):
         e['moves'] = moves; e['start'] = start or 0
         yield e
 
+def load_plans():
+    """title -> (White's opening, Black's opening, bigger picture, what comes next), from openings.txt and plans.txt."""
+    read = lambda n: open(os.path.join(CONTENT, n), encoding='utf8').read()
+    ops = {}
+    for block in re.split(r'\n\s*\n', read('openings.txt').strip()):
+        head, big = block.strip().split('\n', 1); k, w, b = [x.strip() for x in head.split('|')]
+        assert k not in ops, k; ops[k] = (w, b, big.strip())
+    out, cur = {}, None
+    for l in read('plans.txt').splitlines():
+        l = l.strip()
+        if not l or l.startswith('# '): cur = None
+        elif l.startswith('## '): cur = l[3:]; assert cur not in out, cur; out[cur] = ['', '', '', '']
+        elif cur:
+            k, v = l.split(':', 1); v = v.strip()
+            if k == 'open': out[cur][:2] = [x.strip() for x in v.split('|')]
+            else: out[cur][dict(big=2, next=3)[k]] = v
+        else:                       # one line: title | profile[;w=other name][;b=other name] | what comes next
+            t, code, nx = [x.strip() for x in l.split('|')]; code, *names = code.split(';'); w, b, big = ops[code]
+            for n in names: w, b = (n[2:], b) if n[0] == 'w' else (w, n[2:])
+            assert t not in out, t; out[t] = [w, b, big, nx]
+    return out
+
 def win(cp):
     """Lichess win% model, from the mover's point of view."""
     return 100 / (1 + math.exp(-0.00368208 * max(-1500, min(1500, cp))))
