@@ -78,14 +78,15 @@ def node(b, line, left, main_line, prev, took):
         san = b.san(mv); r = ''
         if st in 'xb' and rep: b.push(mv); r = b.san(chess.Move.from_uci(rep)); b.pop()
         moves.append([u, san, cp, st, r])
-    alts = alts[:2] if main_line and left > 1 else []
+    lost = not line and (best < -700 or (best > 700 and best < 9000))
+    go_on = left > 1 and not (lost and main_line and left <= 5)      # a decided game needs no more moves
+    alts = alts[:2] if main_line and go_on else []
     for m in moves:          # good moves without a line of their own
         if m[3] == 'a' and m[0] not in alts: m[3] = 'g'
     mm = chess.Move.from_uci(main)
     o = {'c': why(b, mm, prev, took, line[0][1] if line else '', main_line), 'h': hints(b, mm, main_line and prev and threat(b))}
     if alts: o['w'] = {u: describe(b, chess.Move.from_uci(u), prev, took) for u in alts}
-    lost = not line and (best < -700 or (best > 700 and best < 9000))
-    if left > 1 and not (lost and main_line and left <= 5):
+    if go_on:
         o['n'] = {}
         for u in [main] + alts:
             on = main_line and u == main; mv = chess.Move.from_uci(u); t1 = b.is_capture(mv); b.push(mv)
