@@ -1,0 +1,11 @@
+{
+  "name": "chess-trainer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Chess puzzles from real openings: opening moves, middlegame plans, defense and endgames",
+  "scripts": {
+    "start": "python3 -m http.server 4175 --directory public",
+    "content": "python3 tools/build.py",
+    "test": "python3 tools/test.py"
+  }
+}

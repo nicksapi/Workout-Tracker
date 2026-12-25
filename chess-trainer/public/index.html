@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opening to endgame trainer</title>
+<meta name="claude:search" content="A chess puzzle trainer for positions from common openings. You play three to six moves on a board and get an explanation for each one, across openings, middlegame plans, defending attacks and endgames. Strong second-best moves are accepted and can be played on. Blue and white board with a cobalt header. Similar to chess.com or Lichess puzzles.">
+<meta name="theme-color" content="#23408e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Opening to endgame trainer</h1>
+    <p id="stats" aria-live="off"></p>
+  </div>
+  <nav class="wrap" id="modes" aria-label="What to train"></nav>
+</header>
+<main class="wrap">
+  <section id="stage" aria-label="Chess board">
+    <div id="board"></div>
+    <div id="nav">
+      <button id="first" aria-label="Go to the first move">⏮</button>
+      <button id="prev" aria-label="Back one move">◀</button>
+      <button id="fwd" aria-label="Forward one move">▶</button>
+      <button id="last" aria-label="Go to the current position">⏭</button>
+      <button id="flip">Flip</button>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+  <section id="panel">
+    <p id="where"></p>
+    <h2 id="task">Loading positions</h2>
+    <div id="steps" aria-hidden="true"></div>
+    <div id="say" role="status" aria-live="polite"></div>
+    <div id="acts"></div>
+    <div id="moves" aria-label="Moves"></div>
+    <div id="filters">
+      <label for="fam">Opening<select id="fam"></select></label>
+      <label for="side">Colour<select id="side"><option value="">Both</option><option value="w">White</option><option value="b">Black</option></select></label>
+      <label class="check" for="ends"><input type="checkbox" id="ends" checked> Include endgames when cycling</label>
+    </div>
+  </section>
+</main>
+<section id="progress"><div class="wrap">
+  <h2>Your record</h2>
+  <div id="bars"></div>
+  <div id="weak"></div>
+  <p class="fine">Every move was checked with Stockfish 16. Scores are in pawns from your side of the board. Missed positions come back sooner. Pieces by Colin M.L. Burnett.</p>
+</div></section>
+<script src="pieces.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

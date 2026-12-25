@@ -89,3 +89,8 @@ src/
 UI font is [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)
 (SIL Open Font License), self-hosted from `public/fonts/` so it works
 offline like everything else here.
+
+## Other apps in this repo
+
+- `interval-timer/`: interval timer for HIIT and running.
+- `chess-trainer/`: chess puzzles from real openings. See its README.
