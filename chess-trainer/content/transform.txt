@@ -16,7 +16,7 @@ plan: Bd2 set up a discovery on the queen. Use it, take the bishop or structure,
 
 ## Scandinavian: use the big centre | Scandinavian | w | main
 plan: Black has pieces but no space. Push d5 at the right moment, then take kingside space too.
-1. e4 d5 2. exd5 Nf6 3. d4 Nxd5 4. Nf3 g6 5. c4 Nb6 6. Nc3 Bg7 7. h3 O-O 8. Be3 Nc6 * 9. Qd2 {Connect the queen with e3 and prepare to castle long.} e5 10. d5 {Gain time on the knight. Trading would free Black.} Ne7 11. g4 {Take kingside space and fight for f5 before Black uses it.} e4 12. Nh2 {Sidestep. The knight will return to g4 or f1.} f5 13. O-O-O {Everything is developed and the king is safe.}
+1. e4 d5 2. exd5 Nf6 3. d4 Nxd5 4. Nf3 g6 5. c4 Nb6 6. Nc3 Bg7 7. h3 O-O 8. Be3 Nc6 * 9. Be2 {Develop first and keep the d-file open. Now d5 comes with more force.} e5 10. d5 {Gain time on the knight. Trading would free Black.} Ne7 11. g4 {Take kingside space and fight for f5.} f5 12. Qd2 {Connect with e3 and prepare to castle long.} e4 13. Nh4 {Keep pressure on f5 and g6 instead of retreating.}
 
 ## Scandinavian ...Qd6: harass the queen | Scandinavian | w | main
 plan: The queen on d6 is a target. Win time and dark squares with Nc4 and Bf4.

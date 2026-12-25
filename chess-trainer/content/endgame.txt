@@ -31,7 +31,7 @@ fen: 8/5pk1/6p1/7p/P6P/6P1/5PK1/8 w - - 0 1
 ## Rook behind the passed pawn | Rook endings | w | main
 plan: Put the rook behind your passed pawn. It gets stronger every step while Black's rook gets weaker.
 fen: 5rk1/5ppp/8/8/P7/8/5PPP/R5K1 w - - 0 1
-* 1. a5 {Push. The rook already stands behind the pawn.} Ra8 2. a6 {Force the blockade as far up as possible.} Kf8 3. a7 {Black's rook is now stuck.} Ke7 4. h3 {Make a safe square before the king moves out.} Kd7 5. Kh2 {The king joins and Black is tied to a8.}
+* 1. a5 {Push. The rook already stands behind the pawn.} Ra8 2. a6 {Force the blockade as far up as possible.} Kf8 3. a7 {Black's rook is now stuck.} Ke7 4. h4 {Take space and give the king an exit from the back rank.} Kd7 5. Kh2 {The king joins and Black is tied to a8.}
 
 ## Carlsbad rook ending: the weak c6 pawn | Rook endings | w | main
 plan: This is what the minority attack is for. Fix the weak pawn with the rook on c5, then gain kingside space.

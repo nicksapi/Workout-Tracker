@@ -4,7 +4,7 @@ plan: You own the centre and the half-open f-file. Bc4 aims at f7, c3 props up d
 
 ## Fantasy Variation: the f7 bomb | Caro-Kann | w | main
 plan: If Black grabs pawns with checks in this line, Bxf7+ drags the king off the queen. Remember the pattern: Bc4, c3, Bxf7+, Qxd8, Ke2, Ng5+.
-1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. Nf3 exd4 * 6. Bc4 {Do not hurry to retake. Development and f7 are worth more than the d4 pawn.} Bb4+ 7. c3 {Offer another pawn to open lines.} dxc3 8. Bxf7+ {The point. The king must take, and it stops guarding d8.} Kxf7 9. Qxd8 {Black's queen is gone.} cxb2+ 10. Ke2 {Keep the king off c1's capture square and let Black promote. The knight check is coming.} bxa1=Q 11. Ng5+ {Black has an extra queen on a1 that cannot help. The king is hunted down.}
+1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. Nf3 exd4 * 6. Bc4 {Do not hurry to retake. Development and f7 are worth more than the d4 pawn.} Bb4+ 7. c3 {Offer another pawn to open lines.} dxc3 8. Bxf7+ {The point. The king must take, and it stops guarding d8.} Kxf7 9. Qxd8 {Black's queen is gone.} cxb2+ 10. Ke2 {Step up and let Black promote. Kd1 is strong too. Either way the knight check is coming.} bxa1=Q 11. Ng5+ {Black has an extra queen on a1 that cannot help. The king is hunted down.}
 
 ## Fantasy Variation: solid 3...e6 | Caro-Kann | w | main
 plan: Against 3...e6 the centre stays closed. Develop fast, support e4 and be ready to castle long.
