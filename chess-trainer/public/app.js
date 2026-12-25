@@ -16,11 +16,10 @@ const CYCLE = ['opening', 'transform', 'defense', 'endgame'];
 
 /* ---------- saved progress: this browser, plus the viewer's own private record when the page offers one ---------- */
 const KEY = 'chess-trainer-v1';
-let S = { mode: 'all', fam: '', side: '', ends: true, sound: true, turn: 0, streak: 0, best: 0, rec: {}, t: 0 };
+let S = { mode: 'all', fam: '', side: '', ends: true, sound: true, turn: 0, streak: 0, best: 0, rec: {}, streakT: 0 };   // streakT: when a position was last finished
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
 let cloud = null, timer = 0;
 function save() {
-  S.t = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
   if (cloud) { clearTimeout(timer); timer = setTimeout(push, 1500); }
 }
@@ -28,7 +27,7 @@ let pushing = false;
 async function push() {
   if (pushing) { timer = setTimeout(push, 1500); return; }
   pushing = true;
-  try { await cloud.set({ rec: S.rec, streak: S.streak, best: S.best, t: S.t }); } catch {}
+  try { await cloud.set({ rec: S.rec, streak: S.streak, best: S.best, streakT: S.streakT || 0 }); } catch {}
   pushing = false;
 }
 async function connect() {
@@ -41,7 +40,7 @@ async function connect() {
     if (snap.exists) {
       const d = snap.data();
       for (const [id, r] of Object.entries(d.rec || {})) if (!S.rec[id] || S.rec[id].t < r.t) S.rec[id] = { ...r };
-      if ((d.t || 0) > S.t) S.streak = d.streak || 0;
+      if ((d.streakT || 0) > (S.streakT || 0)) { S.streak = d.streak || 0; S.streakT = d.streakT; }
       S.best = Math.max(S.best, d.best || 0);
     }
     cloud = doc; save(); stats();
@@ -203,7 +202,7 @@ function accept(mv, alt) {
 function finish(html, cp) {
   G.done = true; const p = G.p, clean = !G.miss, r = S.rec[p.id] || { n: 0, ok: 0, run: 0 };
   r.n++; if (clean) { r.ok++; r.run++; S.streak++; } else { r.run = 0; S.streak = 0; }
-  r.t = Date.now(); r.first ??= clean ? 1 : 0; S.rec[p.id] = r; S.best = Math.max(S.best, S.streak); save(); stats(); click('done');
+  r.t = S.streakT = Date.now(); r.first ??= clean ? 1 : 0; S.rec[p.id] = r; S.best = Math.max(S.best, S.streak); save(); stats(); click('done');
   $('task').textContent = p.title;
   say(html + `<p><b>${clean ? 'Solved without a mistake.' : `Finished with ${G.miss} ${G.miss === 1 ? 'miss' : 'misses'}. This one will come back soon.`}</b> You end at ${score(cp)}.</p><p>${G.marks.includes('alt') ? '<b>The idea of the main line:</b> ' : ''}${esc(p.plan)}</p>`);
   acts([['Next position', next, 'go'], ['Play it again', () => start(p)]]);
