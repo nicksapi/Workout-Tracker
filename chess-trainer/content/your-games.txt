@@ -1,0 +1,521 @@
+## Your game, 22 December: move 24 (Sicilian Defense) | Sicilian Defense | b | you
+intro: Queens and one pair of rooks are left. Your h5 rook looks active but has few squares, and nobody holds the e-file yet.
+white: trade pieces and take the e-file
+black: find a safe, useful post for the rook and use the space from the d4 pawn
+cat: transform
+was: f6g4
+note: In your game on 22 December you played Ng4 here and went from −0.2 to −5.9. The problem was hxg4.
+1. e4 c5 2. Bc4 e6 3. Nf3 d5 4. exd5 exd5 5. Qe2+ Be7 6. Bb5+ Bd7 7. Bxd7+ Nxd7 8. O-O Ngf6 9. d3 O-O 10. Bg5 Re8 11. Qd2 h6 12. Bf4 Qb6 13. c3 Bd6 14. Bxd6 Qxd6 15. h3 Ne5 16. Nxe5 Rxe5 17. Na3 a6 18. Rae1 Rae8 19. c4 d4 20. Nc2 Qb6 21. Rxe5 Rxe5 22. b3 Qd6 23. Ne1 Rh5 24. Nf3 * Rf5
+
+## Your game, 21 December: move 13 (London System) | London System | b | you
+intro: You are a pawn up and pressing on c3, but your king is still on e8 and the f3 queen looks at f6.
+white: open the centre with e5 before you castle
+black: keep the extra pawn, avoid tricks on the long diagonal and castle
+cat: transform
+was: b7b5
+note: In your game on 21 December you played b5 here and went from +1.3 to −2.9. The problem was e5.
+1. d4 Nf6 2. Bf4 c5 3. d5 d6 4. Nf3 Qb6 5. b3 Qa5+ 6. c3 g6 7. Bd2 Nxd5 8. e4 Nf6 9. Bd3 Bg7 10. O-O Bg4 11. h3 Bxf3 12. Qxf3 Nc6 13. Bc2 * a6
+
+## Your game, 18 December: move 11 (Four Knights) | Four Knights | w | you
+intro: Black grabbed the b2 pawn with the queen and has not castled. Your knight on d5 and bishop on f4 both look at c7.
+white: keep the initiative while the black queen is far from home
+black: trade the strong d5 knight and get the king safe
+cat: transform
+was: d5c7
+note: In your game on 18 December you played Nxc7+ here and went from +1.4 to −3.3. The problem was Bxc7.
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Bc5 4. Nxe5 Nxe5 5. d4 Bb6 6. dxe5 Qh4 7. g3 Qe7 8. Nd5 Qxe5 9. Bg2 Nf6 10. Bf4 Qxb2 * Rb1
+
+## Your game, 16 December: move 9 (Philidor Defense) | Philidor Defense | w | you
+intro: Black has active pieces and two bishops, but doubled c-pawns. Most of your queenside is still at home.
+white: develop quickly and trade the e4 knight
+black: use the open lines and the active knight at once
+cat: transform
+was: c1g5
+note: In your game on 16 December you played Bg5 here and went from −0.3 to −5.6. The problem was Nxg5.
+1. e4 e5 2. Nf3 d6 3. d4 Nf6 4. dxe5 Nxe4 5. exd6 Nc6 6. Bb5 Bxd6 7. Bxc6+ bxc6 8. O-O O-O * Nbd2
+
+## Your game, 19 December: move 10 (Four Knights) | Four Knights | w | you
+intro: Your king is on the open e-file line of the e7 queen, the c3 knight is attacked, and your e5 pawn bites at f6.
+white: get out of the pins and then win time on the f6 knight
+black: win the c3 knight or move the f6 knight with tempo
+cat: transform
+was: a2a3
+note: In your game on 19 December you played a3 here and went from +1.4 to −2.5. The problem was Nd5.
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. e5 Qe7 9. Bf4 d4 * O-O
+
+## Your game, 17 December: move 13 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's a4 queen lines up with your king through c6, and b5 is in the air. Your king has not castled.
+white: play b5 and open the queenside
+black: keep a6 and c6 covered and finish development with tempo
+cat: transform
+was: b7b5
+note: In your game on 17 December you played b5 here and went from +0.2 to −4.0. The problem was Qxa6.
+1. e4 c5 2. Nf3 Nc6 3. c3 d5 4. exd5 Qxd5 5. d4 Bg4 6. Be2 Nf6 7. dxc5 Qxc5 8. Be3 Qa5 9. b4 Qc7 10. O-O Rd8 11. Qa4 e6 12. Na3 a6 13. Rab1 * Bf5
+
+## Your game, 11 December: move 11 (Queen's Gambit Declined) | Queen's Gambit Declined | w | you
+intro: Black holds e4 with a knight and a bishop. Nothing is under immediate attack.
+white: take kingside space and challenge e4 when ready
+black: keep the e4 outpost and castle
+cat: transform
+was: f3h4
+note: In your game on 11 December you played Nh4 here and went from +0.6 to −3.5. The problem was Qxh4.
+1. d4 d5 2. Nf3 Bf5 3. c4 e6 4. Nc3 Bb4 5. a3 Bxc3+ 6. bxc3 c6 7. Bf4 h6 8. e3 Nf6 9. Bd3 Ne4 10. Qc2 Nd7 * h3
+
+## Your game, 24 December: move 11 (Pirc Defense) | Pirc Defense | w | you
+intro: You have an active knight on b5 and an eye on d6. Black's e5 knight wants to take your d3 bishop.
+white: keep both bishops and press on d6
+black: chase your pieces with ...a6 and open the b-file or c-file
+cat: transform
+was: e3h6
+note: In your game on 24 December you played Bh6 here and went from +1.8 to −2.3. The problem was a6.
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Nf3 Nf6 5. Bd3 O-O 6. h3 Nbd7 7. Be3 e5 8. Qd2 exd4 9. Nxd4 c5 10. Ndb5 Ne5 * Be2
+
+## Your game, 25 December: move 8 (Caro-Kann) | Caro-Kann | w | you
+intro: You have the big centre, Black has just castled and is asking what e4 will do.
+white: decide the centre first, then attack on the kingside
+black: take on e4 and use the tactics around your loose pieces
+cat: transform
+was: e3h6
+note: In your game on 25 December you played Bh6 here and went from +1.5 to −1.4. The problem was Nxe4.
+1. e4 c6 2. d4 d5 3. f3 g6 4. Nc3 Bg7 5. Be3 e6 6. Qd2 Nf6 7. Nge2 O-O * e5
+
+## Your game, 13 December: move 12 (Other openings) | Other openings | b | you
+intro: White's f3 pawn attacks two of your pieces at once. White's king is still on e1 and the dark squares around it are thin.
+white: win one of the attacked pieces
+black: answer with a bigger threat against the uncastled king
+cat: transform
+was: d6e5
+note: In your game on 13 December you played Be5 here and went from +2.1 to −0.7. The problem was c3.
+1. g3 d5 2. b3 e5 3. Bg2 Nf6 4. Bb2 Bd6 5. e3 c6 6. Nf3 e4 7. Nd4 Bg4 8. Ne2 Nbd7 9. d3 Qe7 10. Bxf6 Nxf6 11. dxe4 Nxe4 12. f3 * Qf6
+
+## Your game, 21 December: move 11 (Sicilian Defense) | Sicilian Defense | b | you
+intro: Your d5 knight is well placed but under pressure, and the e5 pawn hangs on it too.
+white: take on d5 at a good moment and win e5
+black: use the knight before White trades it and activate the queen
+cat: transform
+was: e6g4
+note: In your game on 21 December you played Bg4 here and went from +2.0 to −4.3. The problem was Qxd5.
+1. e4 c5 2. d4 cxd4 3. Qxd4 Nc6 4. Qd1 Nf6 5. Bd3 e5 6. Nf3 d5 7. exd5 Nxd5 8. Be4 Be6 9. O-O Be7 10. a3 O-O 11. Be3 * Nxe3
+
+## Your game, 18 December: move 20 (Four Knights) | Four Knights | w | you
+intro: You are a pawn up, but the h3 bishop covers your king's escape squares, so your back rank is weak. The e-file is contested.
+white: use the e-file without allowing a back-rank mate
+black: hit your queen and break into the first rank
+cat: transform
+was: e4d3
+note: In your game on 18 December you played Qd3 here and went from +2.1 to a lost position. The problem was Rxe1+.
+1. e4 e5 2. Nf3 Nf6 3. Nc3 Nc6 4. g3 Be7 5. Bg2 d5 6. exd5 Nxd5 7. d4 Nxc3 8. bxc3 Bg4 9. Qd3 exd4 10. Nxd4 Nxd4 11. cxd4 Bb4+ 12. c3 Be7 13. Bxb7 Rb8 14. Qe4 Bh3 15. Bc6+ Bd7 16. Bd5 O-O 17. O-O Bh3 18. Re1 Bg5 19. Ba3 Re8 * Qxe8+
+
+## Your game, 15 December: move 11 (Four Knights) | Four Knights | b | you
+intro: Knights face each other on e4 and c3, and the centre pawns are in contact.
+white: trade on d5 or e4 and use the extra space
+black: choose the right trade and add pressure to d4
+cat: transform
+was: d5c4
+note: In your game on 15 December you played dxc4 here and went from +0.9 to −4.0. The problem was Nxe4.
+1. d4 Nf6 2. c4 d5 3. Nc3 g6 4. Nf3 Nc6 5. Bg5 Ne4 6. Bd2 Bg7 7. e3 Bg4 8. Be2 e6 9. O-O O-O 10. Ne1 Bxe2 11. Qxe2 * Nxd2
+
+## Your game, 22 December: move 8 (Sicilian Defense) | Sicilian Defense | b | you
+intro: A Dragon setup, but White pushed the g-pawn early and has not castled.
+white: play g5 and chase the f6 knight
+black: stop that push or make White pay for it
+cat: transform
+was: f6g4
+note: In your game on 22 December you played Nxg4 here and went from −0.3 to −3.7. The problem was Bxg4.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 d6 7. Be2 g6 8. g4 * h5
+
+## Your game, 21 December: move 22 (Scandinavian) | Scandinavian | w | you
+intro: Kings are on opposite wings. Black already opened a line of attack on the h-file, while your centre is solid.
+white: keep the h-file under control, then attack the king on c8
+black: trade on g3 and double rooks on the h-file
+cat: transform
+was: d4d5
+note: In your game on 21 December you played d5 here and went from +0.2 to −2.3. The problem was hxg3.
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 c6 5. Bd2 Qc7 6. Nf3 Nf6 7. Bc4 Bf5 8. O-O e6 9. Bg5 Nbd7 10. Re1 h6 11. Bh4 Bd6 12. Qd2 g5 13. Bg3 Bxg3 14. fxg3 O-O-O 15. a4 Rdg8 16. b4 Bg4 17. b5 Bxf3 18. gxf3 h5 19. bxc6 Qxc6 20. Qd3 h4 21. Bb5 Qc7 * g4
+
+## Your game, 16 December: move 15 (French Defense) | French Defense | w | you
+intro: Black's king is in the centre and the queen has wandered to b4, close to your knights.
+white: bring the knights to better squares and gain time on the queen
+black: put a knight on f5 and attack d4
+cat: transform
+was: a4c5
+note: In your game on 16 December you played Nc5 here and went from +1.9 to −1.0. The problem was Nf5.
+1. e4 c5 2. c3 e6 3. d4 cxd4 4. cxd4 d5 5. e5 Nc6 6. Nf3 a6 7. Nc3 Qb6 8. Be2 h6 9. O-O g5 10. b3 Be7 11. Be3 g4 12. Nd2 h5 13. Rc1 Nh6 14. Na4 Qb4 * Nc4
+
+## Your game, 24 December: move 10 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's queen hits your e5 knight and only a knight supports it. Your king on g8 has an open diagonal in front of it.
+white: use checks before the rest of the army is developed
+black: deal with the attacked knight in a way that also gains time
+cat: transform
+was: h7h6
+note: In your game on 24 December you played h6 here and went from +0.4 to −1.9. The problem was Qd5+.
+1. e4 c5 2. Nf3 Nc6 3. Bc4 Nf6 4. e5 Ng4 5. Bxf7+ Kxf7 6. Ng5+ Kg8 7. Qxg4 Nxe5 8. Qf4 d6 9. d4 cxd4 10. Qxd4 * Nc6
+
+## Your game, 18 December: move 9 (Caro-Kann) | Caro-Kann | w | you
+intro: The bishops face each other on f4 and d6. Your queen has left d1, so d4 needs another look.
+white: protect d4 and bring the king to safety
+black: win d4 or trade the dark bishops and develop
+cat: transform
+was: f1e2
+note: In your game on 18 December you played Be2 here and went from +0.2 to −1.8. The problem was Nxd4.
+1. e4 c6 2. Nf3 d5 3. exd5 cxd5 4. Nc3 Nc6 5. d4 Bg4 6. Bf4 e6 7. h3 Bxf3 8. Qxf3 Bd6 * O-O-O
+
+## Your game, 21 December: move 9 (Caro-Kann) | Caro-Kann | w | you
+intro: You have the wider centre. Note that the f6 knight stands between your h4 bishop and the one on e7.
+white: use the space in the centre at the right moment
+black: move the knight with a discovered attack or break with ...c5
+cat: transform
+was: g1e2
+note: In your game on 21 December you played Nge2 here and went from +0.5 to −1.7. The problem was Nxe4.
+1. e4 c6 2. d4 d5 3. f3 Nf6 4. Nc3 e6 5. Bg5 Be7 6. Bd3 h6 7. Bh4 O-O 8. Qd2 Qe8 * e5
+
+## Your game, 17 December: move 13 (Sicilian Defense), game 2 | Sicilian Defense | b | you
+intro: White's e5 pawn has just hit your f6 knight, and White's rooks are aimed at your uncastled king.
+white: open the e-file before you castle
+black: resolve the centre calmly and castle
+cat: transform
+was: f6d5
+note: In your game on 17 December you played Nd5 here and went from +1.5 to −2.2. The problem was Nxc6.
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nc6 5. Bb5 Bd7 6. Nc3 a6 7. Bc4 b5 8. Bd5 Rc8 9. a3 e6 10. Bxc6 Bxc6 11. O-O Nf6 12. Re1 Be7 13. e5 * dxe5
+
+## Your game, 18 December: move 18 (Scandinavian) | Scandinavian | b | you
+intro: You are fully developed. White's kingside pawns have moved, so h2, g3 and f4 are weak.
+white: put a knight on f5 and trade your bishops
+black: bring the last rook in and press on the weakened kingside
+cat: transform
+was: c6c5
+note: In your game on 18 December you played c5 here and went from +1.9 to −0.3. The problem was Nb5.
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. Nf3 Nf6 5. d3 Bf5 6. Bd2 c6 7. Nd4 Bg4 8. f3 Bh5 9. g4 Bg6 10. Ne4 Qd8 11. Nxf6+ exf6 12. Nb3 Bd6 13. Ba5 b6 14. Bc3 O-O 15. Be2 Re8 16. O-O Nd7 17. Nd4 Qc7 18. Rf2 * Rad8
+
+## Your game, 25 December: move 9 (Italian Game) | Italian Game | b | you
+intro: You are a pawn up on c4, but White has two bishops and more open lines.
+white: put pressure on c6 and b7 and open the centre
+black: return to safety first: develop and castle
+cat: transform
+was: c6d4
+note: In your game on 25 December you played Nxd4 here and went from −0.1 to −2.5. The problem was Bxb7.
+1. c4 e5 2. Nc3 Nf6 3. e3 d5 4. d4 Nc6 5. Nf3 Bg4 6. Be2 Bxf3 7. Bxf3 dxc4 8. O-O exd4 9. exd4 * Be7
+
+## Your game, 16 December: move 20 (Sicilian Defense) | Sicilian Defense | b | you
+intro: You have a strong pawn centre. White's queen on h3 looks at e6.
+white: tie you to e6 and play against the centre
+black: put the bishop on its best square and use the open lines
+cat: transform
+was: f6g5
+note: In your game on 16 December you played Bg5 here and went from +1.5 to −1.0. The problem was Qxe6+.
+1. e4 c5 2. Bc4 Nc6 3. Nh3 e6 4. d3 d5 5. exd5 exd5 6. Qe2+ Be6 7. Bb5 Nf6 8. Nf4 Qd7 9. Nxe6 fxe6 10. O-O a6 11. Bxc6 bxc6 12. Re1 Kf7 13. Bg5 Be7 14. c4 h6 15. Bh4 Rhe8 16. Bxf6 Bxf6 17. Nc3 Kg8 18. Qf3 Rab8 19. Rab1 Rf8 20. Qh3 * Bd4
+
+## Your game, 12 December: move 11 (Caro-Kann) | Caro-Kann | w | you
+intro: The queens are gone. Your d4 knight stands between the d8 rook and your bishop on d3, and your queenside is undeveloped.
+white: step out of the d-file trouble and develop
+black: keep up the pressure on d4 while you are behind in development
+cat: transform
+was: c1g5
+note: In your game on 12 December you played Bg5 here and went from −0.4 to −2.8. The problem was Rxd4.
+1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. Nf3 exd4 6. Qxd4 Qxd4 7. Nxd4 Bc5 8. c3 Nf6 9. Bd3 O-O 10. O-O Rd8 * Bc2
+
+## Your game, 23 December: move 11 (Four Knights) | Four Knights | w | you
+intro: You are in good shape, but the black queen and knight line up against your king and your queen.
+white: remove the king from the danger zone
+black: jump in with the knight and fork something
+cat: defense
+was: c3d5
+note: In your game on 23 December you played Nd5 here and went from +1.1 to −4.6. The problem was Nf3+.
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. g3 Bc5 5. Bg2 a6 6. Nxe5 Nxe5 7. d4 Bxd4 8. Qxd4 d6 9. Bg5 h6 10. Bxf6 Qxf6 * O-O-O
+
+## Your game, 11 December: move 13 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's bishop on c4 looks at d5 and f7, and your king has not castled.
+white: win time on d5 and break through on f7
+black: strengthen d5 and f7 and then castle
+cat: defense
+was: d5c3
+note: In your game on 11 December you played Nxc3 here and went from −0.0 to a lost position. The problem was Bxf7+.
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 Nc6 7. O-O g6 8. f4 Bg7 9. Nxc6 bxc6 10. e5 dxe5 11. fxe5 Nd5 12. Bc4 Qb6+ 13. Kh1 * Be6
+
+## Your game, 13 December: move 9 (Queen's Gambit Declined) | Queen's Gambit Declined | w | you
+intro: Black's e4 pawn attacks your f3 knight, and the a5 queen looks along the fifth rank at your g5 bishop.
+white: move the knight without losing the bishop
+black: win the g5 bishop or damage c3
+cat: defense
+was: f3d2
+note: In your game on 13 December you played Nd2 here and went from +0.2 to −3.8. The problem was Qxg5.
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 c6 5. Bg5 Nbd7 6. e3 Qa5 7. Bd3 Ne4 8. Bxe4 dxe4 * Ne5
+
+## Your game, 25 December: move 29 (Other openings) | Other openings | w | you
+intro: Both kings are a little open. Your back rank matters, and so does the one on d8.
+white: keep the back rank safe while staying active
+black: trade rooks or use checks on the first rank
+cat: defense
+was: h6g5
+note: In your game on 25 December you played Qxg5 here and went from +0.0 to −4.3. The problem was Rd1+.
+1. e4 e5 2. d4 exd4 3. Nf3 g6 4. Qxd4 Nf6 5. Bg5 Be7 6. Bc4 Nc6 7. Qc3 d6 8. Nbd2 h6 9. Bh4 g5 10. Bg3 Be6 11. Bxe6 fxe6 12. O-O-O Qd7 13. e5 Nd5 14. Qd3 O-O-O 15. exd6 Bxd6 16. Bxd6 Qxd6 17. Nc4 Qf4+ 18. Kb1 Ne3 19. Qxe3 Qxc4 20. Ne5 Nxe5 21. Qxe5 Rhf8 22. Rxd8+ Rxd8 23. Qf6 Qd5 24. b3 Qxg2 25. Qxe6+ Kb8 26. Re1 a6 27. Qxh6 Qxf2 28. Re4 Qf3 * Rd4
+
+## Your game, 25 December: move 12 (Modern Defense) | Modern Defense | b | you
+intro: Your knights on e5 and h5 and the g4 bishop are all a bit loose. White's e2 bishop looks through f3 at them.
+white: take on e5 or move the f3 knight and win something
+black: trade pieces so nothing is left hanging
+cat: defense
+was: b7b5
+note: In your game on 25 December you played b5 here and went from −0.4 to −5.1. The problem was Nxe5.
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 Be7 6. Nf3 O-O 7. e4 d6 8. Bf4 Bg4 9. Bd3 Nbd7 10. O-O Nh5 11. Bd2 Ne5 12. Be2 * Nxf3+
+
+## Your game, 13 December: move 9 (Four Knights) | Four Knights | w | you
+intro: Black attacks with queen, bishop and knight, and the knight on f2 hits your queen. This is damage control.
+white: find the most forcing reply
+black: win the queen or mate with a discovered move of the knight
+cat: defense
+was: d1f3
+note: In your game on 13 December you played Qf3 here and went from −2.5 to a lost position. The problem was Nxh3+.
+1. e4 e5 2. Nf3 Nf6 3. Nc3 Bc5 4. Nxe5 Nc6 5. Nxc6 dxc6 6. Bc4 Ng4 7. O-O Qh4 8. h3 Nxf2 * Bxf7+
+
+## Your game, 16 December: move 10 (Four Knights) | Four Knights | w | you
+intro: Your e4 bishop is stuck on the line between the black queen and your king, and the f4 bishop is attacked too.
+white: unpin before anything else
+black: win a bishop
+cat: defense
+was: d1d3
+note: In your game on 16 December you played Qd3 here and went from +0.1 to −4.1. The problem was Nxf4.
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. g3 Bb4 5. Bg2 Bxc3 6. dxc3 Nxe4 7. Nxe5 Qe7 8. Bf4 Nxe5 9. Bxe4 Ng6 * O-O
+
+## Your game, 11 December: move 8 (Four Knights) | Four Knights | w | you
+intro: You are a piece up, but you are in check and your d4 knight is attacked twice.
+white: keep the extra piece even if the king has to walk
+black: win the knight on d4 with check
+cat: defense
+was: f2g1
+note: In your game on 11 December you played Kg1 here and went from −0.7 to −5.5. The problem was Bxd4+.
+1. e4 e5 2. Nf3 Nf6 3. Nc3 Ng4 4. h3 Nxf2 5. Kxf2 Bc5+ 6. d4 exd4 7. Nxd4 Qf6+ * Ke3
+
+## Your game, 21 December: move 18 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White has doubled rooks on the only open file. Your king is safe for now.
+white: enter on d7
+black: challenge the file before White gets in
+cat: defense
+was: a8c8
+note: In your game on 21 December you played Rac8 here and went from −0.3 to −5.0. The problem was Rd7.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 e5 7. Nb3 d5 8. Nxd5 Nxd5 9. exd5 Nb4 10. a3 Nxd5 11. Bc4 Be6 12. Qd3 b5 13. Bxd5 Bxd5 14. Be3 Be7 15. O-O-O Bxb3 16. Qxb3 Qc7 17. Rd3 O-O 18. Rhd1 * Rfd8
+
+## Your game, 11 December: move 9 (Owen's Defense) | Owen's Defense | w | you
+intro: You are in check. Black's bishop on h1 took a rook and may not get out, while your b2 pawn is attacked.
+white: answer the check, keep the queenside together and round up the h1 bishop
+black: win b2 as well and rescue the bishop
+cat: defense
+was: b1d2
+note: In your game on 11 December you played Nd2 here and went from +0.5 to −0.8.
+1. e4 b6 2. d4 Bb7 3. Bd3 Nf6 4. e5 Bxg2 5. exf6 exf6 6. Qe2+ Qe7 7. Be3 Bxh1 8. f3 Qb4+ * c3
+
+## Your game, 11 December: move 18 (London System) | London System | b | you
+intro: White offers queens. White's knight on e5 is strong and the h-file next to your king is open.
+white: bring heavy pieces to the h-file if queens stay on
+black: reduce the attack and activate the c8 bishop
+cat: defense
+was: b2b6
+note: In your game on 11 December you played Qb6 here and went from +0.3 to −2.0. The problem was h4.
+1. d4 Nf6 2. Bf4 c5 3. e3 Qb6 4. Qc1 cxd4 5. exd4 Qb4+ 6. c3 Qb6 7. Nf3 Nc6 8. Bd3 d5 9. O-O g6 10. Re1 Bg7 11. Ne5 Nxe5 12. Bxe5 e6 13. Nd2 O-O 14. Nf3 h6 15. Bxf6 Bxf6 16. Qxh6 Qxb2 17. Ne5 Bg7 18. Qc1 * Qxc1
+
+## Your game, 23 December: move 10 (Sicilian Defense) | Sicilian Defense | b | you
+intro: Your g4 knight has just been attacked. White's e5 pawn holds White's position together.
+white: chase the knight and keep e5
+black: hit e5 as hard as possible
+cat: defense
+was: g4e5
+note: In your game on 23 December you played Ngxe5 here and went from +0.1 to −2.2. The problem was Bxe5.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Ng5 Nf6 5. Bc4 e6 6. O-O h6 7. Nf3 Bc5 8. e5 Ng4 9. Bf4 O-O 10. h3 * f6
+
+## Your game, 21 December: move 13 (Caro-Kann) | Caro-Kann | w | you
+intro: Kings are on opposite wings. Black's pawns are close to yours, and your h-pawn has started.
+white: get at the black king faster, starting with its defenders
+black: push ...c4 and open files on the queenside
+cat: defense
+was: a3a4
+note: In your game on 21 December you played a4 here and went from +0.7 to −1.7. The problem was c4.
+1. e4 c6 2. d4 d5 3. f3 Nf6 4. e5 Nfd7 5. Nc3 g6 6. Bd3 Bg7 7. Be3 O-O 8. Qd2 Re8 9. O-O-O b5 10. a3 a5 11. h4 b4 12. Nce2 c5 * Bh6
+
+## Your game, 12 December: move 19 (Sicilian Defense) | Sicilian Defense | w | you
+intro: Black has just taken a bishop on d3, so you have to take back. The b7 bishop looks through e4 at your king.
+white: choose the recapture that keeps e4 and the king covered
+black: win e4 and open the long diagonal
+cat: defense
+was: d2d3
+note: In your game on 12 December you played Qxd3 here and went from −0.6 to −2.1. The problem was fxe4.
+1. d4 e6 2. e4 c5 3. Nf3 cxd4 4. Nxd4 Bc5 5. Nc3 Qh4 6. Be3 Nf6 7. Nf3 Qh5 8. Bxc5 Qxc5 9. Bd3 Ng4 10. O-O Nc6 11. h3 Nge5 12. Nxe5 Nxe5 13. Re1 b6 14. Qd2 Bb7 15. Rad1 O-O 16. Re3 Rac8 17. Kh1 f5 18. f4 Nxd3 * Rxd3
+
+## Your game, 12 December: move 18 (Modern Defense) | Modern Defense | w | you
+intro: Your e5 knight has been attacked by a pawn, and the black queen is close to your king.
+white: find a move that wins time for the knight
+black: push the knight back and activate the c8 bishop
+cat: defense
+was: e5d3
+note: In your game on 12 December you played Nd3 here and went from −0.1 to −2.0. The problem was Bg4.
+1. d4 d5 2. Nf3 e6 3. c4 Nf6 4. Bg5 Be7 5. e3 h6 6. Bxf6 Bxf6 7. Nc3 Nc6 8. Be2 O-O 9. O-O dxc4 10. Bxc4 a6 11. a4 Ne7 12. Ne4 Nd5 13. Bxd5 exd5 14. Nxf6+ Qxf6 15. Rc1 c6 16. Ne5 Qg5 17. Qf3 f6 * h4
+
+## Your game, 15 December: move 13 (French Defense) | French Defense | w | you
+intro: Your c5 bishop is attacked by the rook. Black's knight wants to reach c6 or f5.
+white: protect the bishop and keep control of the dark squares
+black: win time on the c-file and trade your good bishop
+cat: defense
+was: c5b4
+note: In your game on 15 December you played Bb4 here and went from +0.5 to −1.2. The problem was Rc4.
+1. e4 e6 2. d4 d5 3. e5 c5 4. Nf3 cxd4 5. Nxd4 Nc6 6. Bb5 Bd7 7. O-O Bc5 8. Be3 Nge7 9. Nxc6 bxc6 10. Bxc5 cxb5 11. Nc3 O-O 12. Qe2 Rc8 * b4
+
+## Your game, 12 December: move 11 (Italian Game) | Italian Game | w | you
+intro: Black has just taken on b5, and you can take back in two ways. The black king is still on e8.
+white: choose the recapture that keeps the attack going
+black: survive the next few moves and castle
+cat: defense
+was: a4b5
+note: In your game on 12 December you played Qxb5+ here and went from +1.2 to +0.2.
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 c5 5. e3 cxd4 6. Nxd4 Nc6 7. cxd5 exd5 8. Bb5 Bd7 9. Qa4 Nxd4 10. exd4 Bxb5 * Nxb5
+
+## Your game, 12 December: move 9 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's pawn attacks your f4 bishop, and e5 is coming with an attack on your knight.
+white: gain time on both pieces and castle long
+black: put the bishop on a safe square and get the king out of the centre
+cat: defense
+was: f4c7
+note: In your game on 12 December you played Bc7 here and went from +0.0 to −2.0. The problem was e5.
+1. e4 c5 2. Nc3 Nc6 3. f4 e5 4. Nf3 Bd6 5. fxe5 Nxe5 6. d3 Nf6 7. Bf4 Nxd3+ 8. Qxd3 Bxf4 9. g3 * Bh6
+
+## Your game, 18 December: move 17 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White has just taken on d4. The d5 knight is powerful, and your bishops need open lines.
+white: keep a knight on d5
+black: take back in the way that opens your f6 bishop
+cat: defense
+was: b7d5
+note: In your game on 18 December you played Bxd5 here and went from −1.0 to −2.7. The problem was Bxd5.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 e5 5. Nf3 Nf6 6. Nc3 a6 7. Bg5 Be7 8. Bd3 h6 9. Bh4 b5 10. O-O d6 11. Bxf6 Bxf6 12. Nd5 O-O 13. Qe2 Bb7 14. Rfd1 Re8 15. c4 bxc4 16. Bxc4 Nd4 17. Nxd4 * exd4
+
+## Your game, 18 December: move 8 (Other openings) | Other openings | b | you
+intro: White offers to trade your best bishop. White's c3 knight is not well protected.
+white: trade bishops and then push in the centre
+black: use the loose c3 square to gain time
+cat: defense
+was: f5d3
+note: In your game on 18 December you played Bxd3 here and went from +0.8 to −0.4. The problem was Qxd3.
+1. d4 Nf6 2. c4 c5 3. d5 b5 4. b3 d6 5. Nc3 bxc4 6. bxc4 Bf5 7. e3 Nbd7 8. Bd3 * Qa5
+
+## Your game, 25 December: move 32 (Other openings) | Other openings | w | you
+intro: A rook has landed on d2 and c2 is under heavy fire. Your queen is close to both.
+white: stop the mating threats first
+black: break in on c2
+cat: endgame
+was: h4h5
+note: In your game on 25 December you played h5 here and went from +0.0 to a lost position. The problem was Qxc2+.
+1. e4 e5 2. d4 exd4 3. Nf3 g6 4. Qxd4 Nf6 5. Bg5 Be7 6. Bc4 Nc6 7. Qc3 d6 8. Nbd2 h6 9. Bh4 g5 10. Bg3 Be6 11. Bxe6 fxe6 12. O-O-O Qd7 13. e5 Nd5 14. Qd3 O-O-O 15. exd6 Bxd6 16. Bxd6 Qxd6 17. Nc4 Qf4+ 18. Kb1 Ne3 19. Qxe3 Qxc4 20. Ne5 Nxe5 21. Qxe5 Rhf8 22. Rxd8+ Rxd8 23. Qf6 Qd5 24. b3 Qxg2 25. Qxe6+ Kb8 26. Re1 a6 27. Qxh6 Qxf2 28. Re4 Qf3 29. Qxg5 Rd1+ 30. Kb2 Qxe4 31. h4 Rd2 * Qxd2
+
+## Your game, 22 December: move 23 (Philidor Defense) | Philidor Defense | w | you
+intro: You are clearly better with two bishops, but Black's knights are close to your king and rook.
+white: cover the entry squares, then use the bishops
+black: jump in with a knight and fork
+cat: endgame
+was: c3d2
+note: In your game on 22 December you played Bd2 here and went from +4.4 to −5.5. The problem was Ne2+.
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. gxf3 Be7 6. exd6 Qxd6 7. Qxd6 Bxd6 8. Bb5+ c6 9. Bc4 Nf6 10. Nc3 O-O 11. Be3 Nbd7 12. f4 Ng4 13. Bd2 Bb4 14. f3 Ngf6 15. O-O-O Nb6 16. Bb3 Rad8 17. a3 Ba5 18. Rhg1 Bxc3 19. Bxc3 Rxd1+ 20. Rxd1 Nh5 21. Rg1 g6 22. f5 Nf4 * Kd2
+
+## Your game, 22 December: move 34 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White has two far advanced pawns against your bishop. One slip and a new queen appears.
+white: push one of the pawns through
+black: cover the queening squares and bring the king closer
+cat: endgame
+was: f8e8
+note: In your game on 22 December you played Ke8 here and went from +2.1 to a lost position. The problem was c7.
+1. e4 c5 2. Nc3 a6 3. f4 Nc6 4. Nf3 d6 5. Bc4 e6 6. d3 d5 7. exd5 exd5 8. Nxd5 Be6 9. Qe2 b5 10. Bb3 Na5 11. f5 Nxb3 12. axb3 Qxd5 13. fxe6 fxe6 14. O-O Nf6 15. Bg5 Be7 16. c4 bxc4 17. bxc4 Qd6 18. Rfe1 O-O 19. Qxe6+ Qxe6 20. Rxe6 Rfe8 21. Raxa6 Rad8 22. Bxf6 Bxf6 23. Rxe8+ Rxe8 24. Rc6 Re3 25. Rxc5 Rxd3 26. b4 h6 27. b5 Kh7 28. b6 Rxf3 29. gxf3 Bd4+ 30. Kf1 Bxc5 31. b7 Ba7 32. Ke2 Kg8 33. c5 Kf8 34. c6 * Bb8
+
+## Your game, 12 December: move 31 (King's Indian Defense) | King's Indian Defense | b | you
+intro: You have a queen against a bishop and knight. The only thing White has is a fork on your king.
+white: fork your king and queen
+black: move the queen away from the forks, then collect pawns
+cat: endgame
+was: a7a6
+note: In your game on 12 December you played a6 here and went from +3.9 to a lost position. The problem was Nf6+.
+1. d4 Nf6 2. Nf3 g6 3. c4 d6 4. Nc3 Bg7 5. Bf4 Bg4 6. h3 Bxf3 7. exf3 O-O 8. Bd3 Nbd7 9. O-O e5 10. dxe5 dxe5 11. Bg5 Nc5 12. Bc2 h6 13. Bxf6 Qxf6 14. Nd5 Qd8 15. b4 Na6 16. a3 c6 17. Ne3 e4 18. fxe4 Bxa1 19. Qxa1 Qe7 20. Rd1 Rad8 21. f3 Rxd1+ 22. Qxd1 Rd8 23. Qe1 Nc7 24. Qg3 Ne6 25. Qf2 Nd4 26. Bb1 Nb3 27. Ba2 Rd2 28. Bxb3 Rxf2 29. Kxf2 c5 30. b5 Qd7 31. Nd5 * Qe6
+
+## Your game, 9 December: move 25 (Sicilian Defense) | Sicilian Defense | w | you
+intro: You are a pawn down with an exposed king on the light squares.
+white: trade the attacking pieces
+black: use checks around the h1 king
+cat: endgame
+was: e1e3
+note: In your game on 9 December you played Qe3 here and went from −1.1 to a lost position. The problem was Qb1+.
+1. e4 c5 2. c3 g6 3. d4 cxd4 4. cxd4 Bg7 5. Nf3 e6 6. Nc3 Ne7 7. Be3 d5 8. exd5 Nxd5 9. Bg5 Qa5 10. Qd2 O-O 11. Bd3 Nc6 12. O-O Nxd4 13. Nxd5 Nxf3+ 14. gxf3 Qxd5 15. Rad1 Qxf3 16. Bh6 Bxh6 17. Qxh6 e5 18. Rfe1 Bh3 19. Be4 Qg4+ 20. Kh1 Rad8 21. Rxd8 Rxd8 22. Bxb7 Rd1 23. Qe3 Rxe1+ 24. Qxe1 Qf5 * Bg2
+
+## Your game, 24 December: move 24 (Pirc Defense) | Pirc Defense | w | you
+intro: Black has just taken on d3. You are two pawns down, but your knight has an ideal square.
+white: put pieces on active squares before taking anything back
+black: keep the bishop and use the queenside pawns
+cat: endgame
+was: e3f5
+note: In your game on 24 December you played Nf5 here and went from −1.4 to a lost position. The problem was Bxf5.
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Nf3 Nf6 5. Bd3 O-O 6. h3 Nbd7 7. Be3 e5 8. Qd2 exd4 9. Nxd4 c5 10. Ndb5 Ne5 11. Bh6 Nxd3+ 12. cxd3 a6 13. Bxg7 Kxg7 14. Na3 b5 15. Nd5 Nxd5 16. exd5 Bf5 17. O-O Kg8 18. Rfe1 Qf6 19. Re3 Qd4 20. Nc2 Qxd5 21. Rg3 Rfe8 22. Ne3 Qxd3 23. Qxd3 Bxd3 * Nd5
+
+## Your game, 12 December: move 34 (French Defense) | French Defense | w | you
+intro: You have two extra pawns. The black bishop has a check on the diagonal to your king.
+white: centralise the king and push the d- and e-pawns
+black: use the checks and win a loose piece
+cat: endgame
+was: a2a4
+note: In your game on 12 December you played a4 here and went from +4.1 to +0.1. The problem was Be3+.
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be3 Qxb2 7. Nbd2 c4 8. Be2 Qxc3 9. O-O Nge7 10. Qa4 Nf5 11. Rfc1 Qa5 12. Qxa5 Nxa5 13. Rab1 Nxe3 14. fxe3 Be7 15. e4 b6 16. exd5 exd5 17. Rb5 Be6 18. h3 O-O 19. h4 Rfb8 20. Rcb1 Bd8 21. Ng5 a6 22. R5b4 Be7 23. R4b2 Ba3 24. Rxb6 Rxb6 25. Rxb6 Bc1 26. Nxe6 Bxd2 27. Nc7 Rc8 28. Rxa6 Nb7 29. Nxd5 c3 30. Ne7+ Kf8 31. Nxc8 c2 32. Rc6 c1=Q+ 33. Rxc1 Bxc1 * Kf2
+
+## Your game, 16 December: move 32 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's knight attacks your f2 bishop and the g5 pawn. You have the outside h-pawn.
+white: win g5 and stop the h-pawn
+black: keep g5 protected and push the h-pawn
+cat: endgame
+was: f2b6
+note: In your game on 16 December you played Bb6 here and went from +3.4 to +0.0. The problem was Nxg5+.
+1. e4 c5 2. Nf3 Nc6 3. Bb5 d6 4. Bxc6+ bxc6 5. d3 Nf6 6. Bg5 g6 7. Bxf6 exf6 8. Nc3 Bg4 9. d4 cxd4 10. Qxd4 Bxf3 11. gxf3 Bg7 12. Qc4 Qd7 13. O-O-O O-O 14. Ne2 Rfc8 15. Ng3 Rab8 16. Rd3 Qc7 17. Rb3 d5 18. exd5 Rxb3 19. axb3 cxd5 20. Qxc7 Rxc7 21. Rd1 Rd7 22. c3 h5 23. h4 f5 24. Re1 Kh7 25. Kc2 d4 26. Rd1 Bf6 27. Ne2 Bxh4 28. Rxd4 Rxd4 29. Nxd4 Bxf2 30. Ne2 h4 31. Nf4 g5 32. Nh3 * Be3
+
+## Your game, 10 December: move 21 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's knight attacks your a8 rook and also hits e6 and d5.
+white: win material with the knight on c7
+black: find an active square for the rook
+cat: endgame
+was: a8a6
+note: In your game on 10 December you played Ra6 here and went from −0.3 to −3.0. The problem was Nxa6.
+1. e4 c5 2. Nf3 Nc6 3. Bc4 d6 4. c3 e6 5. d4 d5 6. exd5 exd5 7. Bb5 Bd7 8. O-O Nf6 9. Bg5 Be7 10. dxc5 a6 11. Bd3 Bxc5 12. Re1+ Be6 13. Nd4 Nxd4 14. cxd4 Bxd4 15. Bb5+ axb5 16. Qxd4 O-O 17. Bxf6 Qxf6 18. Qxf6 gxf6 19. Nc3 b4 20. Nb5 Kh8 21. Nc7 * Ra5
+
+## Your game, 24 December: move 32 (Sicilian Defense) | Sicilian Defense | b | you
+intro: You have a rook and bishop against two rooks, so time matters. White's king is a little exposed.
+white: trade a pair of rooks
+black: use forcing moves against the king first
+cat: endgame
+was: g4e2
+note: In your game on 24 December you played Be2 here and went from −1.9 to −5.0. The problem was Ra8+.
+1. e4 c5 2. Ne2 Nc6 3. g3 Nf6 4. Bg2 g6 5. d4 cxd4 6. Nxd4 Bg7 7. Ne2 O-O 8. c3 Qb6 9. Qc2 Ng4 10. O-O e6 11. h3 Nf6 12. Kh2 d5 13. exd5 exd5 14. Be3 Qc7 15. Na3 a6 16. Rad1 Qd7 17. Nc4 Ne4 18. Bxe4 Qxh3+ 19. Kg1 dxe4 20. Qxe4 Bg4 21. Nf4 Qh6 22. Rd6 Rfe8 23. Qd5 Ne5 24. Nxe5 Rxe5 25. Qxb7 Rae8 26. Nd5 Rxe3 27. fxe3 f5 28. Qb6 Be5 29. Nf6+ Bxf6 30. Rxf6 Qxe3+ 31. Qxe3 Rxe3 32. Rxa6 * Rxg3+
+
+## Your game, 12 December: move 27 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's rooks attack d6. Your rooks are active, but White has an extra knight.
+white: take on d6 with check
+black: reduce White's army while your rooks are active
+cat: endgame
+was: f3h3
+note: In your game on 12 December you played Rxh3 here and went from −1.2 to −3.8. The problem was Re1.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. c3 dxc3 5. Nxc3 Nf6 6. e5 Ng4 7. Bf4 Qa5 8. Qe2 g6 9. h3 Nh6 10. O-O-O Bg7 11. g4 b6 12. Qd2 Nxe5 13. Nxe5 Bxe5 14. Bxh6 d6 15. Bb5+ Bd7 16. Bxd7+ Kxd7 17. Bf4 f6 18. Bxe5 fxe5 19. Kb1 Rac8 20. f4 exf4 21. Qxf4 Rhf8 22. Qe4 e6 23. Rhe1 e5 24. Qb7+ Rc7 25. Qd5 Qxd5 26. Rxd5 Rf3 27. Rexe5 * Rcxc3
+
+## Your game, 8 December: move 32 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White's rook and knight are close to your king, and the e5 pawn is attacked.
+white: use h7 and win e5
+black: chase the active pieces with the king
+cat: endgame
+was: f8e8
+note: In your game on 8 December you played Rfe8 here and went from −0.1 to −3.5. The problem was g4.
+1. e4 c5 2. Qf3 Nc6 3. c3 Ne5 4. Qe3 Qb6 5. d3 d6 6. Be2 Nf6 7. Qg3 e6 8. Nd2 Be7 9. h3 O-O 10. Nb1 Kh8 11. Qh2 Ng6 12. g4 Ne8 13. h4 d5 14. Nd2 Bd6 15. Qg2 Nf4 16. Qf3 Nxe2 17. Nxe2 dxe4 18. Nxe4 Qc6 19. g5 f5 20. gxf6 Nxf6 21. N2g3 Bxg3 22. fxg3 c4 23. Bg5 cxd3 24. Bxf6 Rxf6 25. Qxd3 Rf8 26. O-O-O Kg8 27. Ng5 g6 28. h5 e5 29. hxg6 hxg6 30. Rh6 Bf5 31. Qd5+ Qxd5 32. Rxd5 * Kg7
+
+## Your game, 15 December: move 27 (Sicilian Defense) | Sicilian Defense | b | you
+intro: White wants to roll the g-pawn at your king. Your queenside pawns are far advanced.
+white: play g5 and open the g-file
+black: put the bishop on its best diagonal, facing the rooks
+cat: endgame
+was: a4a3
+note: In your game on 15 December you played a3 here and went from +1.9 to +0.0. The problem was g5.
+1. e4 c5 2. Bc4 Nc6 3. Nf3 e6 4. d3 Nf6 5. Ng5 d5 6. exd5 exd5 7. Bb5 Bd7 8. Qe2+ Be7 9. Nc3 O-O 10. Be3 a6 11. Bxc6 Bxc6 12. Bf4 Bd6 13. Bxd6 Qxd6 14. O-O-O d4 15. Nce4 Qe5 16. Rhe1 Nxe4 17. Nxe4 Qxh2 18. Rh1 Qf4+ 19. Kb1 Rfe8 20. Qh5 h6 21. g3 Qe5 22. f4 Qxh5 23. Rxh5 b6 24. Re1 Bd7 25. Rhh1 a5 26. Reg1 a4 27. g4 * Bc6
+
+## Your game, 8 December: move 30 (King's Indian Defense) | King's Indian Defense | b | you
+intro: White's queen has entered on e7 and attacks d6. Your c8 bishop and your back rank need care.
+white: win d6 or use a check on the back rank
+black: develop the bishop and keep the king safe
+cat: endgame
+was: g8g7
+note: In your game on 8 December you played Kg7 here and went from −0.2 to −2.6. The problem was Qxd6.
+1. d4 Nf6 2. c4 d6 3. g3 g6 4. Bg2 Bg7 5. e3 O-O 6. Ne2 c5 7. O-O Qb6 8. dxc5 Qxc5 9. Nbc3 Qxc4 10. b3 Qc7 11. Bb2 Nc6 12. Rc1 Be6 13. Nb5 Qb6 14. Nbd4 Nxd4 15. Nxd4 Bd5 16. Nf3 Rac8 17. Bxf6 Rxc1 18. Qxc1 Bxf6 19. Qd1 Bc6 20. Qd2 Rd8 21. Rc1 Qa6 22. Bf1 b5 23. Nd4 Bd7 24. a4 Bxd4 25. Qxd4 Qb7 26. Bg2 Qb8 27. axb5 Qxb5 28. Qxa7 Rc8 29. Rxc8+ Bxc8 30. Qxe7 * Be6

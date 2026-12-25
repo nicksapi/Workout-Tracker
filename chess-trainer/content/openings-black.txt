@@ -1,135 +1,237 @@
 ## Mar del Plata | King's Indian Defense | b | main
+intro: White has a broad centre and developed naturally.
+white: expand on the queenside with c5
+black: claim the dark squares, close the centre, then attack the king
 plan: The centre is closed, so you attack the king: ...f5, ...f4, ...g5. White plays on the queenside. Speed matters.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 * e5 {Stake your claim on the dark squares.} 7. O-O Nc6 {Provoke d5, which closes the centre.} 8. d5 Ne7 {The knight heads for the kingside.} 9. Ne1 Nd7 {Clear the way for the f-pawn.} 10. Nd3 f5 {The whole point of the opening.} 11. Bd2 Nf6 {Back to hit e4 and join the attack.}
 
 ## Bayonet Attack 9.b4 | King's Indian Defense | b | main
+intro: White goes straight for the queenside. The centre is closed.
+white: play c5 quickly and open lines there
+black: get the f-pawn moving before White breaks through
 plan: Against b4 go for ...Nh5 with ideas of ...Nf4 and ...f5 straight away.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. b4 * Nh5 {Eye f4 and free the f-pawn.} 10. Re1 f5 {Break immediately.} 11. Ng5 Nf6 {Cover e4 and stop Ne6 from being too strong.} 12. f3 Kh8 {Leave the diagonal and make g8 available.}
 
 ## Sämisch 5.f3 | King's Indian Defense | b | main
+intro: White supports e4 heavily, but the g1 knight has lost its best square.
+white: castle long and attack your king
+black: hit d4 and open the long diagonal
 plan: f3 takes White's best knight square. Hit d4 with ...c5 and open the long diagonal.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 * O-O {Castle first.} 6. Be3 c5 {Works tactically. Taking twice on c5 leaves you active.} 7. Nge2 Nc6 {Add pressure to d4.} 8. d5 Ne5 {A great square now that d4 is gone.} 9. Ng3 e6 {Chip at d5.} 10. Be2 exd5 {Open the e-file while White is uncastled.}
 
 ## Four Pawns Attack | King's Indian Defense | b | main
+intro: White has four pawns in the centre and little development.
+white: roll forward with e5
+black: undermine the centre before it moves
 plan: Hit the big centre before it rolls: ...c5 and ...e6.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 * O-O {Stay calm and castle.} 6. Nf3 c5 {Attack the centre at its base.} 7. d5 e6 {Hit it again.} 8. Be2 exd5 {Open the e-file.} 9. cxd5 Re8 {Pressure e4 right away.}
 
 ## Fianchetto with g3 | King's Indian Defense | b | main
+intro: White plays solidly with a bishop on g2.
+white: keep control and squeeze
+black: claim the dark squares, then pressure e4 and c4
 plan: White is solid. Play ...e5, then put pressure on e4 and c4 with ...exd4, ...Re8 and ...Nc5.
 1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. g3 * O-O {Castle.} 5. Bg2 d6 {Normal setup.} 6. O-O Nbd7 {Support ...e5.} 7. Nc3 e5 {Claim the dark squares.} 8. e4 exd4 {Open the long diagonal.} 9. Nxd4 Re8 {Hit e4.}
 
 ## Averbakh: do not play ...e5 | King's Indian Defense | b | side
+intro: The bishop on g5 changes the tactics around e5.
+white: stop your usual break and expand
+black: choose the right break against d4
 plan: With the bishop on g5, ...e5 drops a pawn to a tactic. Use ...c5 instead.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Bg5 * c5 {Right. 6...e5 loses material because of Nd5 after the queen trade.} 7. d5 h6 {Ask the bishop.} 8. Be3 e6 {Undermine d5.} 9. dxe6 Bxe6 {Develop. White cannot safely grab h6 and d6 for free.}
 
 ## Petrosian 7.d5 | King's Indian Defense | b | main
+intro: White closed the centre early and has not castled.
+white: pin you with Bg5 and play b4
+black: slow the queenside down and prepare ...f5
 plan: Stop b4 with ...a5, move the knight to c5, unpin with ...Qe8, then play ...f5.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. d5 * a5 {Slow down b4 and secure c5 for a knight.} 8. Bg5 h6 {Chase the bishop.} 9. Bh4 Na6 {Heading for c5.} 10. Nd2 Qe8 {Unpin. ...Nh7 and ...f5 are next.} 11. O-O Nh7 {Clear the f-pawn.}
 
 ## Exchange 7.dxe5 | King's Indian Defense | b | main
+intro: White opens the d-file and offers a queen trade.
+white: get a small edge in a queenless game
+black: equalise by challenging the d5 outpost
 plan: The queenless game is fine for you. Trade a pair of knights, then ...c6 removes the strong d5 pawn.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. dxe5 * dxe5 {Recapture. White gets nothing special.} 8. Qxd8 Rxd8 {Natural.} 9. Bg5 Re8 {Sidestep the pin and protect e5.} 10. Nd5 Nxd5 {Trade the strong knight.} 11. cxd5 c6 {Challenge d5 immediately.} 12. Bc4 cxd5 {Open lines and remove the cramping pawn.}
 
 ## Makogonov 5.h3 | King's Indian Defense | b | side
+intro: A useful waiting move that covers g4.
+white: keep your pieces away from g4 and play g4 himself
+black: play your normal dark-square plan
 plan: Same dark-square plan: ...e5, then ...a5 and ...Na6-c5.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. h3 * O-O {Castle.} 6. Nf3 e5 {Standard break.} 7. d5 a5 {Hold c5 for the knight.} 8. Bg5 Na6 {On the way to c5.} 9. Nd2 Qe8 {Unpin and prepare ...Nh7 or ...Nh5.}
 
 ## London against your King's Indian | King's Indian Defense | b | main
+intro: White has a solid setup and hopes for easy moves.
+white: finish e3, h3 and castle
+black: develop as usual and hit d4 and b2
 plan: Do not just drift. Play ...d6, ...O-O and either ...c5 or ...Nbd7 and ...e5.
 1. d4 Nf6 2. Nf3 g6 3. Bf4 * Bg7 {Fianchetto as usual.} 4. e3 O-O {Castle.} 5. Be2 d6 {Restrain e5.} 6. h3 c5 {Hit d4 and open b6 for the queen.} 7. O-O Qb6 {Target b2, which the bishop left behind.}
 
 ## King's Indian Attack: grab the centre | King's Indian Attack | b | main
+intro: White leaves the centre to you.
+white: build d3 and e4 behind the fianchetto
+black: take a large centre and develop behind it
 plan: White lets you have the centre, so take it: pawns on d5, c5 and e5. Then play like a reversed King's Indian with an extra say in the centre.
 1. Nf3 d5 2. g3 Nf6 3. Bg2 * c5 {Take space.} 4. O-O Nc6 {Support ...e5.} 5. d3 e5 {Full centre.} 6. Nbd2 Be7 {Get castled.} 7. e4 O-O {King safe.} 8. Re1 d4 {Gain space. Your play is on the queenside with ...b5 and ...c4.}
 
 ## King's Indian Attack: solid ...Bf5 | King's Indian Attack | b | side
+intro: White leaves the centre to you. A solid setup without ...c5 is possible.
+white: play d3, Nbd2 and e4
+black: develop the light bishop first, then close the chain
 plan: Bring the light bishop out before ...e6. White's e4 push then meets a rock.
 1. Nf3 d5 2. g3 Nf6 3. Bg2 * Bf5 {Develop the bishop before you play ...e6.} 4. O-O e6 {Bishop is out, now close the door.} 5. d3 Be7 {Develop.} 6. Nbd2 h6 {Give the bishop a home on h7.} 7. b3 O-O {Castle.} 8. Bb2 a5 {Start queenside play.}
 
 ## King's Indian Attack vs ...e6 and ...c5 | King's Indian Attack | b | main
+intro: White is setting up d3, g3, Bg2 and e4-e5.
+white: push e5 and attack your king
+black: take the centre and race on the queenside
 plan: When White plays e5, the kingside is his and the queenside is yours. Push ...b5, ...a5, ...b4 quickly.
 1. e4 c5 2. Nf3 e6 3. d3 Nc6 4. g3 * d5 {Claim the centre.} 5. Nbd2 Nf6 {Hit e4.} 6. Bg2 Be7 {Develop.} 7. O-O O-O {Castle.} 8. Re1 b5 {Start the pawn storm before e5 comes.} 9. e5 Nd7 {Step back and keep an eye on e5.}
 
 ## Najdorf: 6.Be2 e5 | Sicilian Defense | b | main
+intro: White opens the centre in the Sicilian way.
+white: use quick development
+black: trade a wing pawn for a centre pawn and chase the d4 knight
 plan: Kick the knight, castle, then fight for d5 and use the c-file.
 1. e4 c5 2. Nf3 d6 3. d4 * cxd4 {Trade a wing pawn for a centre pawn.} 4. Nxd4 Nf6 {Force Nc3.} 5. Nc3 a6 {The Najdorf. b5 is covered.} 6. Be2 e5 {Take space and chase the knight.} 7. Nb3 Be7 {Develop and castle soon.} 8. O-O O-O {Now ...Be6 and ...Nbd7.}
 
 ## Najdorf: 6.Bg5 | Sicilian Defense | b | main
+intro: White threatens to damage your kingside pawns.
+white: castle long and attack fast
+black: keep the structure healthy and start ...b5
 plan: Break the pin with ...Be7, put the queen on c7 and push ...b5.
 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 * e6 {Avoid doubled f-pawns with a loose king.} 7. f4 Be7 {Break the pin.} 8. Qf3 Qc7 {Stop e5 and look down the c-file.} 9. O-O-O Nbd7 {Support f6.} 10. g4 b5 {Start your own attack.}
 
 ## Najdorf: English Attack | Sicilian Defense | b | main
+intro: White plans f3, Qd2, castling long and g4.
+white: storm your kingside
+black: take space in the centre and play faster on the queenside
 plan: It is a race. Get ...Be6, ...Nbd7, ...b5 and do not castle too early into g4-g5.
 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 * e5 {Principled.} 7. Nb3 Be6 {Fight for d5.} 8. f3 Be7 {Develop.} 9. Qd2 O-O {Castle. Your attack is faster than it looks.} 10. O-O-O Nbd7 {Aim for b6 and c4.} 11. g4 b5 {Go. Every tempo counts.}
 
 ## Najdorf: Fischer 6.Bc4 | Sicilian Defense | b | side
+intro: White aims at f7 and e6.
+white: sacrifice or press on the e6 square
+black: blunt the bishop, then chase it
 plan: ...e6 blunts the bishop. Then gain time with ...b5.
 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 * e6 {Close the diagonal to f7.} 7. Bb3 b5 {Gain space and threaten ...b4.} 8. O-O Be7 {Castle soon. Do not chase the e4 pawn.} 9. Qf3 Qb6 {Hit the d4 knight.} 10. Be3 Qb7 {Eye e4 along the diagonal.}
 
 ## Dragon: Yugoslav Attack | Sicilian Defense | b | main
+intro: White is one step from the Yugoslav setup.
+white: castle long and open the h-file
+black: castle and use the c-file
 plan: Your attack is the c-file: ...Bd7, ...Rc8, ...Ne5-c4. The exchange sacrifice on c3 is always in the air.
 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 * Bg7 {Never ...Ng4 here, because of Bb5+.} 7. f3 O-O {Castle.} 8. Qd2 Nc6 {Pressure d4.} 9. Bc4 Bd7 {Connect to c8.} 10. O-O-O Rc8 {Open file.} 11. Bb3 Ne5 {Next stop c4.}
 
 ## Sveshnikov | Sicilian Defense | b | main
+intro: A main crossroads. Your structure can stay flexible or become sharp.
+white: use the d5 square
+black: gain space and active bishops in return for d5
 plan: You accept a hole on d5 for active bishops and the ...f5 break.
 1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 * e5 {The Sveshnikov.} 6. Ndb5 d6 {Stop Nd6+.} 7. Bg5 a6 {Push the knight to the edge.} 8. Na3 b5 {Threaten ...b4 with a fork.} 9. Nd5 Be7 {Break the pin.} 10. Bxf6 Bxf6 {You have the bishop pair. Next castle and reroute with ...Bg5 or ...Ne7.}
 
 ## Taimanov | Sicilian Defense | b | main
+intro: White opens the centre. You have kept the d-pawn flexible.
+white: develop quickly and castle long
+black: control e5 and prepare ...Bb4 or ...b5
 plan: Flexible: ...Qc7, ...a6, ...Nf6 and ...Bb4 or ...b5 depending on White.
 1. e4 c5 2. Nf3 e6 3. d4 * cxd4 {Take.} 4. Nxd4 Nc6 {Taimanov.} 5. Nc3 Qc7 {Controls e5 and the c-file.} 6. Be3 a6 {Cover b5.} 7. Qd2 Nf6 {Develop with pressure on e4.} 8. O-O-O Bb4 {Pin and threaten e4.}
 
 ## Against the Alapin | Sicilian Defense | b | main
+intro: White wants a pawn centre with d4.
+white: build c3 and d4
+black: attack e4 while c3 is occupied by a pawn
 plan: Hit e4 right away because White cannot play Nc3.
 1. e4 c5 2. c3 * Nf6 {Attack e4 while c3 is occupied.} 3. e5 Nd5 {Good central square.} 4. d4 cxd4 {Trade.} 5. Nf3 Nc6 {Develop.} 6. cxd4 d6 {Hit the e5 pawn.} 7. Bc4 Nb6 {Gain time on the bishop.}
 
 ## Against the Smith-Morra | Sicilian Defense | b | main
+intro: White offers a pawn for open lines.
+white: get quick development and pressure on f7 and d6
+black: take the pawn and defend with accurate moves
 plan: Take the pawn, play solid moves, and get castled. An extra pawn is worth it if you avoid cheap shots.
 1. e4 c5 2. d4 cxd4 3. c3 * dxc3 {Accept. You can hold it.} 4. Nxc3 Nc6 {Develop.} 5. Nf3 d6 {Stop e5.} 6. Bc4 e6 {Shut out the bishop.} 7. O-O Nf6 {Develop with e4 in sight.} 8. Qe2 Be7 {Castle next.}
 
 ## Against the Grand Prix | Sicilian Defense | b | main
+intro: White plans Nf3, Bc4 and f5 with an attack.
+white: attack f7 and your king
+black: blunt the bishop and hit the centre
 plan: Fianchetto, play ...e6 and answer f5 ideas with solid centre control. ...Nge7 is the key square.
 1. e4 c5 2. Nc3 Nc6 3. f4 * g6 {Fianchetto against the f4 setup.} 4. Nf3 Bg7 {Control d4.} 5. Bc4 e6 {Blunt the bishop.} 6. f5 Nge7 {Do not grab. Develop and hit f5.} 7. fxe6 fxe6 {Take towards the centre. Your king will be fine on the f-file.} 8. d3 d5 {Strike with tempo on the bishop.}
 
 ## Against the Closed Sicilian | Sicilian Defense | b | main
+intro: White prepares a slow kingside plan.
+white: play f4 and attack on the kingside
+black: hold d4 and expand on the queenside
 plan: Mirror the fianchetto and expand on the queenside with ...Rb8 and ...b5.
 1. e4 c5 2. Nc3 Nc6 3. g3 * g6 {Fight for d4.} 4. Bg2 Bg7 {Long diagonal.} 5. d3 d6 {Solid.} 6. Be3 e6 {Leave e7 for the knight and stop Nd5.} 7. Qd2 Nge7 {Flexible.} 8. Nge2 Nd4 {Plant the knight.}
 
 ## Against the Rossolimo | Sicilian Defense | b | main
+intro: White may trade on c6 and damage your pawns.
+white: trade, then play against your structure
+black: fianchetto and keep a grip on d4
 plan: ...g6 is the soundest answer. If White takes on c6, take back with the d-pawn.
 1. e4 c5 2. Nf3 Nc6 3. Bb5 * g6 {Prepare ...Bg7.} 4. O-O Bg7 {Develop.} 5. Re1 e5 {Grip on d4.} 6. Bxc6 dxc6 {Open the c8 bishop.} 7. d3 Qe7 {Hold e5.}
 
 ## Against the Moscow | Sicilian Defense | b | side
+intro: White checks to trade bishops and avoid theory.
+white: castle and build with c3 and d4
+black: trade easily and develop
 plan: Block with the bishop and trade. You have an easy setup with ...Nc6, ...Nf6 and ...g6.
 1. e4 c5 2. Nf3 d6 3. Bb5+ * Bd7 {Simplest.} 4. Bxd7+ Qxd7 {Keep b8 for the knight to go to c6.} 5. O-O Nc6 {Fight for d4.} 6. c3 Nf6 {Hit e4.} 7. Re1 e6 {Prepare ...d5.}
 
 ## Against 2.Bc4 | Sicilian Defense | b | side
+intro: White points at f7 before the centre is settled.
+white: hope for quick threats on f7
+black: make the bishop bite on a pawn, then gain time on it
 plan: ...e6 makes the bishop look silly, then ...d5 gains time.
 1. e4 c5 2. Bc4 * e6 {Blunt it.} 3. Nf3 Nc6 {Develop.} 4. O-O Nf6 {Hit e4 and prepare ...d5.} 5. d3 d5 {Gain time and space.} 6. exd5 exd5 {Open the c8 bishop.} 7. Bb3 Be7 {Castle next. You already have the better centre.}
 
 ## Italian as Black | Italian Game | b | main
+intro: A classical start. f7 is watched, e5 is defended.
+white: build c3 and d4
+black: develop, keep e5 and wait for ...d5
 plan: ...d6, ...a6 and ...Ba7 give you a safe, equal game. Keep ...d5 in mind.
 1. e4 e5 2. Nf3 Nc6 3. Bc4 * Bc5 {Mirror it.} 4. c3 Nf6 {Hit e4.} 5. d3 d6 {Solid.} 6. O-O O-O {Castle.} 7. h3 a6 {Make a retreat for the bishop.} 8. Re1 Ba7 {Out of reach of d4 and b4.}
 
 ## Ruy Lopez as Black: Closed | Ruy Lopez | b | main
+intro: White presses the knight that defends e5.
+white: win e5 or build d4
+black: question the bishop, castle and hold e5
 plan: Defend e5, push White's bishop and pick a plan such as ...Na5 and ...c5.
 1. e4 e5 2. Nf3 Nc6 3. Bb5 * a6 {Ask the bishop.} 4. Ba4 Nf6 {Hit e4.} 5. O-O Be7 {Solid. Get castled.} 6. Re1 b5 {Now e5 really was threatened, so kick the bishop.} 7. Bb3 d6 {Protect e5.} 8. c3 O-O {Castle.}
 
 ## Scotch: Mieses | Scotch Game | b | main
+intro: White opens the centre at once.
+white: use the active d4 knight
+black: hit e4 and use the e-file
 plan: Hit e5 with the queen and use the pin on the e-file.
 1. e4 e5 2. Nf3 Nc6 3. d4 * exd4 {Take.} 4. Nxd4 Nf6 {Hit e4.} 5. Nxc6 bxc6 {Support ...d5.} 6. e5 Qe7 {Pin the pawn.} 7. Qe2 Nd5 {Central.} 8. c4 Ba6 {Pin the c-pawn to the queen.}
 
 ## Vienna Gambit | Vienna Game | b | main
+intro: White offers the f-pawn while e4 looks shaky.
+white: open the f-file
+black: counter in the centre rather than accept
 plan: Answer f4 with ...d5. Taking on f4 invites e5 with trouble.
 1. e4 e5 2. Nc3 Nf6 3. f4 * d5 {The right counter. Do not take on f4.} 4. fxe5 Nxe4 {Strong knight.} 5. Nf3 Be7 {Get castled quickly.} 6. d4 O-O {King safe.} 7. Bd3 f5 {Support the knight.}
 
 ## King's Gambit accepted, simply | King's Gambit | b | main
+intro: White offers a pawn for the f-file and centre.
+white: play d4 and attack f7
+black: take it, then develop fast instead of clinging to it
 plan: Take, then give the pawn back with ...d5 to develop quickly.
 1. e4 e5 2. f4 * exf4 {Accept.} 3. Nf3 d5 {Open the centre while White's king is loose.} 4. exd5 Nf6 {Develop. The pawn can wait.} 5. Bb5+ c6 {Gain time.} 6. dxc6 Nxc6 {Development over pawns.} 7. d4 Bd6 {Protect f4 and castle.}
 
 ## London with ...d5 | London System | b | main
+intro: White plays the usual setup with an early bishop.
+white: build e3, c3, Bd3 and Ne5
+black: hit d4 and the b2 pawn the bishop left
 plan: Hit b2 and d4 at once with ...c5 and ...Qb6.
 1. d4 d5 2. Bf4 * Nf6 {Develop.} 3. e3 c5 {Strike.} 4. c3 Nc6 {More pressure on d4.} 5. Nd2 Bf5 {Get this bishop out before closing with ...e6.} 6. Ngf3 e6 {Now lock the centre.} 7. Be2 Bd6 {Challenge the London bishop.}
 
 ## English: reversed Sicilian | English Opening | b | main
+intro: White controls d5 from the side.
+white: pressure d5 and expand on the queenside
+black: take the centre like a Sicilian with colours reversed
 plan: Take the centre with ...e5 and ...d5.
 1. c4 * e5 {Claim the centre.} 2. Nc3 Nf6 {Develop.} 3. Nf3 Nc6 {Protect e5.} 4. g3 d5 {Open the game.} 5. cxd5 Nxd5 {Central knight.} 6. Bg2 Nb6 {Avoid a trade that helps White.}

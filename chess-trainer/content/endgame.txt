@@ -1,84 +1,135 @@
 ## Opposition: win with one extra pawn | Pawn endings | w | main
+intro: King and pawn against king.
+white: get the king in front of the pawn and win the opposition
+black: stay in front of the pawn
 plan: King first, pawn second. Get your king two ranks ahead of the pawn and use a spare pawn move to win the opposition.
 fen: 8/8/4k3/8/8/4K3/4P3/8 w - - 0 1
 * 1. Ke4 {Take the opposition. The king leads.} Kd6 2. Kf5 {Go around.} Ke7 3. Ke5 {Opposition again.} Kd7 4. Kf6 {Outflank.} Ke8 5. Ke6 {Now the pawn has a free road. You also still have spare pawn moves.}
 
 ## Opposition: draw a pawn down | Pawn endings | b | main
+intro: King and pawn against king, and you have the lone king.
+white: push the pawn with the king beside it
+black: keep the opposition
 plan: Stay in front of the pawn. When you must go back, go straight back, never diagonally.
 fen: 8/4k3/8/3K4/4P3/8/8/8 b - - 0 1
 * 1... Kd7 {Keep the opposition.} 2. e5 Ke7 {Stay in front of the pawn.} 3. e6 Ke8 {Straight back. Going to d8 or f8 loses.} 4. Kd6 Kd8 {Now you can take the opposition.} 5. e7+ Ke8 {White must give stalemate or lose the pawn.}
 
 ## Lucena: build a bridge | Rook endings | w | main
+intro: Your king stands in front of its pawn on the seventh and must get out.
+white: escape the rook's checks
+black: check from a distance
 plan: Cut the king off, put the rook on the fourth rank, walk out, and block the last check with the rook.
 fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
 * 1. Rd1+ {Push the king one more file away.} Ke7 2. Rd4 {The bridge. The rook will shield your king from checks.} Ra1 3. Kc7 {Walk out.} Rc1+ 4. Kb6 {Towards the rook.} Rb1+ 5. Kc6 {Keep coming.} Rc1+ 6. Kb5 {Next check gets blocked by Rb4.}
 
 ## Philidor: the third-rank defense | Rook endings | b | main
+intro: Rook and pawn against rook. Your king is in front of the pawn.
+white: bring the king forward
+black: stop the king, then check at the right time
 plan: Keep the rook on the sixth rank until the pawn moves there. Then go behind and check forever.
 fen: 4k3/7R/8/3KP3/8/r7/8/8 b - - 0 1
 * 1... Ra6 {Hold the rank so White's king cannot come forward.} 2. Rb7 Rg6 {Just wait on the rank.} 3. e6 Rg1 {The pawn has moved, so the king has no shelter. Go to the far end.} 4. Kd6 Rd1+ {Check from behind.} 5. Ke5 Re1+ {And again. It is a draw.}
 
 ## Vancura: hold against the a-pawn | Rook endings | b | side
+intro: Your opponent has a rook pawn on the sixth and a passive rook.
+white: bring the king to the pawn
+black: keep the rook tied to a8
 plan: Attack the pawn from the side and keep the king on g7 or h7. Check only when the king reaches the pawn.
 fen: R7/6k1/P4r2/8/4K3/8/8/8 b - - 0 1
 * 1... Rb6 {Stay on the rank and keep hitting a6.} 2. Kd5 Rf6 {Wait. The rook on a8 is stuck guarding the pawn.} 3. Kc5 Rf5+ {Now check.} 4. Kb4 Rf6 {Back to attacking the pawn.}
 
 ## Four against three plus an outside pawn | Pawn endings | w | main
+intro: You have an extra outside pawn. The rest is on the other wing.
+white: use the pawn as a decoy
+black: stop it without losing the kingside
 plan: The outside passed pawn is a decoy. Push it, let the king chase it, and win the other side.
 fen: 8/5pk1/6p1/7p/P6P/6P1/5PK1/8 w - - 0 1
 * 1. a5 {Make Black's king run.} Kf6 2. a6 {Further away from the kingside.} Ke6 3. Kf3 {Bring your king towards the real target.} Kd6 4. Kf4 {Get close to the kingside pawns.} Kc6 5. Ke5 {The black king goes to a6, yours goes to f7.}
 
 ## Rook behind the passed pawn | Rook endings | w | main
+intro: You are a pawn up with rooks on the board.
+white: advance with the rook in its best place
+black: block the pawn and keep the rook active
 plan: Put the rook behind your passed pawn. It gets stronger every step while Black's rook gets weaker.
 fen: 5rk1/5ppp/8/8/P7/8/5PPP/R5K1 w - - 0 1
 * 1. a5 {Push. The rook already stands behind the pawn.} Ra8 2. a6 {Force the blockade as far up as possible.} Kf8 3. a7 {Black's rook is now stuck.} Ke7 4. h4 {Take space and give the king an exit from the back rank.} Kd7 5. Kh2 {The king joins and Black is tied to a8.}
 
 ## Carlsbad rook ending: the weak c6 pawn | Rook endings | w | main
+intro: Rook ending from the minority attack. The c6 pawn cannot be defended by a pawn.
+white: fix and attack c6
+black: stay active and trade weaknesses
 plan: This is what the minority attack is for. Fix the weak pawn with the rook on c5, then gain kingside space.
 fen: 2r3k1/p4pp1/2p4p/3p4/3P4/4P3/P4PPP/2R3K1 w - - 0 1
 * 1. Rc5 {Blockade c6 and look at d5 and a5.} h5 2. h4 {Fix the kingside pawns.} f6 3. Kh2 {Walk the king up.} Kf7 4. Kg3 {Closer.} g6 5. Kf4 {The king is active and Black is still passive.}
 
 ## French ending: good knight, bad bishop | Minor piece endings | w | main
+intro: Black's pawns are on light squares, the same as the bishop.
+white: use the dark squares
+black: open the position for the bishop
 plan: Black's pawns sit on light squares, the colour of the bishop. Gain space and go in with king and knight.
 fen: 6k1/pp1b1ppp/4p3/3pP3/3N4/8/PPP2PPP/6K1 w - - 0 1
 * 1. f4 {Support e5 and take space.} Kf8 2. Kf2 {King to the centre.} h6 3. Ke3 {Head for d4 and the dark squares.} Ke7 4. g4 {Gain more space and slow ...g5.}
 
 ## Isolated pawn ending | Minor piece endings | b | side
+intro: You have an isolated d-pawn, but a knight against a bishop.
+white: blockade d4 and press d5
+black: stay active and keep the king central
 plan: Stay active. Use the knight to force small weaknesses, then centralise the king.
 fen: 6k1/pp3ppp/2n5/3p4/3P4/4B3/PP3PPP/6K1 b - - 0 1
 * 1... Nb4 {Hit a2 and make a pawn move.} 2. a3 Nc6 {Back. The b3 square is now weaker.} 3. Kf1 Kf8 {King to the centre.} 4. Ke2 Ke7 {Keep pace.} 5. Kd3 Kd6 {Hold the key squares.}
 
 ## Queen against a pawn on the seventh | Queen endings | w | side
+intro: A queen against a pawn one step from promotion.
+white: stop the pawn and bring the king
+black: promote or force a draw
 plan: Check until the king has to step in front of the pawn. Each time it does, bring your king one step closer.
 fen: 8/8/8/2Q5/8/7K/1p1k4/8 w - - 0 1
 * 1. Qd4+ {Start the staircase.} Kc2 2. Qc4+ {Closer.} Kd2 3. Qb3 {Attack the pawn from close range.} Kc1 4. Qc3+ {Force the king in front of the pawn.} Kb1 5. Kg2 {Free move. Your king joins.}
 
 ## Wrong bishop draw | Minor piece endings | b | side
+intro: Rook pawn plus a bishop of the wrong colour.
+white: keep your king from the corner
+black: reach the corner
 plan: A rook pawn and a bishop that does not control the corner square is a draw. Run to the corner.
 fen: 8/4k3/8/7P/6K1/3B4/8/8 b - - 0 1
 * 1... Kf7 {Go straight for the corner.} 2. h6 Kg8 {The corner h8 is dark and White's bishop is light.} 3. Bh7+ Kh8 {The bishop can never push you out.} 4. Kg5 Kxh7 {With only a rook pawn left, the corner holds.}
 
 ## Opposite bishops: hold a pawn down | Minor piece endings | b | side
+intro: Opposite-coloured bishops, and you are a pawn down.
+white: create a second passed pawn
+black: block on the squares White's bishop cannot reach
 plan: Put your king and bishop on the colour that White's bishop cannot touch. Then nothing can break through.
 fen: 8/5k2/3b1p2/6p1/2B1P1P1/5K2/7P/8 b - - 0 1
 * 1... Ke7 {Get in front of the pawn.} 2. e5 Bxe5 {The simplest. The pawn falls.} 3. Ke4 Kd6 {Keep everything on dark squares.} 4. h3 Bg3 {Wait. There is no way in.}
 
 ## Triangulate to win | Pawn endings | w | side
+intro: Every pawn is fixed. Who has to move matters most.
+white: make Black run out of good moves
+black: keep guarding c7 and d6
 plan: When it is the wrong player's turn, lose a move with your king. Black has fewer free squares.
 fen: 3k4/2p5/2P1K3/3P4/8/8/8/8 w - - 0 1
 * 1. Kf7 {Go around to drive the king away from c7.} Kc8 2. Ke8 {Take d8 away.} Kb8 3. Kd8 {Now c7 falls.} Ka7 4. Kxc7 {The d-pawn will queen.}
 
 ## Four against three on one side | Rook endings | b | main
+intro: All pawns are on one wing and you are one pawn down.
+white: create a passed pawn
+black: keep the rook active and the pawns solid
 plan: Keep the rook active and put pawns on h5 and g6. This is a draw that you must know.
 fen: 5k2/5ppp/8/8/8/1R3P2/r5PP/6K1 b - - 0 1
 * 1... h5 {The right setup. It stops White gaining space with g4 and h4.} 2. h4 g6 {Solid.} 3. Rb7 Ra5 {Keep the rook active and defend sideways.} 4. Kf2 Kg7 {Stay near the pawns.}
 
 ## Outside passed pawn as Black | Pawn endings | b | side
+intro: You have a protected passed pawn on e4.
+white: stop your king from getting in
+black: use the free king
 plan: You have a protected passed pawn. White's king is tied to it, so yours is free to roam.
 fen: 8/8/1p1k4/p1p2p2/P1P1pP2/1P2K3/8/8 b - - 0 1
 * 1... Ke7 {Take your time and head for g4.} 2. Kd2 Kf6 {White cannot follow because of the e-pawn.} 3. Ke2 Kg6 {Next h5.} 4. Ke3 Kh5 {And g4 is next.} 5. Kf2 Kh4 {You break in.}
 
 ## Active king wins | Pawn endings | w | main
+intro: Material is equal, but the kings are not equally active.
+white: enter the enemy position
+black: keep the king out
 plan: In a pawn ending the more active king is often worth a pawn. Take e5, then squeeze.
 fen: 8/1p3k2/p1p3p1/3p3p/1P1P1K1P/P1P3P1/8/8 w - - 0 1
 * 1. Ke5 {Grab the best square on the board.} Ke7 2. a4 {Use a spare move. Black must give way.} Kf7 3. Kd6 {Go in.} Kf6 4. Kc7 {Attack b7.} b5 5. a5 {Fix the targets. a6 or c6 will fall.}

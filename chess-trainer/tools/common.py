@@ -9,10 +9,10 @@ def parse_file(path):
     for block in re.split(r'^## ', open(path, encoding='utf8').read(), flags=re.M)[1:]:
         lines = [l for l in block.strip().splitlines() if l.strip()]
         title, family, side, kind = [x.strip() for x in lines[0].split('|')]
-        e = dict(title=title, family=family, side=side, kind=kind, plan='', fen=None, task='')
+        e = dict(title=title, family=family, side=side, kind=kind, plan='', fen=None, cat='', note='', was='', intro='', white='', black='')
         text = []
         for l in lines[1:]:
-            m = re.match(r'(plan|fen|task):\s*(.*)', l)
+            m = re.match(r'(plan|fen|cat|note|was|intro|white|black):\s*(.*)', l)
             if m: e[m[1]] = m[2]
             else: text.append(l)
         moves, start = [], None
