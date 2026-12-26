@@ -30,7 +30,7 @@ let pushing = false;
 async function push() {
   if (pushing) { timer = setTimeout(push, 1500); return; }
   pushing = true;
-  try { await cloud.set({ rec: S.rec, streak: S.streak, best: S.best, streakT: S.streakT || 0 }); } catch {}
+  try { await cloud.set({ rec: S.rec, streak: S.streak, best: S.best, streakT: S.streakT || 0, con: S.con || {} }); } catch {}
   pushing = false;
 }
 async function connect() {
@@ -43,6 +43,7 @@ async function connect() {
     if (snap.exists) {
       const d = snap.data();
       for (const [id, r] of Object.entries(d.rec || {})) if (!S.rec[id] || S.rec[id].t < r.t) S.rec[id] = { ...r };
+      S.con ||= {}; for (const [k, c] of Object.entries(d.con || {})) if (!S.con[k] || S.con[k].n < c.n) S.con[k] = { ...c };
       if ((d.streakT || 0) > (S.streakT || 0)) { S.streak = d.streak || 0; S.streakT = d.streakT; }
       S.best = Math.max(S.best, d.best || 0);
     }
@@ -144,12 +145,14 @@ const sound = san => click(/[+#]/.test(san) ? 'check' : san.includes('x') ? 'tak
 /* ---------- a round ---------- */
 const tenth = cp => { const x = Math.round(cp / 10) / 10; return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1); };
 const score = cp => Math.abs(cp) > 9000 ? (cp > 0 ? 'mate for you' : 'mate against you') : tenth(cp);
-const say = html => { if (G) G.msg = html; $('say').innerHTML = html; };
+const more = () => { const t = $('text'); t.classList.toggle('more', t.scrollHeight - t.clientHeight - t.scrollTop > 6); };   // fade the lower edge while there is more to read
+const say = html => { if (G) G.msg = html; $('say').innerHTML = html; $('text').scrollTop = 0; requestAnimationFrame(more); };
+$('text').addEventListener('scroll', more, { passive: true }); addEventListener('resize', more);
 const NAME = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const row = (side, san, why, kind) => `<p class="mv"><i class="chip ${side}"></i><span><b${kind ? ` style="color:${BADGE[kind][1]}"` : ''}>${esc(san)}</b> ${esc(why)}</span></p>`;
 const foeOf = p => p.side === 'w' ? 'b' : 'w', called = c => c === 'w' ? 'White' : 'Black';
 const pair = (xs, cls = '') => ['w', 'b'].map((c, i) => xs[i] ? `<p class="mv ${cls}"><i class="chip ${c}"></i><span>${xs[i]}</span></p>` : '').join('');
-const brief = p => p.cat === 'coach' ? coachBrief() : p.cat === 'threat' ? `<p>${esc(p.intro)}</p><h3>${G.ask || !G.s0 ? 'First' : 'Now'}</h3><p>${G.ask || !G.s0 ? `Imagine it is ${called(foeOf(p))}'s turn. What would ${called(foeOf(p))} play? Make that move on the board with ${called(foeOf(p))}'s pieces. After that you find your answer.` : `Find your best move. The threat is <b>${esc(p.th[0][1])}</b>.`}</p>` : p.cat === 'win' ? `<h3>What you have</h3><p>${esc(p.have)} The engine says ${score(p.a)}.</p><h3>How to win it</h3><p>${esc(p.how)}</p><p>Play against the engine until the win is safe: ${score(goal(p))} on two turns in a row, or mate. The bar above fills as you get closer.</p>` : (p.op[0] ? `<h3>Openings played</h3><div class="ops">${pair(p.op.map(x => `<b>${esc(x)}</b>`))}</div>` : '') + `<h3>The bigger picture</h3><p>${esc(p.big)}</p><h3>Right now</h3><p>${esc(p.intro)}</p>` + pair(p.aims.map(esc));
+const brief = (p, plans = '') => p.cat === 'coach' ? coachBrief() : p.cat === 'threat' ? `<p>${esc(p.intro)}</p><h3>${G.ask || !G.s0 ? 'First' : 'Now'}</h3><p>${G.ask || !G.s0 ? `Imagine it is ${called(foeOf(p))}'s turn. What would ${called(foeOf(p))} play? Make that move on the board with ${called(foeOf(p))}'s pieces. After that you find your answer.` : `Find your best move. The threat is <b>${esc(p.th[0][1])}</b>.`}</p>` : p.cat === 'win' ? `<h3>What you have</h3><p>${esc(p.have)} The engine says ${score(p.a)}.</p><h3>How to win it</h3><p>${esc(p.how)}</p><p>Play against the engine until the win is safe: ${score(goal(p))} on two turns in a row, or mate. The bar above fills as you get closer.</p>` : `<h3>The bigger picture</h3><p>${esc(p.big)}</p><h3>Right now</h3><p>${esc(p.intro)}</p>` + pair(p.aims.map(esc)) + plans + (p.op[0] ? `<h3>Openings played</h3><div class="ops">${pair(p.op.map(x => `<b>${esc(x)}</b>`))}</div>` : '');
 const depth = n => { let k = 0; while (n) { k++; const m = open(n).m.find(x => x[3] === 'm'), y = n.n?.[m[0]]; n = y && (Array.isArray(y[0]) ? y[0][2] : y[2]); } return k; };
 function open(n) { if (typeof n.m === 'string') n.m = n.m.split(';').map(x => { const a = x.split(','); a[2] = +a[2]; return a; }); return n; }
 const parts = {};
@@ -157,14 +160,50 @@ async function tree(p) {
   parts[p.part] ||= fetch(`data/trees-${p.part}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
   try { return (await parts[p.part])[p.id]; } catch (e) { delete parts[p.part]; throw e; }
 }
-/* A nudge for a move that is not the main one: say what kind of thing is missing, never the move itself. */
-function nudge(uci) {
-  const n = G.node, m = mainOf(n)[0], map = cur().map, a = map[uci.slice(0, 2)].p[1], b = map[m.slice(0, 2)].p[1], again = G.tries++;
-  if (again) return n.h[1];
-  if (uci.slice(0, 2) === m.slice(0, 2)) return a === 'p' ? 'That is the right pawn, but it should do something else.' : a === 'k' ? 'A king move is right, but there is a better one.' : `The ${NAME[a]} is the right piece. There is a better square for it.`;
-  if (a === b) return a === 'p' ? 'A pawn move makes sense, but a different pawn has the better idea.' : `Moving a ${NAME[a]} makes sense, but look at the other one.`;
-  return n.h[0];
+/* ---------- concepts: what the position asks for, what a move achieves and what it misses (texts from insight.js) ---------- */
+const uciOf = m => m.from + m.to + (m.promotion || '');
+function ctx() {                                                     // everything the texts need about the position on the board, before a move
+  const n = G.node; if (n.ix) return n.ix;
+  const b = cur().map, me = G.p.side, r = game().fen().split(' ')[2], has = c => (c === 'w' ? /[KQ]/ : /[kq]/).test(r), o = { prev: cur().uci, took: took(), castle: has(me) }, main = mainOf(n), x = { b, me, o, foeCastle: has(foeOf(G.p)) };
+  if (!main) return x;
+  let y = n.n?.[main[0]]; if (y && Array.isArray(y[0])) y = y[0]; o.next = y ? mainOf(open(y[2]))?.[0] : n.lines?.[0].pv[2]; o.mate = main[1].endsWith('#');
+  const ls = n.m.filter(m => m[3]).map(m => winp(bestOf(n)) - winp(m[2])).sort((p, q) => p - q);
+  return n.ix = { ...x, main, best: Insight.feats(b, main[0], o), cp: bestOf(n), good: ls.filter(l => l <= 6).length, gap: ls[1] ?? 99 };
 }
+function plansHtml(full = true) {                                    // shown before every move: who is better and why, and which plans to weigh. Never the move.
+  const x = ctx(), p = Insight.position(x.b, x.me, { ...x.o, cp: x.cp, good: x.good, gap: x.gap, foeCastle: x.foeCastle, best: x.main && { u: x.main[0], san: x.main[1].replace(/[+#]/, ''), key: x.best[0].key } });
+  return `<div class="plans">${full && p.state ? `<h3>The position</h3><p>${esc(p.state)} ${esc(p.foe)}</p>` : ''}<h3>Plans to weigh</h3><ul>${p.plans.map(q => `<li>${esc(q.text)}</li>`).join('')}</ul>${p.kind ? `<p>${esc(p.kind)}</p>` : ''}</div>`;
+}
+const spoils = (t, m) => new RegExp('(^|[^a-z])' + m[0].slice(2, 4) + '\\b').test(t) || t.includes(m[1].replace(/[+#]/, ''));
+const gist = (x, clear) => { const f = x.best[0]; return clear && !spoils(f.does, x.main) ? f.does : f.vague; };
+/* A nudge for a move that is not the main one: what it does, what it misses and what the right one achieves. */
+function nudge(uci) {
+  const x = ctx(), m = x.main[0], a = NAME[x.b[uci.slice(0, 2)].p[1]], b = NAME[x.b[m.slice(0, 2)].p[1]], again = G.tries++ > 0, bad = Insight.flaws(x.b, uci, m, x.o.prev, x.o.took), mine = Insight.feats(x.b, uci, { ...x.o, next: null }), aim = gist(x, again), but = bad.length ? ` From ${uci.slice(2, 4)} it ${bad.join('. It also ')}.`.replace(/ there\b/g, '') : '';
+  if (uci.slice(0, 2) === m.slice(0, 2)) {                          // right piece, wrong square: name what only the right square does
+    const has = mine.map(f => f.key), f = x.best.find(f => !has.includes(f.key) && f.key !== 'develop'), does = f && (again && !spoils(f.does, x.main) ? f.does : f.vague);
+    return `${a === 'pawn' ? 'That is the right pawn to move' : `The ${a} is the right piece`}.${but} ${does ? `Look for a ${a === 'pawn' ? 'move with it that' : 'square from which it'} ${does}.` : a === 'king' ? 'Compare the squares: where is it safe, and where does it stay close to the pawns that matter?' : a === 'pawn' ? 'Compare one step with two, and pushing with taking.' : 'The idea is right too. Compare the squares: what does it attack, protect and control from each of them?'}`;
+  }
+  const own = !bad.length && mine[0].vague ? ` Your move ${mine[0].vague}.` : bad.length ? ` It ${bad.join('. It also ')}.` : '';
+  if (a === b) return `A ${a} move makes sense, but look at another ${a}.${own} The better one ${aim}.`;
+  if (mine[0].key === x.best[0].key && mine[0].key !== 'endcheck') return `The idea is right: ${Insight.name(mine[0].key).toLowerCase()}. ${bad.length ? `But your move has a flaw: it ${bad.join('. It also ')}. A` : 'But a'} different piece does it better.${again ? ` Look for a move that ${aim}.` : ''}`;
+  return `${own.trim()} ${bad.length ? '' : 'That is a fair idea, but something matters more right now. '}${again ? `Look for a move that ${aim}.` : Insight.hint(x.best[0].key)}`.trim();
+}
+/* What the opponent's answer does to you, for a move that fails. */
+function punish(uci, rep) {                                          // rep in notation, as the trees store it
+  try { const g = game(), m = sanOf(g, uci), r = g.move(rep), f = Insight.feats(Insight.apply(cur().map, uci), uciOf(r), { say: 'foe', prev: uci, took: !!m.captured, mate: r.san.endsWith('#') })[0]; return Insight.loose(f.key) ? f.does : ''; } catch { return ''; }
+}
+/* After the right move: the concept with its rule, and why the move you tried, or a tempting one, is worse. Call it before the move is made. */
+const heardOf = new Set();
+function lesson(uci) {
+  const x = ctx(), n = G.node, own = uci === x.main[0] ? x.best : Insight.feats(x.b, uci, x.o), k = own[0].key, foe = called(foeOf(G.p)); let t = '';
+  const tried = G.tried && G.tried[0] !== uci ? G.tried : null, tempting = !tried && n.m.find(m => 'xb'.includes(m[3] || '-') && m[4] && m[2] > -1e8 && (x.b[m[0].slice(2, 4)] || /[+]/.test(m[1]) || m[0].slice(0, 2) === uci.slice(0, 2) || ['tempo', 'kick', 'attack', 'break', 'fork'].includes(Insight.feats(x.b, m[0], { ...x.o, next: null })[0].key)) && punish(m[0], m[4]));
+  const w = tried || tempting; if (w) {
+    const bad = Insight.flaws(x.b, w[0], uci, x.o.prev, x.o.took), hit = w[4] && punish(w[0], w[4]);
+    t = `<p><b>Why not ${esc(w[1])}?</b> ${hit ? `${foe} answers ${esc(w[4])}, which ${esc(hit)}.` : bad.length ? `It ${esc(bad.join('. It also '))}.` : `It ${esc(Insight.feats(x.b, w[0], { ...x.o, next: null })[0].vague)}. The move you played does more: it ${esc(own.slice(0, 2).map(f => f.does).join(', and it '))}.`}</p>`;
+  }
+  const rule = G.stepMiss || !heardOf.has(k); heardOf.add(k); return `<p class="idea"><b>${esc(Insight.name(k))}.</b>${rule ? ' ' + esc(Insight.rule(k)) : ''}</p>` + t;
+}
+function learnedIdea(k, ok) { const c = (S.con ||= {})[k] ||= { n: 0, ok: 0 }; c.n++; if (ok) c.ok++; (G.ideas ||= []).push([k, ok]); }
 const acts = list => { const box = $('acts'); box.replaceChildren(...list.map(([t, f, cls]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; if (cls) b.className = cls; return b; })); };
 const cur = () => G.hist[G.hist.length - 1];
 const mainOf = n => n.m.find(x => x[3] === 'm');
@@ -189,13 +228,13 @@ async function start(p) {
   steps();
   const h = G.hist, back = h.length > 1 ? h.length - 2 : 0;       // show their last move arriving
   G.view = back; show(); acts([]);
-  say(brief(p));
+  say(brief(p, w || p.cat === 'threat' ? '' : plansHtml(false)));
   G.tm = setTimeout(() => { G.view = h.length - 1; show(); if (back) sound(cur().san); w ? beginWin() : p.cat === 'threat' ? ask() : ready(); }, back ? 450 : 0);
   try { localStorage.setItem(KEY + '-now', p.id); } catch {}
 }
 function push1(uci, san, extra) { G.hist.push({ map: play(cur().map, uci), uci, san, ...extra }); }
 function ready() { G.wait = false; G.peek = false; G.hint = G.tries = 0; panel(); G.stepMiss = false; idle(); }
-function idle() { acts([['Hint', hint], [G.ask ? 'Show threat' : 'Show move', reveal], ...(G.step ? [['Summary', () => { if (!G.wait) { live(); say(G.free ? G.last : brief(G.p)); } }]] : []), G.win ? ['Give up', () => { G.fid++; winDone(false); }] : [G.free ? 'Next' : 'Skip', next]]); }
+function idle() { acts([['Hint', hint], [G.ask ? 'Show threat' : 'Show move', reveal], ...(G.step || G.tries ? [['Summary', () => { if (!G.wait) { live(); say((G.ask ? '' : plansHtml()) + (G.free ? G.last : brief(G.p))); } }]] : []), G.win ? ['Give up', () => { G.fid++; winDone(false); }] : [G.free ? 'Next' : 'Skip', next]]); }
 function show() {
   const h = G.hist[G.view]; draw(h.map, h.uci && [h.uci.slice(0, 2), h.uci.slice(2, 4)]); sel = null; list(); strips(h.map);
   if (h.kind) badge(h.uci.slice(2, 4), h.kind);
@@ -237,14 +276,14 @@ async function tryMove(uci) {
     acts([['Keep playing this line', () => { G.hist.pop(); accept(mv, true); }, 'go'], ['Go back', back1]]);
     return;
   }
-  const clue = nudge(uci), soft = st === 'g' || st === 'k';
+  const clue = nudge(uci), soft = st === 'g' || st === 'k', hurt = rep && punish(uci, rep); G.tried = mv;
   if (!soft) { G.miss++; G.stepMiss = true; }
   G.wait = true; push1(uci, san); draw(cur().map, [uci.slice(0, 2), uci.slice(2, 4)]); strips(cur().map); badge(uci.slice(2, 4), kind);
   soft ? heard(san) : (G.heard = false, click('bad')); G.hist.pop();
   const best = score(Math.max(...G.node.m.map(x => x[2])));
   say((st === 'g' ? `<p><b ${tone}>${esc(san)} is also good</b> (${score(cp)}). This line goes another way.</p>`
     : st === 'k' ? `<p><b ${tone}>${esc(san)} is playable</b> (${score(cp)} against ${best}), but there is something better. No penalty.</p>`
-    : `<p><b ${tone}>${esc(san)} is a ${st === 'b' ? 'blunder' : 'mistake'}.</b> You go from ${best} to ${score(cp)}.${rep ? ` ${called(foeOf(G.p))} answers <b>${esc(rep)}</b>.` : ''}</p>`) + mine + `<p class="clue">${esc(clue)}</p>`);
+    : `<p><b ${tone}>${esc(san)} is a ${st === 'b' ? 'blunder' : 'mistake'}.</b> You go from ${best} to ${score(cp)}.${rep ? ` ${called(foeOf(G.p))} answers <b>${esc(rep)}</b>${hurt ? `, which ${esc(hurt)}` : ''}.` : ''}</p>`) + mine + `<p class="clue">${esc(clue)}</p>`);
   G.retry = () => { G.retry = null; G.wait = false; show(); idle(); say(`<p class="clue">${esc(clue)}</p>`); };
   acts([['Try again', () => G.retry(), 'go'], st === 'g' ? ['Go on with the line', () => { G.retry = null; accept(main, true); }] : ['Show move', () => { G.retry = null; G.wait = false; show(); reveal(); }]]);
 }
@@ -262,30 +301,32 @@ function guess(uci) {
 function found(t, ok) {
   const p = G.p, who = called(foeOf(p)); G.node = G.ask; G.ask = null; G.s0 = G.step = 1; G.marks[0] = G.stepMiss ? 'miss' : 'ok'; G.hint = 0; G.stepMiss = false; steps(); if (ok) click('done');
   const go = p.line.length > 1 && t === p.th[0] ? ` It could go ${esc(p.line.join(' '))}, with you moving in between.` : '';
-  G.msg = ''; show(); idle(); arrow(t[0], '#e0533d'); say(`<p><b>${ok ? 'Yes' : 'The threat is'} ${esc(t[1])}${ok ? ' is the threat' : ''}.</b> ${esc(t[2])}${go}</p><p><b>Now it is your move.</b> Stop it, make it harmless or find something stronger.</p>`);
+  G.msg = ''; show(); idle(); arrow(t[0], '#e0533d'); say(`<p><b>${ok ? 'Yes' : 'The threat is'} ${esc(t[1])}${ok ? ' is the threat' : ''}.</b> ${esc(t[2])}${go}</p><p><b>Now it is your move.</b> Stop it, make it harmless or find something stronger.</p>` + plansHtml());
 }
-function back1() { G.hist.pop(); G.view = G.hist.length - 1; G.wait = false; show(); idle(); say(`<p>Back to the choice. The main move is a different one.</p><p class="clue">${esc(G.node.h[0])}</p>`); }
+function back1() { G.hist.pop(); G.view = G.hist.length - 1; G.wait = false; show(); idle(); say(`<p>Back to the choice. The main move is a different one.</p><p class="clue">${esc(Insight.hint(ctx().best[0].key))}</p>`); }
 
 function accept(mv, alt) {
   const [uci, san, cp, st] = mv, node = G.node, kind = KIND[st], foe = foeOf(G.p);
   const live = G.free, why = live ? reason(uci) : st === 'm' ? node.c : node.w?.[uci] || 'About as strong as the main move here.', plans = node.e;
-  if (st === 'a') G.main = false;
+  if (st === 'a') G.main = false; const idea = lesson(uci); if (!live) learnedIdea(ctx().best[0].key, !G.stepMiss); G.tried = null;
   G.wait = true; push1(uci, san, { kind, why, side: G.p.side, cp: white(cp) }); G.view = G.hist.length - 1; show(); heard(san);
   if (!G.win) G.marks[G.step] = G.stepMiss ? 'miss' : alt ? 'alt' : 'ok'; G.step++;
-  if (G.co) learned(!G.stepMiss); const nx = G.co ? node.n?.[uci] && pickReply(node.n[uci]) : node.n?.[uci], html = row(G.p.side, san, why, kind) + (G.bad && G.step === 1 ? `<p>That is what was wrong with ${esc(G.hist.at(-2).san)}.</p>` : ''); if (!G.win) { G.n = G.step + (live ? 1 : nx ? depth(nx[2]) : 0); steps(); }
+  if (G.co) learned(!G.stepMiss); const nx = G.co ? node.n?.[uci] && pickReply(node.n[uci]) : node.n?.[uci], html = row(G.p.side, san, why, kind) + (G.bad && G.step === 1 ? `<p>That is what was wrong with ${esc(G.hist.at(-2).san)}.</p>` : '') + idea; if (!G.win) { G.n = G.step + (live ? 1 : nx ? depth(nx[2]) : 0); steps(); }
   say(html); acts([]);
   if (live) return played(html, cp);
   if (!nx) { if (G.co) seal(); return finish(html, cp, plans); }
   G.tm = setTimeout(() => {
     G.node = open(nx[2]); push1(nx[0], nx[1], { why: nx[3], side: foe, cp: white(bestOf(G.node)) }); G.view = G.hist.length - 1; show(); sound(nx[1]);
-    say(html + row(foe, nx[1], nx[3]) + (G.co ? chapterNews(nx) : '')); ready();
+    say(html + row(foe, nx[1], nx[3]) + (G.co ? chapterNews(nx) : '') + plansHtml()); ready();
   }, 420);
 }
 function finish(html, cp, plans) {
   G.done = true; G.end = G.hist.length - 1; const p = G.p, clean = !G.miss; record(clean);
   $('task').textContent = p.title;
   const on = G.main && !p.next ? '' : G.main ? `<h3>What comes next</h3><p>${esc(p.next)}</p>` : plans ? `<h3>What comes next in this line</h3>${pair(plans.map(esc))}` : '';
-  G.last = `<p><b>${clean ? 'Solved without a mistake.' : `Finished with ${G.miss} ${G.miss === 1 ? 'miss' : 'misses'}. This one will come back soon.`}</b> You end at ${score(cp)}.</p>${on}`
+  const miss = [...new Set((G.ideas || []).filter(x => !x[1]).map(x => x[0]))], got = [...new Set((G.ideas || []).map(x => x[0]).filter(k => !miss.includes(k)))], nm = l => l.map(k => Insight.name(k).toLowerCase()).join(', ');
+  const ideas = got.length + miss.length ? `<h3>Concepts in this one</h3><p>${got.length ? `You found: ${esc(nm(got))}.` : ''}${miss.length ? ` Look at again: <b>${esc(nm(miss))}</b>. ${esc(Insight.rule(miss[0]))}` : ''}</p>` : '';
+  G.last = `<p><b>${clean ? 'Solved without a mistake.' : `Finished with ${G.miss} ${G.miss === 1 ? 'miss' : 'misses'}. This one will come back soon.`}</b> You end at ${score(cp)}.</p>${on}${ideas}`
     + (p.plan ? `<h3>${G.main ? 'Remember' : 'The idea of the main line'}</h3><p>${esc(p.plan)}</p>` : '') + (p.note ? `<p>${esc(p.note)}</p>` : '');
   say(html + G.last); endActs(); panel();
 }
@@ -299,7 +340,7 @@ function toFen(m) {
 }
 async function hint() {
   if (G.wait || G.done && !G.free) return; live(); if (G.ask) { const h = G.p.h[Math.min(G.hint++, 2)]; say(`<p class="clue">${esc(h || 'Look at the marked piece.')}</p>`); if (!h) mark(G.p.th[0][0].slice(0, 2), 'hint'); return; } if (G.free && !await thought()) return; const u = mainOf(G.node)[0]; G.hint++; unmark('hint');
-  if (G.hint < 3) { say(`<p class="clue">${esc(G.node.h[G.hint - 1])}</p>`); return; }
+  if (G.hint < 3) { say(`<p class="clue">${G.hint < 2 ? esc(Insight.hint(ctx().best[0].key)) : `Look for a move that ${esc(gist(ctx(), true))}.`}</p>`); return; }
   mark(u.slice(0, 2), 'hint'); if (G.hint > 3) mark(u.slice(2, 4), 'hint');
   say(G.hint > 3 ? '<p>That piece goes to the marked square.</p>' : '<p>Look at the marked piece. Press Hint again to see where it goes.</p>');
 }
@@ -355,9 +396,9 @@ function myTurn(html) {
   n.think = look(b.fen, { ms: 1200, multipv: 8 }).then(xs => {
     if (!xs.length) return false; n.lines = xs; const top = xs[0].pv[0];
     for (const x of xs) { const m = n.m.find(m => m[0] === x.pv[0]); if (m) rate(n, m, x.cp, x.pv[1]); }
-    n.m.find(m => m[0] === top)[3] = 'm'; const v = new Chess(b.fen), had = v.isCheck(), mv = sanOf(v, top); n.h = Explain.hints(b.map, play(b.map, top), mv, had, v.isCheck()); return true;
+    n.m.find(m => m[0] === top)[3] = 'm'; return true;
   });
-  ready(); say(html || G.msg);
+  ready(); say((html || G.msg) + plansHtml());
 }
 function rate(n, m, cp, rep) {
   const best = n.lines[0].cp, loss = winp(best) - winp(cp = Math.min(cp, best)); m[2] = cp;
@@ -543,7 +584,7 @@ async function coachStart(how, script) {
     const y = bad ? replyNode(list, bad[0].at(-1)) : pickReply(list), who = called(foeOf(G.p)), no = Math.ceil(G.hist.length / 2) + (c.side === 'b' ? '.' : '…');
     G.node = open(y[2]); push1(y[0], y[1], { why: y[3], side: foeOf(G.p), cp: white(bestOf(G.node)) }); G.view = G.hist.length - 1; show(); sound(y[1]); G.n = depth(G.node); steps();
     if (bad) { G.p.title = `Punish ${no}${y[1]}`; say(`<p><b>${who} just played ${esc(y[1])}.</b> It is a mistake.${bad[2] > 1 ? ` You have met it ${bad[2]} times.` : ''}</p><p>What they had in mind: ${esc(y[3])}</p><p>What is wrong with it, and how do you use that?</p>`); }
-    else say((G.chap = null, row(foeOf(G.p), y[1], y[3]) + (chapterNews() || intro)));
+    else say((G.chap = null, row(foeOf(G.p), y[1], y[3]) + (chapterNews() || intro)) + plansHtml());
     ready();
   }, 500);
 }
@@ -552,7 +593,7 @@ function learn(list, node) {
   G.wait = false; G.node = node; $('task').textContent = chapter()?.t || 'Learn the lines'; unmark('arrows'); const h = cur(), last = h.why ? row(h.side, h.san, h.why) : '', news = (G.hist.length - 1 <= G.pre ? coachBrief() : chapterNews()).replace(/^<h3>.*?<\/h3>/, ''); G.chap = chapter() || G.chap;
   const again = ['From the start', () => coachStart('learn')], other = G.turns?.length ? [['Other replies', () => { const t = G.turns.pop(); G.hist.length = t[0]; G.view = t[0] - 1; show(); learn(t[1], null); }]] : [];
   if (node) {
-    const m = mainOf(node); arrow(m[0], '#ffaa00'); G.cue = m[0]; say(`${last}<p>You play <b>${esc(m[1])}</b>. ${esc(node.c)}</p>${news}`); acts([['Play it', () => learnTry(m[0]), 'go'], ...other, ...(G.hist.length - 1 > G.pre ? [again] : [])]); return;
+    const m = mainOf(node); arrow(m[0], '#ffaa00'); G.cue = m[0]; say(`${last}<p>You play <b>${esc(m[1])}</b>. ${esc(node.c)}</p>${lesson(m[0])}${news}`); acts([['Play it', () => learnTry(m[0]), 'go'], ...other, ...(G.hist.length - 1 > G.pre ? [again] : [])]); return;
   }
   G.node = { m: [] }; if (!list) {
     const c = near(); G.done = true; G.end = G.hist.length - 1; $('task').textContent = c.t; G.last = `<h3>What comes next</h3><p>${esc(c.next)}</p>`; say(last + G.last);
@@ -650,7 +691,12 @@ function modes() {
   document.body.classList.toggle('coach', S.mode === 'coach'); $('coach').hidden = S.mode !== 'coach'; $('filters').hidden = S.mode === 'coach';
   const on = $('modes').querySelector('[aria-pressed=true]'); $('modes').scrollLeft = on.offsetLeft - $('modes').offsetLeft - 60;
 }
+function ideas() {
+  const l = Object.entries(S.con || {}).filter(([k, c]) => c.n >= 3 && Insight.keys.includes(k)).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 5).filter(([, c]) => c.ok < c.n);
+  $('ideas').innerHTML = l.length ? `<h3>Concepts you miss most</h3><dl>${l.map(([k, c]) => `<dt>${esc(Insight.name(k))} <span>${c.ok} of ${c.n} found</span></dt><dd>${esc(Insight.rule(k))}</dd>`).join('')}</dl>` : '';
+}
 function stats() {
+  ideas();
   const rs = Object.entries(S.rec).filter(([k]) => k[1] !== ':'), n = rs.reduce((a, [, r]) => a + r.n, 0);
   $('stats').textContent = n ? `${n} played · streak ${S.streak} · best ${S.best}` : `${all.length} positions`;
   $('bars').innerHTML = CYCLE.map(c => {

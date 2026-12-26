@@ -1,6 +1,6 @@
 """Write python's reasons for many moves as JSON lines for tools/test_explain.js, which compares them with the page's copy."""
 import json, sys, glob
-from common import *; from describe import describe, hints
+from common import *; from describe import describe
 D = os.path.join(HERE, '..', 'public', 'data'); T = {}
 for f in glob.glob(D + '/trees-*.json'): T.update(json.load(open(f, encoding='utf8')))
 seen = set()
@@ -10,7 +10,7 @@ def walk(b, n, prev, took):
     for m in n['m'].split(';')[:6]:
         mv = chess.Move.from_uci(m.split(',')[0]); k = (b.epd(), mv.uci())
         if k in seen: continue
-        seen.add(k); print(json.dumps([b.fen(), mv.uci(), [prev.uci(), took] if prev else None, describe(b, mv, prev, took), hints(b, mv)]))
+        seen.add(k); print(json.dumps([b.fen(), mv.uci(), [prev.uci(), took] if prev else None, describe(b, mv, prev, took)]))
     for u, x in (n.get('n') or {}).items():
         b.push_uci(u); r = chess.Move.from_uci(x[0]); t = b.is_capture(r); b.push(r); walk(b, x[2], r, t); b.pop(); b.pop()
 for p in json.load(open(D + '/index.json', encoding='utf8'))[::int(sys.argv[1]) if len(sys.argv) > 1 else 6]:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opening to endgame trainer</title>
-<meta name="claude:search" content="Personal chess trainer. Openings coach (Learn, Drill, Punish) for the Sicilian, King's Indian, Queen's Gambit Declined, Four Knights, Alapin, Fantasy Caro-Kann, French Advance, Scandinavian and Pirc or Modern. Spot threats and Win it use positions from the player's own chess.com games. Also puzzles for openings, middlegame plans, defending and endgames, with reasons for every move, hints, play on against Stockfish, saved progress and weekly numbers from real games.">
+<meta name="claude:search" content="Personal chess trainer. Openings coach (Learn, Drill, Punish) for the Sicilian, King's Indian, Queen's Gambit Declined, Four Knights, Alapin, Fantasy Caro-Kann, French Advance, Scandinavian and Pirc or Modern. Spot threats and Win it use positions from the player's own chess.com games. Also puzzles for openings, middlegame plans, defending and endgames, with plans before every move, the concept behind the best move, hints that explain, play on against Stockfish, saved progress and weekly numbers from real games.">
 <meta name="theme-color" content="#262421">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -74,6 +74,7 @@
 <section id="progress"><div class="wrap">
   <h2>Your record</h2>
   <div id="bars"></div>
+  <div id="ideas"></div>
   <div id="weak"></div>
   <div id="trend"></div>
   <p class="fine">Every move was checked with Stockfish 16. Scores are in pawns from your side of the board. On a computer you can draw arrows with the right mouse button. Missed positions come back sooner. Pieces: Chessiro set (MIT), based on the work of Colin M.L. Burnett. Engine in the page: <a href="vendor/stockfish-LICENSE.txt">Stockfish 19 lite, GPLv3</a>. Move rules: chess.js (BSD).</p>
@@ -81,6 +82,7 @@
 <script src="pieces.js"></script>
 <script src="vendor/chess.js"></script>
 <script src="explain.js"></script>
+<script src="insight.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>

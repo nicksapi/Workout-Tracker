@@ -22,10 +22,14 @@ Every legal move at every step has a stored engine score, so the page can judge 
 | --- | --- |
 | The main move | The reason is shown and the game goes on |
 | Another great move (within 2.5% winning chances) | It says so. Keep playing that line, or go back |
-| A playable move (within 6%) | A subtle hint, no penalty |
-| A mistake | The score drop, the reply that punishes it and a subtle hint. A second miss gives a clearer one |
+| A playable move (within 6%) | What your move does and what the better one achieves, no penalty |
+| A mistake | The score drop, the reply that punishes it and what that reply does. Right piece on the wrong square: what the right square would do. A second miss gives a clearer hint |
 
 Missed positions return after ten minutes, solved ones after 2, 4, 8... days. Progress is kept in the browser.
+
+**Plans and concepts** (`public/insight.js`). Before every move the page says who is better and why, what the opponent wants and which plans to
+weigh, without naming the move. After it comes the concept (for example "Reinforce the centre") with its rule, and why the move you tried or a
+tempting one is worse. The texts are worked out from the board and the stored engine scores. *Your record* lists the concepts you miss most.
 
 **Play on** at the end of a puzzle continues the game with the same rules, hints and reasons as the puzzle, judged live by
 Stockfish in the browser. It does not count towards your record. The opponent there and in Win it picks among the engine's
@@ -61,6 +65,7 @@ bigger picture are in `content/openings.txt`. Then:
     python3 tools/check.py content/transform.txt    # quick: legality and engine opinion
     python3 tools/build.py                          # writes public/data, reuses .cache
     python3 tools/test.py                           # replays every branch
+    node tools/test_insight.js 4 0 0                              # plans and hints over all positions (run offsets 0 to 3)
     python3 tools/test_explain.py | node tools/test_explain.js    # page and python give the same reasons
 
 `tools/mygames.py` turns a set of analysed games into `content/your-games.txt`.
