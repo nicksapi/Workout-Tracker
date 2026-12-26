@@ -37,6 +37,8 @@ picks among the engine's moves like a strong club player, aimed at 1800 to 2000.
 in five is an inaccuracy or a mistake. It does not leave pieces to be taken for free, and a bigger error is rare and only of a kind whose
 punishment takes finding, weighted by the blunders the player's real opponents made. Punish leaves out replies that simply hang something. **Full screen** puts the text on top, the buttons at the
 bottom and the engine at the side. Engine lines stay hidden while you solve. You can go back to any of your turns with the arrows and play something else, or press *Take back*; a second try does not change your record.
+Go back to one of the opponent's turns and you can move their pieces too. That becomes a line of your own, judged live, which counts for nothing;
+*Main line* returns to the puzzle. The bar beside the board shows the engine's score of the position you are looking at.
 The opponent answers every move on the board, wrong ones too. Keys: arrows, `t` take back, `z` full screen, `h` hint, `n` next, `f` flip,
 `r` replay, `Esc` leaves full screen.
 
@@ -44,6 +46,9 @@ The opponent answers every move on the board, wrong ones too. Keys: arrows, `t` 
 
 `npm start`, then open http://localhost:4175. It is a static site with no build step: on Vercel set the root
 directory to `chess-trainer`.
+
+`python3 tools/offline.py` writes `dist/chess-trainer-offline.html`, one file that runs without a connection, and `public/sw.js`, with which a
+hosted copy opens offline after the first visit. Run it again after the page or its data changed.
 
 ## Add or change positions
 
