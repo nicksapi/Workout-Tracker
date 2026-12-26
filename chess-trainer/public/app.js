@@ -102,13 +102,15 @@ function badge(sq, kind) {
   d.style.left = `${Math.min(x * 12.5 + 9.6, 94.6)}%`; d.style.top = `${Math.max(y * 12.5 - 2.4, .4)}%`; board.append(d); marks.push(d);
 }
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }, FULL = { p: 8, n: 2, b: 2, r: 2, q: 1 };
+const strip = {};
 function strips(map) {
   const n = { w: {}, b: {} }; let diff = 0;
   for (const { p } of Object.values(map)) { n[p[0]][p[1]] = (n[p[0]][p[1]] || 0) + 1; diff += (p[0] === 'w' ? 1 : -1) * VAL[p[1]]; }
   for (const c of 'wb') {
     const foe = c === 'w' ? 'b' : 'w', el = $((c === 'w') === flip ? 'top' : 'bottom'), up = c === 'w' ? diff : -diff;
     const took = G?.p.fen ? '' : 'pnbrq'.split('').map(k => { const x = Math.max(0, FULL[k] - (n[foe][k] || 0)); return x ? `<span>${`<svg viewBox="0 0 45 45">${PIECES[foe + k]}</svg>`.repeat(x)}</span>` : ''; }).join('');
-    el.innerHTML = `<i class="chip ${c}"></i><b>${c === 'w' ? 'White' : 'Black'}${G?.p.side === c ? ' (you)' : ''}</b>${took}${up > 0 ? `<em>+${up}</em>` : ''}`;
+    const html = `<i class="chip ${c}"></i><b>${c === 'w' ? 'White' : 'Black'}${G?.p.side === c ? ' (you)' : ''}</b>${took}${up > 0 ? `<em>+${up}</em>` : ''}`;
+    if (strip[el.id] !== html) el.innerHTML = strip[el.id] = html;
   }
 }
 function coords() {
@@ -184,7 +186,7 @@ async function start(p) {
   const h = G.hist, back = h.length > 1 ? h.length - 2 : 0;       // show their last move arriving
   G.view = back; show(); acts([]);
   say(brief(p));
-  G.tm = setTimeout(() => { G.view = h.length - 1; show(); if (back) sound(cur().san); ready(); }, back ? 550 : 0);
+  G.tm = setTimeout(() => { G.view = h.length - 1; show(); if (back) sound(cur().san); ready(); }, back ? 450 : 0);
   try { localStorage.setItem(KEY + '-now', p.id); } catch {}
 }
 function push1(uci, san, extra) { G.hist.push({ map: play(cur().map, uci), uci, san, ...extra }); }
@@ -253,7 +255,7 @@ function accept(mv, alt) {
   G.tm = setTimeout(() => {
     G.node = open(nx[2]); push1(nx[0], nx[1], { why: nx[3], side: foe, cp: white(bestOf(G.node)) }); G.view = G.hist.length - 1; show(); sound(nx[1]);
     say(html + row(foe, nx[1], nx[3])); ready();
-  }, 750);
+  }, 420);
 }
 function finish(html, cp, plans) {
   G.done = true; G.end = G.hist.length - 1; const p = G.p, clean = !G.miss, r = S.rec[p.id] || { n: 0, ok: 0, run: 0 };
@@ -316,7 +318,7 @@ async function foeMove(html) {
   if (over()) return freeEnd(html);
   const t = performance.now(), [x] = await look(me.fen || game().fen(), { ms: 700 });
   if (G !== g || g.fid !== id) return;
-  await new Promise(ok => setTimeout(ok, Math.max(0, 650 - performance.now() + t))); if (G !== g || g.fid !== id) return;
+  await new Promise(ok => setTimeout(ok, Math.max(0, 420 - performance.now() + t))); if (G !== g || g.fid !== id) return;
   if (!x) return freeStuck();
   const h = pushFree(x.pv[0], { cp: white(-x.cp) }); html += row(h.side, h.san, h.why);
   if (over()) return freeEnd(html);
@@ -368,7 +370,7 @@ async function freeShow() {
 }
 
 /* ---------- full screen: evaluation bar and engine lines at the side ---------- */
-let full = false, real = false, epoch = 0, wait = 0;
+let full = false, real = false, epoch = 0, wait = 0, told = 0;
 const engineOff = () => { epoch++; clearTimeout(wait); try { Engine.stop(); } catch {} };
 function bar(cp) {
   const el = $('bar'), w = cp === undefined ? 50 : Math.max(3, Math.min(97, winp(cp))); el.firstElementChild.style.height = w + '%'; el.classList.toggle('flip', flip);
@@ -388,14 +390,14 @@ function panel() {
   bar(h.cp ?? G.hist.slice(G.view).find(x => x.cp !== undefined)?.cp); clearTimeout(wait); const id = ++epoch;
   $('eng').setAttribute('aria-checked', S.eng); $('peek').hidden = !(S.eng && mine) || G.wait && !G.free;
   if (!S.eng) return note('Engine is off.');
-  if (mine) return note(G.free ? 'Lines are hidden while it is your move.' : 'Hidden while you solve. Showing the lines counts as a miss.');
+  if (mine) return note(G.free ? 'Lines are hidden while it is your move.' : 'Hidden while you solve. Showing counts as a miss.');
   if (G.free && G.wait && live) return note('Thinking.');
   game(G.view); h.fen ||= G.p.fen || START;
   if (new Chess(h.fen).isGameOver()) return note('The game is over here.');
   if (h.lines) { note(''); return lines(h, h.lines); }
   note('Thinking.');
   wait = setTimeout(async () => {
-    const mineTurn = G.free && !G.wait && live, opts = { ms: 2500, multipv: 3, info: xs => { if (id === epoch && xs.length) { $('enote').textContent = ''; lines(h, xs); } } };
+    const mineTurn = G.free && !G.wait && live, opts = { ms: 2500, multipv: 3, info: xs => { const t = performance.now(); if (id === epoch && xs.length && t - told > 200) { told = t; $('enote').textContent = ''; lines(h, xs); } } };
     let xs; try { xs = mineTurn ? await G.look : await Engine.run(h.fen, opts); } catch { if (id === epoch) note('The engine could not start in this browser. The bar shows the stored scores.'); return; }
     if (id !== epoch) return; if (xs.length) { h.lines = xs; $('enote').textContent = ''; lines(h, xs); } else note('');
   }, 180);
@@ -442,8 +444,8 @@ function next() {
 }
 
 /* ---------- moving pieces ---------- */
-let sel = null, drag = null;
-const at = e => { const r = board.getBoundingClientRect(); let f = Math.floor((e.clientX - r.left) / r.width * 8), k = Math.floor((e.clientY - r.top) / r.height * 8); if (f < 0 || k < 0 || f > 7 || k > 7) return null; if (flip) { f = 7 - f; k = 7 - k; } return 'abcdefgh'[f] + (8 - k); };
+let sel = null, drag = null, frame = 0;
+const at = (e, r = board.getBoundingClientRect()) => { let f = Math.floor((e.clientX - r.left) / r.width * 8), k = Math.floor((e.clientY - r.top) / r.height * 8); if (f < 0 || k < 0 || f > 7 || k > 7) return null; if (flip) { f = 7 - f; k = 7 - k; } return 'abcdefgh'[f] + (8 - k); };
 function pick(sq) {
   unmark('sel'); unmark('dot'); sel = null;
   const to = G.node.m.filter(x => x[0].startsWith(sq)); if (!to.length) return;
@@ -469,7 +471,7 @@ board.addEventListener('pointerdown', e => {
   if (e.button === 2) { from = at(e); return; }
   if (notes.length) { notes.length = 0; redraw(); }
   if (film) { stopReplay(); live(); return; }
-  if (G?.retry) { G.retry(); return; }
+  if (G?.retry && !e.target.closest('#promo')) G.retry();           // the wrong move goes back and you can pick up a piece in the same press
   if (!G || e.target.closest('#promo') || G.wait || G.done && !G.free || e.button) return;
   if (G.view !== G.hist.length - 1) { live(); return; }
   const sq = at(e); if (!sq) return; e.preventDefault();
@@ -477,17 +479,27 @@ board.addEventListener('pointerdown', e => {
   if (sel && sel !== sq && !mine) { drop(sq); return; }
   if (!mine) { unmark('sel'); unmark('dot'); sel = null; return; }
   const again = sel === sq; pick(sq); if (!sel) return;
-  drag = { sq, el: els.get(pc.id), again, moved: false, x: e.clientX, y: e.clientY }; board.setPointerCapture(e.pointerId);
+  drag = { sq, el: els.get(pc.id), again, moved: false, x: e.clientX, y: e.clientY, r: board.getBoundingClientRect(), touch: e.pointerType === 'touch' }; board.setPointerCapture(e.pointerId);
 });
+/* Dragging does one small update per frame, from the board's place at the start of the drag, and never touches the layout. */
+const over8 = document.createElement('div'); over8.className = 'sq over'; over8.hidden = true; board.append(over8);
+function follow() {
+  frame = 0; const d = drag; if (!d) return; const s = d.r.width / 8, o = at(d.e, d.r);
+  put(d.el, (d.e.clientX - d.r.left) / s - .5, (d.e.clientY - d.r.top) / s - (d.touch ? .8 : .5));      // on a phone the piece stays visible above the finger
+  if (o !== d.over) { d.over = o; over8.hidden = !o; if (o) put(over8, ...xy(o)); }
+}
 board.addEventListener('pointermove', e => {
-  if (!drag) return; if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
-  drag.moved = true; drag.el.classList.add('drag'); const r = board.getBoundingClientRect(), s = r.width / 8; put(drag.el, (e.clientX - r.left) / s - .5, (e.clientY - r.top) / s - .5);
-  const o = at(e); unmark('over'); if (o) mark(o, 'over');
+  if (!drag) return; drag.e = e;
+  if (!drag.moved) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < (drag.touch ? 6 : 3)) return; drag.moved = true; drag.el.classList.add('drag'); }
+  frame ||= requestAnimationFrame(follow);
 });
 const up = e => {
-  if (!drag) return; const d = drag; drag = null; d.el.classList.remove('drag'); unmark('over');
-  if (d.moved) { const to = e.type === 'pointerup' && at(e); if (!(to && to !== d.sq && drop(to))) { put(d.el, ...xy(d.sq)); unmark('sel'); unmark('dot'); sel = null; } }
-  else if (d.again) { unmark('sel'); unmark('dot'); sel = null; }
+  if (!drag) return; const d = drag; drag = null; cancelAnimationFrame(frame); frame = 0; over8.hidden = true;
+  if (d.moved) {
+    const to = e.type === 'pointerup' && at(e, d.r); d.el.classList.add('still'); d.el.classList.remove('drag');      // a dropped piece lands at once
+    if (!(to && to !== d.sq && drop(to))) { d.el.classList.remove('still'); put(d.el, ...xy(d.sq)); unmark('sel'); unmark('dot'); sel = null; }
+    requestAnimationFrame(() => requestAnimationFrame(() => d.el.classList.remove('still')));
+  } else if (d.again) { unmark('sel'); unmark('dot'); sel = null; }
 };
 board.addEventListener('pointerup', up); board.addEventListener('pointercancel', up);
 
@@ -500,7 +512,7 @@ $('sound').onclick = () => { S.sound = !S.sound; snd(); save(); };
 addEventListener('keydown', e => {
   if (!G || /SELECT|INPUT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'ArrowLeft') go(G.view - 1); else if (e.key === 'ArrowRight') go(G.view + 1);
-  else if (e.key === 'h' && !G.wait) hint(); else if (e.key === 'n' && G.done) next(); else if (e.key === 'f') $('flip').click(); else if (e.key === 'r') $('replay').click(); else if (e.key === 'Escape') setFull(false);
+  else if (e.key === 'h' && !G.wait) hint(); else if (e.key === 'n' && G.done) next(); else if (e.key === 'f') $('flip').click(); else if (e.key === 'r') $('replay').click(); else if (e.key === 'z') $('full').click(); else if (e.key === 'Escape') setFull(false);
 });
 const phone = matchMedia('(max-width:760px)'), place = () => phone.matches ? $('side').after($('nav')) : $('stage').append($('nav'));   // on a phone the text comes right under the board
 phone.onchange = place; place();

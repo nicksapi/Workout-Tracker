@@ -25,7 +25,7 @@ Missed positions return after ten minutes, solved ones after 2, 4, 8... days. Pr
 
 **Play on** at the end of a puzzle continues the game against Stockfish in the browser, with a grade for your moves and
 a reason for both sides. It does not count towards your record. **Full screen** puts the text on top, the buttons at the
-bottom and the engine at the side. Engine lines stay hidden while you solve. Keys: arrows, `h` hint, `n` next, `f` flip,
+bottom and the engine at the side. Engine lines stay hidden while you solve. Keys: arrows, `z` full screen, `h` hint, `n` next, `f` flip,
 `r` replay, `Esc` leaves full screen.
 
 ## Run or deploy

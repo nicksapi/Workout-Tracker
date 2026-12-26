@@ -22,7 +22,10 @@
 </header>
 <main class="wrap">
   <section id="stage" aria-label="Chess board">
-    <div id="top" class="strip"></div>
+    <div id="toprow">
+      <div id="top" class="strip"></div>
+      <button id="full" title="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+    </div>
     <div id="frame">
       <div id="bar" aria-hidden="true"><i></i><b></b></div>
       <div id="board"></div>
@@ -36,7 +39,6 @@
       <button id="replay" title="Replay the moves" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M5 12a7 7 0 1 0 2.2-5.1M4.5 4v4.5H9"/></svg><span>Replay</span></button>
       <button id="flip" title="Flip the board"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg><span>Flip</span></button>
       <button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="line on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="line off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <button id="full" title="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
     </div>
   </section>
   <section id="panel">
