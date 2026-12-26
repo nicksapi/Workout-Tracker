@@ -375,18 +375,13 @@ async function playOn() {                                            // after a 
   live(); G.free = true; G.fid = (G.fid || 0) + 1; G.wait = true; acts([]); say(`<p>${called(foeOf(G.p))} is thinking.</p>`);
   if (await booted()) game().turn() === G.p.side ? myTurn('') : foeMove('');
 }
-/* The opponent plays like a strong club player, about 1800 to 2000: usually a good move, now and then a slip. See the README for how it was measured. */
-function human(xs) {
-  if (xs[0].cp > 9990) return xs[0];
-  const c = x => Math.max(-1500, Math.min(1500, x.cp)), top = c(xs[0]), q = xs.map(x => { const d = Math.max(winp(top) - winp(c(x)), (top - c(x)) / 40); return d <= 12 ? Math.exp(-d / 4) : 0; });
-  let r = Math.random() * q.reduce((a, b) => a + b, 0), i = 0; while (i < xs.length - 1 && (r -= q[i]) > 0) i++; return xs[i];
-}
+/* The opponent's moves come from rival.js: about as strong as an 1800 to 2000 player, with slips but without hanging pieces. */
 async function foeMove(html) {
   const g = G, id = G.fid; G.wait = true; panel(); game();
   const t = performance.now(), xs = await look(cur().fen, { ms: 500, multipv: 8 });
   await new Promise(ok => setTimeout(ok, Math.max(0, 420 - performance.now() + t))); if (G !== g || g.fid !== id) return;
   if (!xs.length) return gone('<p>The engine stopped answering. You can play the position on with the Lichess link.</p>');
-  const x = human(xs), u = x.pv[0], why = reason(u), k = game(), side = k.turn(), san = sanOf(k, u).san;
+  const x = Rival.pick(xs, cur().fen), u = x.pv[0], why = reason(u), k = game(), side = k.turn(), san = sanOf(k, u).san;
   push1(u, san, { why, side, cp: white(-x.cp), fen: k.fen() }); G.view = G.hist.length - 1; show(); sound(san); html += row(side, san, why); if (G.win) meter(-x.cp);
   over() ? ended(html) : myTurn(html);
 }
@@ -530,6 +525,7 @@ function urgency(path) { const m = S.rec[keyOf(path)]; if (!m) return 2; const a
 function subtree(path, n, f) { f(path); for (const [u, l] of Object.entries(n.n || {})) for (const y of l) subtree([...path, u, y[0]], y[2], f); }
 function pickReply(list) {                                           // common replies come up more, and so do lines you missed or have not seen
   const path = G.hist.slice(1).map(h => h.uci); if (G.script?.length) { const y = replyNode(list, G.script.shift()); if (y) return y; }
+  if (list.some(y => y[5] !== 2)) list = list.filter(y => y[5] !== 2);   // a reply that just hangs something teaches little
   const w = list.map(y => { let m = 0; subtree([...path, y[0]], y[2], q => { m = Math.max(m, urgency(q)); }); return Math.sqrt(y[4] + .02) * m; });
   let x = Math.random() * w.reduce((a, b) => a + b, 0), i = 0; while (i < list.length - 1 && (x -= w[i]) > 0) i++; return list[i];
 }
@@ -577,7 +573,7 @@ async function coachStart(how, script) {
   const from = G.pre; G.replay = () => ({ bad: bad?.[0].join(), moves: G.hist.slice(from + 1).filter(h => h.side && h.side !== c.side && !h.free).map(h => h.uci) });
   $('where').textContent = `${c.title} · you are ${called(c.side)}`; const ch = document.createElement('button'); ch.id = 'swap'; ch.textContent = 'Change'; ch.onclick = () => $('coach').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('where').append(' ', ch); $('task').textContent = how === 'learn' ? 'Learn the lines' : how === 'drill' ? 'Play your repertoire' : bad ? 'Punish it' : 'Nothing to punish here'; G.n = 0; steps(); show(); acts([]);
   if (how === 'learn') return learn(list, node);
-  if (how === 'punish' && !bad) { G.done = true; say('<p>None of the replies in this chapter is a clear mistake. Choose another chapter or all of them.</p>'); return; }
+  if (how === 'punish' && !bad) { G.done = true; say(c.punish.length ? '<p>None of the replies in this chapter is a clear mistake. Choose another chapter or all of them.</p>' : '<p>Your opponents have not made a mistake here yet that is worth training. The ones left out simply hang a piece. Use Learn or Drill for this opening.</p>'); return; }
   const intro = first || !node ? coachBrief() : ''; say(how === 'punish' ? '' : intro || coachBrief()); if (chapter()) G.chap = chapter();
   if (node) { G.n = depth(node); steps(); return ready(); }
   G.tm = setTimeout(() => {

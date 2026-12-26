@@ -1,7 +1,7 @@
 """The openings coach: content/coach.txt plus the replies met in the player's own games -> public/data/coach*.json.
 usage: coach.py games.pkl [course ...]      (games.pkl: list of {me, mv:[uci...]}; it only sets how often each reply comes up)
 Every position where the player moves stores a grade for every legal move, as in build.py. Your move has one main choice, the
-opponent's replies branch: n[uci] = [[replyUci, replySan, node, why, weight, flag], ...], flag 1 = a reply that can be punished."""
+opponent's replies branch: n[uci] = [[replyUci, replySan, node, why, weight, flag], ...], flag 1 = a reply that can be punished, 2 = one that simply hangs something."""
 import sys, pickle, collections, build
 from build import *
 DB = collections.defaultdict(collections.Counter)
@@ -98,6 +98,19 @@ class Course:
         if x: o['n'] = {main: x}
         return o
 
+VAL = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
+def hangs(path):
+    """the last move of the path loses material to a simple capture: at least two pawns down after it. Not worth a Punish exercise."""
+    b = chess.Board()
+    for u in path: b.push_uci(u)
+    me, bal = b.turn, sum(VAL[p.piece_type] * (1 if p.color == b.turn else -1) for p in b.piece_map().values())
+    def gain(sq):                             # what capturing on sq wins when both sides take back only while it pays
+        l = [m for m in b.legal_moves if m.to_square == sq and b.is_capture(m)]
+        if not l: return 0
+        m = min(l, key=lambda m: VAL[b.piece_type_at(m.from_square)] or 50); v = VAL[b.piece_type_at(sq) or chess.PAWN]; b.push(m); g = v - gain(sq); b.pop(); return max(0, g)
+    g = max([gain(m.to_square) for m in b.legal_moves if b.is_capture(m)] or [0])
+    return g >= 2 and bal + g >= 2
+
 def course(c):
     s = Course(c); b = chess.Board(); root = []; prev, took = None, False
     for x in c['root']: m = b.parse_san(x); root.append([m.uci(), x]); prev, took = m, b.is_capture(m); b.push(m)
@@ -110,7 +123,8 @@ def course(c):
     def walk(rs, path):
         for y in rs:
             q = path + [y[0]]
-            if y[5]: pun.append([q, y[6][0], y[6][1]])
+            if y[5] and hangs(q): y[5] = 2     # shown in Learn, not played in Drill or Punish
+            elif y[5]: pun.append([q, y[6][0], y[6][1]])
             for u, z in (y[2].get('n') or {}).items(): walk(z, q + [u])
     walk(r, [u for u, _ in root]); games = sum(1 for g in GAMES if g['me'] == c['side'] and g['mv'][:len(root)] == [u for u, _ in root])
     return dict(key=c['key'], title=c['title'], side=c['side'], intro=c['intro'], root=root, ch=ch, r=r, punish=pun, games=games), s

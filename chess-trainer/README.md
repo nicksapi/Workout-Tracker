@@ -32,9 +32,10 @@ weigh, without naming the move. After it comes the concept (for example "Reinfor
 tempting one is worse. The texts are worked out from the board and the stored engine scores. *Your record* lists the concepts you miss most.
 
 **Play on** at the end of a puzzle continues the game with the same rules, hints and reasons as the puzzle, judged live by
-Stockfish in the browser. It does not count towards your record. The opponent there and in Win it picks among the engine's
-moves like a strong club player. On 90 positions from real games it lost 2.9% winning chances per move (players rated
-1400 to 1500 lost about 4.5%), which is an estimate of 1800 to 2000, not a measured rating. **Full screen** puts the text on top, the buttons at the
+Stockfish in the browser. It does not count towards your record. The opponent there and in Win it (`public/rival.js`)
+picks among the engine's moves like a strong club player, aimed at 1800 to 2000. That is an estimate, not a measured rating. About one move
+in five is an inaccuracy or a mistake. It does not leave pieces to be taken for free, and a bigger error is rare and only of a kind whose
+punishment takes finding, weighted by the blunders the player's real opponents made. Punish leaves out replies that simply hang something. **Full screen** puts the text on top, the buttons at the
 bottom and the engine at the side. Engine lines stay hidden while you solve. Keys: arrows, `z` full screen, `h` hint, `n` next, `f` flip,
 `r` replay, `Esc` leaves full screen.
 
@@ -65,6 +66,7 @@ bigger picture are in `content/openings.txt`. Then:
     python3 tools/check.py content/transform.txt    # quick: legality and engine opinion
     python3 tools/build.py                          # writes public/data, reuses .cache
     python3 tools/test.py                           # replays every branch
+    node tools/test_rival.js 4 0                                  # the opponent slips but hangs nothing (run offsets 0 to 3)
     node tools/test_insight.js 4 0 0                              # plans and hints over all positions (run offsets 0 to 3)
     python3 tools/test_explain.py | node tools/test_explain.js    # page and python give the same reasons
 
