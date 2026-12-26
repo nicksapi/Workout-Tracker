@@ -549,7 +549,7 @@ async function coachStart(how, script) {
 }
 /* Learn: walk through the tree with the reason for every move, and choose which reply to look at. */
 function learn(list, node) {
-  G.wait = false; G.node = node; $('task').textContent = chapter()?.t || 'Learn the lines'; unmark('arrows'); const h = cur(), last = h.why ? row(h.side, h.san, h.why) : '', news = G.hist.length - 1 <= G.pre ? coachBrief() : chapterNews(); G.chap = chapter() || G.chap;
+  G.wait = false; G.node = node; $('task').textContent = chapter()?.t || 'Learn the lines'; unmark('arrows'); const h = cur(), last = h.why ? row(h.side, h.san, h.why) : '', news = (G.hist.length - 1 <= G.pre ? coachBrief() : chapterNews()).replace(/^<h3>.*?<\/h3>/, ''); G.chap = chapter() || G.chap;
   const again = ['From the start', () => coachStart('learn')], other = G.turns?.length ? [['Other replies', () => { const t = G.turns.pop(); G.hist.length = t[0]; G.view = t[0] - 1; show(); learn(t[1], null); }]] : [];
   if (node) {
     const m = mainOf(node); arrow(m[0], '#ffaa00'); G.cue = m[0]; say(`${last}<p>You play <b>${esc(m[1])}</b>. ${esc(node.c)}</p>${news}`); acts([['Play it', () => learnTry(m[0]), 'go'], ...other, ...(G.hist.length - 1 > G.pre ? [again] : [])]); return;

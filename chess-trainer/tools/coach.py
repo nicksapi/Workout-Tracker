@@ -14,6 +14,10 @@ def load(src):
             else: DB[(g['me'], b.epd())][u] += 1
             b.push_uci(u)
 
+def deep(b, us):
+    lim = chess.engine.Limit(nodes=6000000)
+    return cached(f'deep {b.fen()} {us}', lambda: [pool.engine().analyse(b, lim, root_moves=[chess.Move.from_uci(u)])['score'].pov(b.turn).score(mate_score=10000) for u in us])
+
 def parse():
     out, c, ch = [], None, None
     for l in open(os.path.join(CONTENT, 'coach.txt'), encoding='utf8'):
@@ -80,7 +84,10 @@ class Course:
         if not main:                          # keep the player's own move when it is about as good as the best one
             main = max(g, key=lambda u: g[u][0]); mine_ = [u for u, n in f.most_common(2) if n >= 3 and wb - win(g[u][0]) <= 1.5]
             if mine_: main = mine_[0]
-        elif wb - win(g[main][0]) > 3: s.warn.append(f"{b.fen()} {b.san(chess.Move.from_uci(main))} {g[main][0]} best {b.san(chess.Move.from_uci(max(g, key=lambda u: g[u][0])))} {best}")
+        elif wb - win(g[main][0]) > 3:        # a repertoire move that looks weak gets a deep second opinion next to the best move
+            top = max(g, key=lambda u: g[u][0]); d = deep(b, [main, top]); g[main][0], g[top][0] = d; best = max(v[0] for v in g.values()) if d[1] > best else max(d); wb = win(best)
+            g = {u: [min(v[0], best), v[1]] for u, v in g.items()}
+        if k in s.rep and wb - win(g[main][0]) > 3: s.warn.append(f"{b.fen()} {b.san(chess.Move.from_uci(main))} {g[main][0]} best {b.san(chess.Move.from_uci(max(g, key=lambda u: g[u][0])))} {best}")
         mm = chess.Move.from_uci(main); ms = []
         for u in sorted(g, key=lambda u: -g[u][0]):
             cp, rep = g[u]; loss = wb - win(cp); mv = chess.Move.from_uci(u); st = 'm' if u == main else 'g' if loss <= ALT else 'k' if loss <= OK or cp >= 400 and best >= 400 else 'x' if loss < 20 else 'b'; san = b.san(mv); r = ''
