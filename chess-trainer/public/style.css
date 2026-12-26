@@ -64,6 +64,15 @@ h2{font-size:28px;line-height:1.12;font-weight:800;margin:0 0 12px;text-wrap:bal
 #moves button.free{margin-left:4px;box-shadow:-3px 0 0 -1px var(--gold)}
 #moves button.pre{color:var(--soft);font-weight:500}#moves button[aria-current=true]{background:#55514c;color:#fff}
 #moves span{color:var(--soft);margin-left:5px;white-space:nowrap}#moves span button{color:var(--ink)}#moves span button.pre{color:var(--soft)}#moves span button[aria-current=true]{color:#fff}
+[hidden]{display:none!important}
+#coach{display:flex;flex-wrap:wrap;gap:8px 10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}#coach label{flex:1 1 150px;min-width:0}#coach select{width:100%}#coach label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:761px){body.coach:not(.full) #text{height:max(230px,calc(100svh - 440px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6762 transparent;padding-right:8px}}
+@media(max-width:760px){#coach{border:0;border-top:1px solid var(--line);padding:14px 0 0;margin:6px 0 16px}#coach label span{position:static;width:auto;height:auto;clip-path:none;font-weight:600}}
+#how{display:flex;flex:1 1 100%;background:var(--bg);border-radius:10px;padding:4px;gap:4px}#how button{flex:1;background:none;color:var(--soft);min-height:40px}#how button[aria-pressed=true]{background:var(--btn);color:var(--ink)}
+#known{margin:2px 0 0;flex:1 1 100%;color:var(--soft);font-size:15px}#known::after{content:"";display:block;height:6px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--good) calc(var(--k,0)*100%),var(--line) 0)}
+.opts{display:grid;gap:6px;margin:4px 0 10px}.opts button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:baseline;text-align:left;padding:9px 12px;font-weight:500;font-size:15px;line-height:1.35}.opts b{font-weight:700}.opts span{color:var(--soft)}.opts em{font-style:normal;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+body.full #coach,#swap{display:none}@media(max-width:760px){#swap{display:inline;min-height:0;background:none;padding:4px 6px;text-decoration:underline;font-size:inherit}}
+#trend h3{margin:22px 0 8px}#trend .scroll{overflow-x:auto}#trend table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}#trend th,#trend td{padding:7px 18px 7px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:500}#trend th:first-child{text-align:left;white-space:nowrap}#trend thead th{color:var(--soft);font-weight:600;line-height:1.25;vertical-align:bottom;max-width:130px;min-width:62px}
 #filters{display:flex;flex-wrap:wrap;gap:10px 14px;border-top:1px solid var(--line);padding-top:14px}
 #filters label{display:grid;gap:4px;font-weight:600;flex:1 1 140px}
 #filters .check{display:flex;align-items:center;gap:10px;flex-basis:100%;min-height:44px;font-weight:500}

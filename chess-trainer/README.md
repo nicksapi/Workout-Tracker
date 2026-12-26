@@ -4,6 +4,9 @@ Puzzles for the parts of a game that tactics trainers skip. Each one starts from
 reach in normal openings, names the openings both sides played, explains the bigger picture, and then runs for about
 eight moves with a reason for every move by either side. The end says what comes next.
 
+- **Openings coach**: nine openings that match your own repertoire. *Learn* walks through the lines with both plans and lets you
+  choose the reply. *Drill* makes you play them against the replies you meet most. *Punish* starts right after a bad reply.
+- **Spot threats**: positions where you overlooked something. First show what your opponent wants, then answer it.
 - **Win it**: positions you were winning in your own games but did not win. Play them out until the win is safe.
 - **Openings**: play the main line, with the reason for each move.
 - **Transform**: the opening is over and you are equal or slightly better. Find the plan.
@@ -11,7 +14,7 @@ eight moves with a reason for every move by either side. The end says what comes
 - **Endgames**: the endings worth knowing, some of them straight from these openings.
 - **From my own games** (in the opening filter): positions from recent chess.com games where a move cost a lot, plus
   lines against the openings that score worst.
-- **Cycle all** rotates through the four. You can leave endgames out.
+- **Cycle all** rotates through everything except the coach. You can leave endgames out.
 
 Every legal move at every step has a stored engine score, so the page can judge anything you play:
 
@@ -62,6 +65,20 @@ bigger picture are in `content/openings.txt`. Then:
 
 `tools/mygames.py` turns a set of analysed games into `content/your-games.txt`.
 `tools/convert.py` picks the Win it positions from the same file. Briefings are in `content/win.txt`.
+
+`tools/threats.py` picks the Spot threats positions.
+
+The coach's repertoire is `content/coach.txt`: courses, chapters with both plans, and lines with reasons. The opponent's
+replies come from the lines plus what was met in the player's own games. `python3 tools/coach.py games.pkl [course]` builds
+it and warns when a repertoire move is clearly weaker than the best one.
+
+### New games
+
+    python3 tools/refresh.py <chess.com username>
+
+downloads only the games since the last run, analyses them, and adds new Spot threats and Win it positions and the weekly
+numbers under "Your record". It needs no cache. New Win it positions get an automatic briefing in `content/win.txt`, which
+can be rewritten by hand. Run the tests afterwards.
 
 ## Credits
 

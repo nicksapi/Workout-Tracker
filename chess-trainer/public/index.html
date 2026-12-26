@@ -42,6 +42,12 @@
     </div>
   </section>
   <section id="panel">
+    <div id="coach" hidden>
+      <label for="course"><span>Opening</span><select id="course"></select></label>
+      <label for="chapter"><span>Chapter</span><select id="chapter"></select></label>
+      <div id="how" role="group" aria-label="Way to practise"><button data-how="learn">Learn</button><button data-how="drill">Drill</button><button data-how="punish">Punish</button></div>
+      <p id="known"></p>
+    </div>
     <div id="text">
       <p id="where"></p>
       <h2 id="task">Loading positions</h2>
@@ -60,7 +66,7 @@
     </div>
     <div id="filters">
       <label for="fam">Opening<select id="fam"></select></label>
-      <label for="side">Colour<select id="side"><option value="">Both</option><option value="w">White</option><option value="b">Black</option></select></label>
+      <label for="colour">Colour<select id="colour"><option value="">Both</option><option value="w">White</option><option value="b">Black</option></select></label>
       <label class="check" for="ends"><input type="checkbox" id="ends" checked> Include endgames when cycling</label>
     </div>
   </section>
@@ -69,6 +75,7 @@
   <h2>Your record</h2>
   <div id="bars"></div>
   <div id="weak"></div>
+  <div id="trend"></div>
   <p class="fine">Every move was checked with Stockfish 16. Scores are in pawns from your side of the board. On a computer you can draw arrows with the right mouse button. Missed positions come back sooner. Pieces: Chessiro set (MIT), based on the work of Colin M.L. Burnett. Engine in the page: <a href="vendor/stockfish-LICENSE.txt">Stockfish 19 lite, GPLv3</a>. Move rules: chess.js (BSD).</p>
 </div></section>
 <script src="pieces.js"></script>

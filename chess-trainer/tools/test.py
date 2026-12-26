@@ -44,5 +44,44 @@ for p in P:
     lengths[k] += 1
 for t in load_plans().keys() - {p['title'] for p in P}: bad.append(t + ': in content/plans.txt but not a position')
 if len({p['id'] for p in P}) != len(P): bad.append('duplicate ids')
+opt = lambda f: json.load(open(os.path.join(D, f), encoding='utf8')) if os.path.exists(os.path.join(D, f)) else []
+for p in opt('threats.json'):                        # Spot threats: the opponent's idea on a free move, then a normal tree
+    b = chess.Board()
+    for u, s in p['pre']:
+        if b.san(chess.Move.from_uci(u)) != s: bad.append(p['title'] + ': lead-in mislabelled')
+        b.push_uci(u)
+    walk(p, b, p['tree'], ''); n = b.copy(stack=False); n.push(chess.Move.null())
+    for u, s, t in p['th']:
+        if chess.Move.from_uci(u) not in n.legal_moves or n.san(chess.Move.from_uci(u)) != s or not t: bad.append(f"{p['title']}: threat {s} is wrong")
+        if any(s.rstrip('+#') in h for h in p['h']): bad.append(p['title'] + ': a hint names the threat')
+    if not p['intro'] or not p['note'] or p['side'] != 'bw'[b.turn]: bad.append(p['title'] + ': incomplete')
+co = collections.Counter()
+for c in opt('coach.json'):                          # the openings coach: replies branch, your move does not
+    d = opt(f"coach-{c['key']}.json"); b = chess.Board(); paths = set()
+    for u, s in d['root']:
+        if b.san(chess.Move.from_uci(u)) != s: bad.append(d['title'] + ': root mislabelled')
+        b.push_uci(u)
+    def replies(rs, path):
+        if not rs: bad.append(f"{d['title']} {path}: no replies")
+        for r in rs:
+            u, s, n, why, w, flag = r[:6]; where = f"{d['title']} {b.fen()} {s}"
+            if b.san(chess.Move.from_uci(u)) != s or not why or not 0 < w <= 1: bad.append(where + ': reply is wrong')
+            b.push_uci(u); q = path + [u]; paths.add(tuple(q)); co[d['key']] += 1; ms = moves(n)
+            if b.turn != (d['side'] == 'w') or {m[0]: m[1] for m in ms} != {m.uci(): b.san(m) for m in b.legal_moves}: bad.append(where + ': move list differs from the legal moves')
+            mm = [m for m in ms if m[3] == 'm']; top = max(m[2] for m in ms)
+            if len(mm) != 1 or any(m[3] == 'a' for m in ms): bad.append(where + ': needs exactly one main move and no other lines'); b.pop(); continue
+            m = mm[0]
+            if win(top) - win(m[2]) > 6: bad.append(f"{where}: your move {m[1]} {m[2]} is well below the best {top}")
+            if not n.get('c') or len(n.get('h', [])) != 2 or any(m[1].rstrip('+#') in h for h in n['h']): bad.append(where + ': reason or hints')
+            if flag and win(top) < 50: bad.append(where + ': called a mistake, but you are not better')
+            if set(n.get('n') or {}) - {m[0]}: bad.append(where + ': branch on another move')
+            if n.get('n'): b.push_uci(m[0]); replies(n['n'][m[0]], q + [m[0]]); b.pop()
+            b.pop()
+    replies(d['r'], [u for u, _ in d['root']])
+    for x in d['punish']:
+        if tuple(x[0]) not in paths: bad.append(d['title'] + ': punish position is not in the tree')
+    for x in d['ch']:
+        if not x['big'] or not x['next'] or not any(q[:len(x['path'])] == tuple(x['path']) for q in paths): bad.append(f"{d['title']}: chapter {x['t']} is empty")
+print('coach', dict(co), 'threats', len(opt('threats.json')))
 print(len(P), 'positions,', nodes, 'decisions,', dict(st), dict(collections.Counter(p['cat'] for p in P)), 'line lengths', dict(sorted(lengths.items())))
 print('\n'.join(bad) or 'all good'); sys.exit(bool(bad))
