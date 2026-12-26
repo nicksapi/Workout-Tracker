@@ -257,7 +257,7 @@ function ask() {
 function guess(uci) {
   const hit = G.p.th.find(x => x[0] === uci), san = G.node.m.find(x => x[0] === uci)[1]; if (hit) return found(hit, true);
   const some = G.p.tg.includes(uci), who = called(foeOf(G.p)); if (!some) { G.miss++; G.stepMiss = true; click('bad'); }
-  show(); idle(); say(`<p><b>${esc(san)}</b> ${some ? 'would hurt too, but there is something stronger. No penalty.' : `is not what you have to worry about. It does not win anything for ${who}.`}</p><p class="clue">${esc(G.p.h[some ? 1 : 0])}</p>`);
+  show(); idle(); say(`<p><b>${esc(san)}</b> ${some ? 'would hurt too, but there is something stronger. No penalty.' : `is not the main worry. ${who} has something much stronger.`}</p><p class="clue">${esc(G.p.h[some ? 1 : 0])}</p>`);
 }
 function found(t, ok) {
   const p = G.p, who = called(foeOf(p)); G.node = G.ask; G.ask = null; G.s0 = G.step = 1; G.marks[0] = G.stepMiss ? 'miss' : 'ok'; G.hint = 0; G.stepMiss = false; steps(); if (ok) click('done');

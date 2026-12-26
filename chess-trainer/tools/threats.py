@@ -8,6 +8,8 @@ from describe import N
 from mygames import FAM
 LIM = chess.engine.Limit(nodes=400000)
 
+num = lambda cp: f'{cp / 100:+.1f}'.replace('-', '\u2212')
+
 def shortlist(src):
     out = []
     for g in pickle.load(open(src, 'rb')):
@@ -56,7 +58,7 @@ def make(c):
     pl = None if end.is_game_over() else brief(end, c['me'])
     after = b.copy(stack=False); after.push(mv); rs = after.san(chess.Move.from_uci(c['rep']))
     return dict(id='t' + hashlib.sha1(f"{c['t']}-{c['i']}".encode()).hexdigest()[:7], cat='threat', title=f"Your game, {d.day} {d:%B}: the threat at move {c['i'] // 2 + 1}", fam=fam, side=c['me'], kind='you', t=c['t'], pre=pre, n=k, th=th, tg=c['tg'], line=c['line'], h=h, intro=brief(b, c['me'])[0], next=f'White {pl[1]} Black {pl[2]}' if pl else '', was=c['was'],
-                note=f"In your game you played {b.san(mv)} and {rs} came. You went from {c['a'] / 100:+.1f} to ".replace('-', '\u2212') + ('a lost position.' if c['z'] < -600 else f"{c['z'] / 100:+.1f}.".replace('-', '\u2212')), tree=tree)
+                note=f"In your game you played {b.san(mv)} and {rs} came. You went from {num(c['a'])} to " + ('a lost position.' if c['z'] < -600 else num(c['z']) + '.'), tree=tree)
 
 if __name__ == '__main__':
     want = int(sys.argv[2]) if len(sys.argv) > 2 else 60; xs = shortlist(sys.argv[1]); print(len(xs), 'candidates', flush=True); keep = sys.argv[1] + '.threats.json'
