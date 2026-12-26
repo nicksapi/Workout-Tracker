@@ -91,7 +91,9 @@ class Course:
         mm = chess.Move.from_uci(main); ms = []
         for u in sorted(g, key=lambda u: -g[u][0]):
             cp, rep = g[u]; loss = wb - win(cp); mv = chess.Move.from_uci(u); st = 'm' if u == main else 'g' if loss <= ALT else 'k' if loss <= OK or cp >= 400 and best >= 400 else 'x' if loss < 20 else 'b'; san = b.san(mv); r = ''
-            if st in 'xb' and rep: b.push(mv); r = b.san(chess.Move.from_uci(rep)); b.pop()
+            b.push(mv)
+            if not b.is_game_over(): r = b.san(chess.Move.from_uci(rep or reply(b)))      # what the opponent answers, for every move
+            b.pop()
             ms.append(','.join(map(str, [u, san, cp, st, r])).rstrip(','))
         o = dict(m=';'.join(ms), c=why(b, mm, prev, took, s.note.get((k, main), ''), True), h=hints(b, mm, threat(b)))
         t1 = b.is_capture(mm); b.push(mm); x = s.after(b, prob, mine, due, mm, t1); b.pop()

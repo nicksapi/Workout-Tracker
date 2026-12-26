@@ -77,7 +77,9 @@ def node(b, line, left, main_line, prev, took):
         elif loss <= OK or (cp >= 400 and best >= 400): st = 'k'
         else: st = 'x' if loss < 20 else 'b'
         san = b.san(mv); r = ''
-        if st in 'xb' and rep: b.push(mv); r = b.san(chess.Move.from_uci(rep)); b.pop()
+        b.push(mv)
+        if not b.is_game_over(): r = b.san(chess.Move.from_uci(rep or reply(b)))      # what the opponent answers, for every move
+        b.pop()
         moves.append([u, san, cp, st, r])
     lost = not line and (best < -700 or (best > 700 and best < 9000))
     go_on = left > 1 and not (lost and main_line and left <= 5)      # a decided game needs no more moves

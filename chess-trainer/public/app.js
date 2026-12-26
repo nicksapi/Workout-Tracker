@@ -204,7 +204,8 @@ function lesson(uci) {
   const rule = G.stepMiss || !heardOf.has(k); heardOf.add(k); return `<p class="idea"><b>${esc(Insight.name(k))}.</b>${rule ? ' ' + esc(Insight.rule(k)) : ''}</p>` + t;
 }
 function learnedIdea(k, ok) { const c = (S.con ||= {})[k] ||= { n: 0, ok: 0 }; c.n++; if (ok) c.ok++; (G.ideas ||= []).push([k, ok]); }
-const acts = list => { const box = $('acts'); box.replaceChildren(...list.map(([t, f, cls]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; if (cls) b.className = cls; return b; })); };
+const acts = list => { if (G) G.acts = list; buttons(list); };
+const buttons = list => { const box = $('acts'); box.replaceChildren(...list.map(([t, f, cls]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; if (cls) b.className = cls; return b; })); };
 const cur = () => G.hist[G.hist.length - 1];
 const mainOf = n => n.m.find(x => x[3] === 'm');
 
@@ -233,15 +234,16 @@ async function start(p) {
   try { localStorage.setItem(KEY + '-now', p.id); } catch {}
 }
 function push1(uci, san, extra) { G.hist.push({ map: play(cur().map, uci), uci, san, ...extra }); }
-function ready() { G.wait = false; G.peek = false; G.hint = G.tries = 0; panel(); G.stepMiss = false; idle(); }
-function idle() { acts([['Hint', hint], [G.ask ? 'Show threat' : 'Show move', reveal], ...(G.step || G.tries ? [['Summary', () => { if (!G.wait) { live(); say((G.ask ? '' : plansHtml()) + (G.free ? G.last : brief(G.p))); } }]] : []), G.win ? ['Give up', () => { G.fid++; winDone(false); }] : [G.free ? 'Next' : 'Skip', next]]); }
+function ready() { if (!G.ask) cur().at = state(); G.wait = false; G.peek = false; G.hint = G.tries = 0; panel(); G.stepMiss = false; idle(); }
+function idle() { acts([['Hint', hint], [G.ask ? 'Show threat' : 'Show move', reveal], ...(!G.ask && turnAt(G.hist.length - 2) >= 0 ? [['Take back', takeBack]] : G.step || G.tries ? [['Summary', () => { if (!G.wait) { live(); say((G.ask ? '' : plansHtml()) + (G.free ? G.last : brief(G.p))); } }]] : []), G.win ? ['Give up', () => { G.fid++; winDone(false); }] : [G.free ? 'Next' : 'Skip', next]]); }
 function show() {
   const h = G.hist[G.view]; draw(h.map, h.uci && [h.uci.slice(0, 2), h.uci.slice(2, 4)]); sel = null; list(); strips(h.map);
   if (h.kind) badge(h.uci.slice(2, 4), h.kind);
   const old = G.view < G.hist.length - 1;                          // looking back: show the reason for that move
   $('say').innerHTML = old && h.why ? row(h.side, h.san, h.why, h.kind) : old && G.view >= G.pre ? brief(G.p) : G.msg || '';
-  $('first').disabled = $('prev').disabled = G.view === 0; $('last').disabled = $('fwd').disabled = G.view === G.hist.length - 1;
+  $('first').disabled = $('prev').disabled = G.view === 0; $('last').disabled = $('fwd').disabled = G.view === G.hist.length - 1 && !G.kept;
   $('text').scrollTop = 0; panel();
+  const i = old && !film && !G.wait && !G.ask ? turnAt(G.view) : -1; if (i >= 0) { buttons([['Play from here', () => rewind(i), 'go'], ['Back to the latest', live]]); G.off = true; } else if (G.off) { G.off = false; buttons(G.acts); }
 }
 function list() {
   const box = $('moves'); let no = +(G.p.fen || START).split(' ')[5], w = (G.p.fen || START).split(' ')[1] === 'w'; const out = [];
@@ -262,7 +264,6 @@ async function tryMove(uci) {
   if (G.ask) return guess(uci);
   if (G.how === 'learn' && !G.free) return learnTry(uci);
   if (G.free && !await judge(uci)) return;
-  const own = G.free ? reason(uci) : '';
   const mv = G.node.m.find(x => x[0] === uci); if (!mv) return;
   const [, san, cp, st, rep] = mv, main = mainOf(G.node), last = !G.node.n, kind = KIND[st], tone = `style="color:${BADGE[kind][1]}"`;
   const mine = (G.win ? G.hist.length - 1 === G.end : G.step === (G.s0 || 0)) && G.p.was === uci ? '<p>This is the move you played in your game.</p>' : '';
@@ -270,22 +271,21 @@ async function tryMove(uci) {
   if (st === 'm') return accept(mv, false);
   if (st === 'g' && last) return accept(mv, true);
   if (st === 'a') {
-    G.wait = true; push1(uci, san, { kind, cp: white(cp) }); G.view = G.hist.length - 1; show(); heard(san);
-    const pref = cp > main[2] + 5, rank = G.node.m.filter(x => x[2] > cp).length + 1, why = own || G.node.w?.[uci];
-    say(`<p><b ${tone}>${esc(san)} is a great move too.</b> ${why ? esc(why) : ''}</p><p>${pref ? `The engine likes it even a touch more than the main move (${score(cp)} against ${score(main[2])}).` : `It is ${rank <= 2 ? 'the second-best move' : 'one of the best moves'} here: ${score(cp)}, against ${score(main[2])} for the main move.`} Play this line on, or go back and look for the main move.</p>`);
-    acts([['Keep playing this line', () => { G.hist.pop(); accept(mv, true); }, 'go'], ['Go back', back1]]);
-    return;
+    const pref = cp > main[2] + 5, rank = G.node.m.filter(x => x[2] > cp).length + 1;
+    return accept(mv, true, `<p><b ${tone}>${esc(san)} is a great move too.</b> ${pref ? `The engine likes it even a touch more than the main move (${score(cp)} against ${score(main[2])}).` : `It is ${rank <= 2 ? 'the second-best move' : 'one of the best moves'}: ${score(cp)}, against ${score(main[2])} for the main move.`} Take it back if you want to look for the main move.</p>`);
   }
-  const clue = nudge(uci), soft = st === 'g' || st === 'k', hurt = rep && punish(uci, rep); G.tried = mv;
-  if (!soft) { G.miss++; G.stepMiss = true; }
+  const clue = nudge(uci), soft = st === 'g' || st === 'k', ans = rep && answer(uci, rep); G.tried = mv;
+  if (!soft) slip();
   G.wait = true; push1(uci, san); draw(cur().map, [uci.slice(0, 2), uci.slice(2, 4)]); strips(cur().map); badge(uci.slice(2, 4), kind);
   soft ? heard(san) : (G.heard = false, click('bad')); G.hist.pop();
   const best = score(Math.max(...G.node.m.map(x => x[2])));
-  say((st === 'g' ? `<p><b ${tone}>${esc(san)} is also good</b> (${score(cp)}). This line goes another way.</p>`
-    : st === 'k' ? `<p><b ${tone}>${esc(san)} is playable</b> (${score(cp)} against ${best}), but there is something better. No penalty.</p>`
-    : `<p><b ${tone}>${esc(san)} is a ${st === 'b' ? 'blunder' : 'mistake'}.</b> You go from ${best} to ${score(cp)}.${rep ? ` ${called(foeOf(G.p))} answers <b>${esc(rep)}</b>${hurt ? `, which ${esc(hurt)}` : ''}.` : ''}</p>`) + mine + `<p class="clue">${esc(clue)}</p>`);
-  G.retry = () => { G.retry = null; G.wait = false; show(); idle(); say(`<p class="clue">${esc(clue)}</p>`); };
-  acts([['Try again', () => G.retry(), 'go'], st === 'g' ? ['Go on with the line', () => { G.retry = null; accept(main, true); }] : ['Show move', () => { G.retry = null; G.wait = false; show(); reveal(); }]]);
+  say((st === 'g' ? `<p><b ${tone}>${esc(san)} is also good</b> (${score(cp)}). This line goes another way.${ans ? ans.text : ''}</p>`
+    : st === 'k' ? `<p><b ${tone}>${esc(san)} is playable</b> (${score(cp)} against ${best}), but there is something better. No penalty.${ans ? ans.text : ''}</p>`
+    : `<p><b ${tone}>${esc(san)} is a ${st === 'b' ? 'blunder' : 'mistake'}.</b> You go from ${best} to ${score(cp)}.${ans ? ans.text : ''}</p>`) + mine + `<p class="clue">${esc(clue)}</p>`);
+  if (ans) G.tm = setTimeout(() => { if (!G.retry) return; unmark('badge'); draw(ans.map, [ans.u.slice(0, 2), ans.u.slice(2, 4)]); strips(ans.map); if (ans.u.slice(2, 4) !== uci.slice(2, 4)) badge(uci.slice(2, 4), kind); sound(ans.san); }, 650);
+  const undo = () => { clearTimeout(G.tm); G.retry = null; };
+  G.retry = () => { undo(); G.wait = false; show(); idle(); say(`<p class="clue">${esc(clue)}</p>` + plansHtml()); };
+  acts([['Try again', () => G.retry(), 'go'], st === 'g' ? ['Go on with the line', () => { undo(); accept(main, true); }] : ['Show move', () => { undo(); G.wait = false; show(); reveal(); }]]);
 }
 /* Spot threats: first show the opponent's idea by moving their piece, then the position is a normal puzzle. */
 function ask() {
@@ -299,29 +299,53 @@ function guess(uci) {
   show(); idle(); say(`<p><b>${esc(san)}</b> ${some ? 'would hurt too, but there is something stronger. No penalty.' : `is not the main worry. ${who} has something much stronger.`}</p><p class="clue">${esc(G.p.h[some ? 1 : 0])}</p>`);
 }
 function found(t, ok) {
-  const p = G.p, who = called(foeOf(p)); G.node = G.ask; G.ask = null; G.s0 = G.step = 1; G.marks[0] = G.stepMiss ? 'miss' : 'ok'; G.hint = 0; G.stepMiss = false; steps(); if (ok) click('done');
+  const p = G.p, who = called(foeOf(p)); G.node = G.ask; G.ask = null; G.s0 = G.step = 1; G.marks[0] = G.stepMiss ? 'miss' : 'ok'; G.hint = 0; G.stepMiss = false; cur().at = state(); steps(); if (ok) click('done');
   const go = p.line.length > 1 && t === p.th[0] ? ` It could go ${esc(p.line.join(' '))}, with you moving in between.` : '';
   G.msg = ''; show(); idle(); arrow(t[0], '#e0533d'); say(`<p><b>${ok ? 'Yes' : 'The threat is'} ${esc(t[1])}${ok ? ' is the threat' : ''}.</b> ${esc(t[2])}${go}</p><p><b>Now it is your move.</b> Stop it, make it harmless or find something stronger.</p>` + plansHtml());
 }
-function back1() { G.hist.pop(); G.view = G.hist.length - 1; G.wait = false; show(); idle(); say(`<p>Back to the choice. The main move is a different one.</p><p class="clue">${esc(Insight.hint(ctx().best[0].key))}</p>`); }
+/* The opponent's answer to a move that is not kept: what it is, how the board looks after it and what it does. */
+function answer(uci, rep) {
+  try {
+    const g = game(), m = sanOf(g, uci), b = play(cur().map, uci), has = (g.turn() === 'w' ? /[KQ]/ : /[kq]/).test(g.fen().split(' ')[2]), r = g.move(rep), u = uciOf(r), map = play(b, u), hurt = punish(uci, rep);
+    const does = Explain.move(b, map, r, { to: uci.slice(2, 4), captured: !!m.captured }, has);
+    return { u, san: r.san, map, plain: hurt ? hurt[0].toUpperCase() + hurt.slice(1) + '.' : does, text: ` ${called(foeOf(G.p))} answers <b>${esc(r.san)}</b>${hurt ? `, which ${esc(hurt)}` : ''}.${hurt ? '' : ' ' + esc(does)}` };
+  } catch { return null; }
+}
+/* Going back: every position where it was your turn remembers its state in `at`, so you can play something else from there. */
+const KEEP = ['node', 'step', 'free', 'done', 'win', 'main', 'end', 'last', 'n'], state = () => Object.fromEntries(KEEP.map(k => [k, G[k]]));
+const turnAt = v => { while (v >= 0 && !G.hist[v].at) v--; return v; };
+const redo = () => G.hist.length - 1 < (G.seen || 0);                // a turn you already answered: practice, it changes nothing in your record
+const slip = () => { if (!redo()) G.miss++; G.stepMiss = true; };
+function rewind(i) {
+  if (i < 0 || G.wait) return; stopReplay(); clearTimeout(G.tm); G.fid = (G.fid || 0) + 1;
+  const kept = { ...state(), hist: G.hist.slice(), marks: G.marks.slice(), acts: G.acts, msg: G.msg };
+  G.hist.length = i + 1; Object.assign(G, G.hist[i].at); G.tried = null; G.view = i; unmark('hint'); unmark('arrows'); G.kept ||= kept;
+  if (G.win) { G.win = { safe: 0 }; meter(white(cur().cp ?? white(G.p.a))); } else { G.marks.length = Math.min(G.marks.length, G.step); steps(); }
+  show(); say('<p><b>Your move again.</b> Try something else. The forward arrow returns to the line you had.</p>' + plansHtml()); ready();
+}
+function unwind() { const k = G.kept; if (!k || G.wait) return; G.fid++; Object.assign(G, k); G.kept = null; G.view = G.hist.length - 1; unmark('hint'); unmark('arrows'); steps(); if (G.win) meter(white(cur().cp ?? white(G.p.a))); show(); acts(k.acts); say(k.msg); panel(); }
+const takeBack = () => { if (G && !G.wait && !G.ask) rewind(turnAt(G.hist.length - 2)); };
 
-function accept(mv, alt) {
-  const [uci, san, cp, st] = mv, node = G.node, kind = KIND[st], foe = foeOf(G.p);
+function accept(mv, alt, note = '') {
+  const [uci, san, cp, st, rep] = mv, node = G.node, again = redo(), kind = KIND[st], foe = foeOf(G.p);
   const live = G.free, why = live ? reason(uci) : st === 'm' ? node.c : node.w?.[uci] || 'About as strong as the main move here.', plans = node.e;
-  if (st === 'a') G.main = false; const idea = lesson(uci); if (!live) learnedIdea(ctx().best[0].key, !G.stepMiss); G.tried = null;
+  if (st === 'a') G.main = false; const idea = lesson(uci); G.seen = Math.max(G.seen || 0, G.hist.length); G.kept = null; const end = !live && !node.n?.[uci] && rep && answer(uci, rep), first = G.first ||= []; if (!live && !again) learnedIdea(ctx().best[0].key, !G.stepMiss); G.tried = null;
   G.wait = true; push1(uci, san, { kind, why, side: G.p.side, cp: white(cp) }); G.view = G.hist.length - 1; show(); heard(san);
-  if (!G.win) G.marks[G.step] = G.stepMiss ? 'miss' : alt ? 'alt' : 'ok'; G.step++;
-  if (G.co) learned(!G.stepMiss); const nx = G.co ? node.n?.[uci] && pickReply(node.n[uci]) : node.n?.[uci], html = row(G.p.side, san, why, kind) + (G.bad && G.step === 1 ? `<p>That is what was wrong with ${esc(G.hist.at(-2).san)}.</p>` : '') + idea; if (!G.win) { G.n = G.step + (live ? 1 : nx ? depth(nx[2]) : 0); steps(); }
+  if (!G.win) G.marks[G.step] = again && first[G.step] || (first[G.step] = G.stepMiss ? 'miss' : alt ? 'alt' : 'ok'); G.step++;
+  if (G.co && !again) learned(!G.stepMiss); const nx = G.co ? node.n?.[uci] && pickReply(node.n[uci]) : node.n?.[uci], html = row(G.p.side, san, why, kind) + note + (G.bad && G.step === 1 ? `<p>That is what was wrong with ${esc(G.hist.at(-2).san)}.</p>` : '') + idea; if (!G.win) { G.n = G.step + (live ? 1 : nx ? depth(nx[2]) : 0); steps(); }
   say(html); acts([]);
   if (live) return played(html, cp);
-  if (!nx) { if (G.co) seal(); return finish(html, cp, plans); }
+  if (!nx) {                                                         // the last move gets its answer too
+    if (G.co) seal(); if (!end) return finish(html, cp, plans);
+    G.tm = setTimeout(() => { push1(end.u, end.san, { why: end.plain, side: foe, cp: white(cp) }); G.view = G.hist.length - 1; show(); sound(end.san); finish(html + row(foe, end.san, end.plain), cp, plans); }, 420); return;
+  }
   G.tm = setTimeout(() => {
     G.node = open(nx[2]); push1(nx[0], nx[1], { why: nx[3], side: foe, cp: white(bestOf(G.node)) }); G.view = G.hist.length - 1; show(); sound(nx[1]);
     say(html + row(foe, nx[1], nx[3]) + (G.co ? chapterNews(nx) : '') + plansHtml()); ready();
   }, 420);
 }
 function finish(html, cp, plans) {
-  G.done = true; G.end = G.hist.length - 1; const p = G.p, clean = !G.miss; record(clean);
+  G.done = true; G.wait = false; G.end = G.hist.length - 1; const p = G.p, clean = !G.miss; record(clean);
   $('task').textContent = p.title;
   const on = G.main && !p.next ? '' : G.main ? `<h3>What comes next</h3><p>${esc(p.next)}</p>` : plans ? `<h3>What comes next in this line</h3>${pair(plans.map(esc))}` : '';
   const miss = [...new Set((G.ideas || []).filter(x => !x[1]).map(x => x[0]))], got = [...new Set((G.ideas || []).map(x => x[0]).filter(k => !miss.includes(k)))], nm = l => l.map(k => Insight.name(k).toLowerCase()).join(', ');
@@ -332,20 +356,20 @@ function finish(html, cp, plans) {
 }
 const over = () => game().isGameOver();
 function endActs() {
-  acts([[G.co ? 'Next line' : 'Next position', next, 'go'], ...(over() ? [] : [['Play on', playOn]]), ['Play it again', () => start(G.p)]]);
-  const a = document.createElement('a'); a.href = 'https://lichess.org/analysis/' + toFen(cur().map) + '_' + game().turn(); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Analyse on Lichess'; $('acts').append(a);
+  acts([['Next', next, 'go'], ...(over() ? [] : [['Play on', playOn]]), ...(turnAt(G.hist.length - 2) >= 0 ? [['Take back', takeBack]] : []), ['Restart', () => start(G.p)]]);
+  const a = document.createElement('a'); a.href = 'https://lichess.org/analysis/' + toFen(cur().map) + '_' + game().turn(); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Lichess'; a.title = 'Analyse on Lichess'; $('acts').append(a);
 }
 function toFen(m) {
   return [8, 7, 6, 5, 4, 3, 2, 1].map(r => { let s = '', e = 0; for (const f of 'abcdefgh') { const q = m[f + r]; if (!q) { e++; continue; } if (e) s += e; e = 0; s += q.p[0] === 'w' ? q.p[1].toUpperCase() : q.p[1]; } return s + (e || ''); }).join('/');
 }
 async function hint() {
   if (G.wait || G.done && !G.free) return; live(); if (G.ask) { const h = G.p.h[Math.min(G.hint++, 2)]; say(`<p class="clue">${esc(h || 'Look at the marked piece.')}</p>`); if (!h) mark(G.p.th[0][0].slice(0, 2), 'hint'); return; } if (G.free && !await thought()) return; const u = mainOf(G.node)[0]; G.hint++; unmark('hint');
-  if (G.hint < 3) { say(`<p class="clue">${G.hint < 2 ? esc(Insight.hint(ctx().best[0].key)) : `Look for a move that ${esc(gist(ctx(), true))}.`}</p>`); return; }
+  if (G.hint < 3) { say(`<p class="clue">${G.hint < 2 ? esc(Insight.hint(ctx().best[0].key)) : `Look for a move that ${esc(gist(ctx(), true))}.`}</p>` + plansHtml()); return; }
   mark(u.slice(0, 2), 'hint'); if (G.hint > 3) mark(u.slice(2, 4), 'hint');
   say(G.hint > 3 ? '<p>That piece goes to the marked square.</p>' : '<p>Look at the marked piece. Press Hint again to see where it goes.</p>');
 }
 async function reveal() {
-  if (G.wait) return; live(); if (G.ask) { G.miss++; G.stepMiss = true; return found(G.p.th[0], false); } if (G.free && !await thought()) return; const m = mainOf(G.node); G.miss++; G.stepMiss = true;
+  if (G.wait) return; live(); if (G.ask) { slip(); return found(G.p.th[0], false); } if (G.free && !await thought()) return; const m = mainOf(G.node); slip();
   unmark('hint'); arrow(m[0], '#ffaa00'); say(`<p>The move is <b>${esc(m[1])}</b>. ${G.free ? esc(reason(m[0])) + ' ' : ''}Play it on the board to go on.</p>`);
 }
 function live() { if (G.view !== G.hist.length - 1) { G.view = G.hist.length - 1; show(); } }
@@ -398,7 +422,7 @@ function myTurn(html) {
 function rate(n, m, cp, rep) {
   const best = n.lines[0].cp, loss = winp(best) - winp(cp = Math.min(cp, best)); m[2] = cp;
   m[3] = loss <= 2.5 || cp >= 500 && best - cp <= 300 || cp > 9000 ? 'a' : loss <= 6 || cp >= 400 && best >= 400 ? 'k' : loss < 20 ? 'x' : 'b';
-  if (rep && 'xb'.includes(m[3])) try { const g = new Chess(n.fen); if (sanOf(g, m[0])) m[4] = sanOf(g, rep).san; } catch {}
+  if (rep) try { const g = new Chess(n.fen); if (sanOf(g, m[0])) m[4] = sanOf(g, rep).san; } catch {}
 }
 async function thought() { const g = G, n = G.node, ok = await n.think; if (G !== g || G.node !== n || G.wait) return false; if (!ok) gone('<p>The engine stopped answering. You can play the position on with the Lichess link.</p>'); return ok; }
 async function judge(uci) {
@@ -429,6 +453,7 @@ async function beginWin() {
   if (await booted()) myTurn(brief(G.p));
 }
 function record(clean) {
+  if (G.counted) { click('done'); return; } G.counted = true;          // a second try after taking back is practice
   const id = G.p.id, r = S.rec[id] || { n: 0, ok: 0, run: 0 };
   r.n++; if (clean) { r.ok++; r.run++; S.streak++; } else { r.run = 0; S.streak = 0; }
   r.t = S.streakT = Date.now(); S.rec[id] = r; S.best = Math.max(S.best, S.streak); save(); stats(); click('done');
@@ -476,7 +501,7 @@ function panel() {
   }, 180);
 }
 $('eng').onclick = () => { S.eng = !S.eng; save(); if (!S.eng) engineOff(); panel(); };
-$('peek').onclick = () => { if (!G || G.wait) return; G.peek = true; if (!G.free || G.win) { G.miss++; G.stepMiss = true; } panel(); };
+$('peek').onclick = () => { if (!G || G.wait) return; G.peek = true; if (!G.free || G.win) slip(); panel(); };
 function setFull(on) {
   if (full === on) return; full = on; document.body.classList.toggle('full', on); $('full').setAttribute('aria-pressed', on); $('full').querySelector('span').textContent = on ? 'Exit' : 'Full screen'; $('full').title = on ? 'Leave full screen' : 'Full screen';
   if (on) { try { document.documentElement.requestFullscreen?.().then(() => { real = true; }, () => {}); } catch {} }
@@ -603,7 +628,7 @@ function learn(list, node) {
 }
 function learnTry(uci) {
   const m = G.node && mainOf(G.node); if (!m || G.wait) return;
-  if (uci !== m[0]) { const x = G.node.m.find(x => x[0] === uci); say(`<p><b>${esc(x[1])}</b> ${x[3] === 'g' ? 'is good too, but' : x[3] === 'k' ? 'is playable, but' : 'is a mistake.'} your repertoire move here is <b>${esc(m[1])}</b>. ${esc(G.node.c)}</p>`); show(); arrow(m[0], '#ffaa00'); return; }
+  if (uci !== m[0]) { const x = G.node.m.find(x => x[0] === uci); say(`<p><b>${esc(x[1])}</b> ${x[3] === 'g' ? 'is good too, but' : x[3] === 'k' ? 'is playable, but' : 'is a mistake.'}${x[4] && x[3] !== 'g' && x[3] !== 'k' ? ` ${called(foeOf(G.p))} would answer <b>${esc(x[4])}</b>. Y` : ' y'}our repertoire move here is <b>${esc(m[1])}</b>. ${esc(G.node.c)}</p>`); show(); arrow(m[0], '#ffaa00'); return; }
   const n = G.node; push1(uci, m[1], { why: n.c, side: G.p.side, cp: white(m[2]), kind: 'best' }); G.view = G.hist.length - 1; show(); sound(m[1]); learn(n.n?.[uci], null);
 }
 
@@ -636,8 +661,12 @@ board.addEventListener('pointerdown', e => {
   if (notes.length) { notes.length = 0; redraw(); }
   if (film) { stopReplay(); live(); return; }
   if (G?.retry && !e.target.closest('#promo')) G.retry();           // the wrong move goes back and you can pick up a piece in the same press
-  if (!G || e.target.closest('#promo') || G.wait || G.done && !G.free || e.button) return;
-  if (G.view !== G.hist.length - 1) { live(); return; }
+  if (!G || e.target.closest('#promo') || G.wait || e.button) return;
+  if (G.view !== G.hist.length - 1) {                                // looking back: picking up one of your pieces plays on from there
+    const v = G.view, i = G.ask ? -1 : turnAt(v), s = at(e); if (i < 0) { live(); return; } if (G.hist[v].map[s]?.p[0] !== G.p.side) return;
+    rewind(i); if (i !== v) return;
+  }
+  if (G.done && !G.free) return;
   const sq = at(e); if (!sq) return; e.preventDefault();
   const pc = cur().map[sq], mine = pc && pc.p[0] === (G.ask ? foeOf(G.p) : G.p.side);
   if (sel && sel !== sq && !mine) { drop(sq); return; }
@@ -668,7 +697,7 @@ const up = e => {
 board.addEventListener('pointerup', up); board.addEventListener('pointercancel', up);
 
 /* ---------- controls ---------- */
-const go = v => { stopReplay(); if (!G || G.wait && !G.done) return; G.view = Math.max(0, Math.min(G.hist.length - 1, v)); show(); };
+const go = v => { stopReplay(); if (!G || G.wait && !G.done) return; if (G.kept && v >= G.hist.length && G.view === G.hist.length - 1) return unwind(); G.view = Math.max(0, Math.min(G.hist.length - 1, v)); show(); };
 $('first').onclick = () => go(0); $('prev').onclick = () => go(G.view - 1); $('fwd').onclick = () => go(G.view + 1); $('last').onclick = () => go(1e9);
 $('flip').onclick = () => { if (!G) return; flip = !flip; coords(); if (!G.wait || G.done) show(); else { const h = G.hist[G.view]; draw(h.map, h.uci && [h.uci.slice(0, 2), h.uci.slice(2, 4)]); strips(h.map); } bar(G.hist[G.view].cp); };
 const snd = () => { $('sound').title = S.sound ? 'Sound is on' : 'Sound is off'; $('sound').setAttribute('aria-pressed', S.sound); };
@@ -676,7 +705,7 @@ $('sound').onclick = () => { S.sound = !S.sound; snd(); save(); };
 addEventListener('keydown', e => {
   if (!G || /SELECT|INPUT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'ArrowLeft') go(G.view - 1); else if (e.key === 'ArrowRight') go(G.view + 1);
-  else if (e.key === 'h' && !G.wait) hint(); else if (e.key === 'n' && G.done) next(); else if (e.key === 'f') $('flip').click(); else if (e.key === 'r') $('replay').click(); else if (e.key === 'z') $('full').click(); else if (e.key === 'Escape') setFull(false);
+  else if (e.key === 'h' && !G.wait) hint(); else if (e.key === 'n' && G.done) next(); else if (e.key === 't') takeBack(); else if (e.key === 'f') $('flip').click(); else if (e.key === 'r') $('replay').click(); else if (e.key === 'z') $('full').click(); else if (e.key === 'Escape') setFull(false);
 });
 const phone = matchMedia('(max-width:760px)'), place = () => { if (phone.matches) { $('side').after($('nav')); $('panel').prepend($('acts')); $('text').after($('coach')); } else { $('text').before($('coach')); $('stage').append($('nav')); $('text').after($('acts')); } };   // on a phone the buttons and then the text come right under the board
 phone.onchange = place; place();

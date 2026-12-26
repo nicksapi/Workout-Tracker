@@ -91,7 +91,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);margin:0}
 #weak button{background:var(--bg);margin:0 8px 8px 0;text-align:left;padding:8px 14px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:12px}
   #stage{max-width:min(100%,60svh);justify-self:center}h1{font-size:19px}h2{font-size:22px;margin-bottom:8px}
-  #modes{gap:0}#modes button{flex:1 0 auto;padding:0 11px;font-size:15px;white-space:nowrap}#panel{padding:10px 14px 14px}#acts{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#acts button{flex:1 1 auto;padding:0 8px;font-size:15px;white-space:nowrap}#acts a{font-size:14px;line-height:1.1}#say{min-height:120px}#nav{margin:0 0 14px;gap:5px}#nav button{padding:0!important;flex:1 1 0!important}#nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.strip{min-height:28px;font-size:14px}}
+  #modes{gap:0}#modes button{flex:1 0 auto;padding:0 11px;font-size:15px;white-space:nowrap}#panel{padding:10px 14px 14px}#acts{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#acts{gap:5px}#acts button{flex:1 0 auto;padding:0 6px;font-size:15px;white-space:nowrap}#acts a{font-size:14px;line-height:1.1;padding:0 2px}#say{min-height:120px}#nav{margin:0 0 14px;gap:5px}#nav button{padding:0!important;flex:1 1 0!important}#nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.strip{min-height:28px;font-size:14px}}
 .fine a{color:inherit}
 /* Full screen: words on top, board in the middle, engine at the side, buttons at the bottom. --b is the side of the board. */
 body.full{overflow:hidden}body.full header,body.full #progress,body.full #filters,body.full .strip{display:none}

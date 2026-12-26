@@ -36,7 +36,8 @@ Stockfish in the browser. It does not count towards your record. The opponent th
 picks among the engine's moves like a strong club player, aimed at 1800 to 2000. That is an estimate, not a measured rating. About one move
 in five is an inaccuracy or a mistake. It does not leave pieces to be taken for free, and a bigger error is rare and only of a kind whose
 punishment takes finding, weighted by the blunders the player's real opponents made. Punish leaves out replies that simply hang something. **Full screen** puts the text on top, the buttons at the
-bottom and the engine at the side. Engine lines stay hidden while you solve. Keys: arrows, `z` full screen, `h` hint, `n` next, `f` flip,
+bottom and the engine at the side. Engine lines stay hidden while you solve. You can go back to any of your turns with the arrows and play something else, or press *Take back*; a second try does not change your record.
+The opponent answers every move on the board, wrong ones too. Keys: arrows, `t` take back, `z` full screen, `h` hint, `n` next, `f` flip,
 `r` replay, `Esc` leaves full screen.
 
 ## Run or deploy
