@@ -2,7 +2,7 @@
 usage: refresh.py <chess.com username>          new games since the last run (needs api.chess.com)
        refresh.py --scan scan.pkl               start the weekly numbers from games already analysed
 Only new games are analysed. The finished files in public/data are the memory, so no cache or old download is needed."""
-import sys, json, re, time, pickle, urllib.request, datetime, collections, tempfile
+import sys, json, io, time, pickle, urllib.request, datetime, collections, tempfile, chess.pgn
 from common import *
 OUT = os.path.join(HERE, '..', 'public', 'data'); TREND = os.path.join(OUT, 'trend.json')
 KEEP = dict(threats=120, win=120); PLIES, NODES = 70, 25000          # fixed, so the weekly numbers stay comparable
@@ -20,7 +20,7 @@ def download(user, since):
         for g in get(u)['games']:
             if g['end_time'] <= since or g['rules'] != 'chess' or g['time_class'] != 'rapid' or not g.get('pgn') or 'initial_setup' in g and g['initial_setup'] not in ('', chess.STARTING_FEN): continue
             me = 'w' if g['white']['username'].lower() == user.lower() else 'b'; mine, foe = (g['white'], g['black']) if me == 'w' else (g['black'], g['white'])
-            import io, chess.pgn; mv = [m.uci() for m in chess.pgn.read_game(io.StringIO(g['pgn'])).mainline_moves()]
+            mv = [m.uci() for m in chess.pgn.read_game(io.StringIO(g['pgn'])).mainline_moves()]
             if len(mv) >= 20: out.append(dict(t=g['end_time'], me=me, rat=mine['rating'], res='W' if mine['result'] == 'win' else 'D' if mine['result'] in DRAW else 'L', how=foe['result'] if mine['result'] == 'win' else mine['result'], eco=g.get('eco', '').split('/')[-1], mv=mv))
     return sorted(out, key=lambda g: g['t'])
 

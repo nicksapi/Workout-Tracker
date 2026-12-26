@@ -423,7 +423,7 @@ function lines(h, xs) {
   }).join(''); $('deep').textContent = xs[0] ? 'depth ' + xs[0].depth : '';
 }
 function panel() {
-  if (!G || !full) return; const h = G.hist[G.view], live = G.view === G.hist.length - 1, mine = live && !G.peek && (G.free ? !G.wait : !G.done), note = t => { $('lines').replaceChildren(); $('deep').textContent = ''; $('enote').textContent = t; };
+  if (!G || !full) return; const h = G.hist[G.view], live = G.view === G.hist.length - 1, mine = live && !G.peek && (G.free || G.how !== 'learn') && (G.free ? !G.wait : !G.done), note = t => { $('lines').replaceChildren(); $('deep').textContent = ''; $('enote').textContent = t; };
   bar(h.cp ?? G.hist.slice(G.view).find(x => x.cp !== undefined)?.cp); clearTimeout(wait); const id = ++epoch;
   $('eng').setAttribute('aria-checked', S.eng); $('peek').hidden = !(S.eng && mine) || G.wait && !G.free;
   if (!S.eng) return note('Engine is off.');
@@ -561,7 +561,7 @@ function learn(list, node) {
   G.turns ||= []; const at = G.hist.length, who = called(foeOf(G.p));
   const go = y => { G.turns.push([at, list]); push1(y[0], y[1], { why: y[3], side: foeOf(G.p), cp: white(bestOf(open(y[2]))) }); G.view = G.hist.length - 1; show(); sound(y[1]); learn(null, y[2]); };
   const real = [...list].sort((a, b) => b[4] - a[4]);
-  say(last + `<h3>${real.length > 1 ? `Choose ${who}'s reply` : `${who} replies`}</h3><div class="opts">${real.map((y, i) => `<button data-i="${i}"><b>${esc(y[1])}</b><span>${esc(y[3])}</span><em>${y[5] ? 'mistake' : Math.round(y[4] * 100) + '%'}</em></button>`).join('')}</div>` + news);
+  say(last + `<h3>${real.length > 1 ? `Choose ${who}'s reply` : `${who} replies`}</h3><div class="opts">${real.map((y, i) => `<button data-i="${i}"><b>${esc(y[1])}</b><span>${esc(y[3])}</span><em>${y[5] ? 'mistake' : real.length > 1 ? Math.round(y[4] * 100) + '%' : ''}</em></button>`).join('')}</div>` + news);
   $('say').onclick = e => { const b = e.target.closest('.opts button'); if (b && G.how === 'learn' && !G.done && G.hist.length === at) go(real[b.dataset.i]); }; acts([['Next', () => go(real[0]), 'go'], ...other.slice(0, 1), ...(at - 1 > G.pre ? [again] : [])]);
 }
 function learnTry(uci) {

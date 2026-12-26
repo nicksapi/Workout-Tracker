@@ -59,3 +59,4 @@
 1795651460-61 | You are a rook and a knight up for a pawn. White threatens mate on h6. | Offer a trade of queens. Your queen on a1 already controls the long diagonal to your king.
 1795639413-28 | Material is level, but Black's king sits on c8 with an open b-file in front of it. | Go for the king before you worry about the e4 pawn. It is not running away.
 1795614527-46 | You are a pawn up with strong pawns on c4 and d5. Black has an active rook on b2 and the idea ...f4. | Put the queen where ...f4 does not hit it, and question the rook on b2. Then the pawns can start to run.
+1798239468-41 | You have an extra knight and an extra pawn, but a bishop fewer. | Your advantage is activity, so do not let the position calm down. Look for checks, captures and threats before any quiet move.
