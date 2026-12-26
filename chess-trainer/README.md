@@ -4,6 +4,7 @@ Puzzles for the parts of a game that tactics trainers skip. Each one starts from
 reach in normal openings, names the openings both sides played, explains the bigger picture, and then runs for about
 eight moves with a reason for every move by either side. The end says what comes next.
 
+- **Win it**: positions you were winning in your own games but did not win. Play them out until the win is safe.
 - **Openings**: play the main line, with the reason for each move.
 - **Transform**: the opening is over and you are equal or slightly better. Find the plan.
 - **Defend**: your opponent attacks. Find the moves that hold.
@@ -23,8 +24,10 @@ Every legal move at every step has a stored engine score, so the page can judge 
 
 Missed positions return after ten minutes, solved ones after 2, 4, 8... days. Progress is kept in the browser.
 
-**Play on** at the end of a puzzle continues the game against Stockfish in the browser, with a grade for your moves and
-a reason for both sides. It does not count towards your record. **Full screen** puts the text on top, the buttons at the
+**Play on** at the end of a puzzle continues the game with the same rules, hints and reasons as the puzzle, judged live by
+Stockfish in the browser. It does not count towards your record. The opponent there and in Win it picks among the engine's
+moves like a strong club player. On 90 positions from real games it lost 2.9% winning chances per move (players rated
+1400 to 1500 lost about 4.5%), which is an estimate of 1800 to 2000, not a measured rating. **Full screen** puts the text on top, the buttons at the
 bottom and the engine at the side. Engine lines stay hidden while you solve. Keys: arrows, `z` full screen, `h` hint, `n` next, `f` flip,
 `r` replay, `Esc` leaves full screen.
 
@@ -58,6 +61,7 @@ bigger picture are in `content/openings.txt`. Then:
     python3 tools/test_explain.py | node tools/test_explain.js    # page and python give the same reasons
 
 `tools/mygames.py` turns a set of analysed games into `content/your-games.txt`.
+`tools/convert.py` picks the Win it positions from the same file. Briefings are in `content/win.txt`.
 
 ## Credits
 

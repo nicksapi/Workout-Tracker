@@ -1,6 +1,6 @@
 'use strict';
 /* Stockfish 19 lite in a Web Worker. Engine.run(fen, opts) resolves with [{ cp, pv:[uci...], depth }] from the mover's side, best line first.
-   A new call stops the one before it, which then resolves with what it had. Rejects when the engine cannot start. */
+   A new call stops the one before it, which then resolves with what it had, marked cut. Rejects when the engine cannot start. */
 const Engine = (() => {
   let worker, ready, job = null, waiting = null;
   function boot() {
@@ -18,7 +18,7 @@ const Engine = (() => {
   }
   function line(s) {
     if (!job) return;
-    if (s.startsWith('bestmove')) { const j = job; job = null; j.ok(j.lines.filter(Boolean)); if (waiting) { const w = waiting; waiting = null; begin(w); } return; }
+    if (s.startsWith('bestmove')) { const j = job, out = j.lines.filter(Boolean); job = null; out.cut = j.cut; j.ok(out); if (waiting) { const w = waiting; waiting = null; begin(w); } return; }
     const m = s.match(/^info depth (\d+) .*?multipv (\d+) .*?score (cp|mate) (-?\d+)(?! (?:upper|lower)bound).*? pv (.+)$/);
     if (!m || / (upper|lower)bound/.test(s)) return;
     const n = +m[4], cp = m[3] === 'cp' ? n : n > 0 ? 10000 - n : -10000 - n;
@@ -36,7 +36,7 @@ const Engine = (() => {
     return new Promise(ok => {
       const j = { fen, ok, lines: [], ...opts };
       if (!job) return begin(j);
-      waiting?.ok([]); waiting = j; worker.postMessage('stop');
+      waiting?.ok([]); waiting = j; job.cut = true; worker.postMessage('stop');
     });
   }
   return { run, boot, stop() { waiting?.ok([]); waiting = null; if (job) worker.postMessage('stop'); } };

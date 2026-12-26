@@ -89,6 +89,25 @@ const Explain = (() => {
     }
     return out.slice(0, 2).join(' ');
   }
-  return { move };
+  /* [subtle, clearer] for the best move m: the kind of idea, then a bit more, never the move itself. Copy of hints() in describe.py. */
+  function hints(b, a, m, inCheck, gives) {
+    const me = m.color, foe = other(me), p = m.piece, to = m.to, n = N[p], light = Object.values(b).reduce((x, q) => x + ('pk'.includes(q.p[1]) ? 0 : V[q.p[1]]), 0) <= 26;
+    if (inCheck) return ['You are in check, so first ask which answer keeps your pieces working.', `The ${n} has the best answer to the check.`];
+    if (/[kq]/.test(m.flags)) return ['Something more basic comes first. How safe is your king?', 'Look at your king and rook.'];
+    if (gives) return ['You can make this forcing. Which moves leave your opponent little choice?', `Look for a check with the ${n}.`];
+    if (m.captured) return ['Before you make a quiet move, look at what can be taken.', p !== 'p' ? `There is a capture with the ${n} that works well.` : 'A pawn capture works well here.'];
+    if (p !== 'k' && hanging(b, m.from)) return ['One of your pieces is under attack. Take care of it first.', `It is the ${n}. Find it a better square.`];
+    const hit = attacks(a, to).filter(s => a[s]?.p[0] === foe && !'pk'.includes(a[s].p[1]) && V[a[s].p[1]] > V[p]);
+    if (hit.length) return ['You can gain time by attacking something.', `The ${N[a[hit[0]].p[1]]} on ${hit[0]} can be harassed.`];
+    if (home(b, m.from, me)) return ['It makes sense to develop another piece first.', all(b, me, p).filter(q => home(b, q, me)).length > 1 ? `One of your undeveloped ${n}s wants to come out.` : `Your ${n} on ${m.from} is still at home.`];
+    if (p === 'p') {
+      const t = attacks(a, to).filter(s => a[s]?.p === foe + 'p'); if (t.length) return ["Think about pawn breaks. Where can you challenge your opponent's pawns?", `Their pawn on ${t[0]} can be challenged.`];
+      const w = F(to) < 3 ? 'queenside' : F(to) > 4 ? 'kingside' : 'centre'; return ['A pawn move helps your pieces here.', `Look at your pawns ${w === 'centre' ? 'in' : 'on'} the ${w}.`];
+    }
+    if (p === 'k') return [light ? 'Your king can do more in this ending.' : 'A small safety move comes first.', 'It is a king move.'];
+    if (p === 'r') return ['One of your heavy pieces is not doing much yet.', `Look at the rook on ${m.from} and the files it could use.`];
+    return ['Which of your pieces is doing the least right now?', `Your ${n} on ${m.from} can find a better square.`];
+  }
+  return { move, hints };
 })();
 if (typeof module !== 'undefined') module.exports = Explain;

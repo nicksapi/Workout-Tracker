@@ -11,9 +11,10 @@ const CATS = {
   transform: ['Transform', 'Make something of this position', 'The opening is over and you are equal or slightly better. Find the plan.'],
   defense: ['Defend', 'Handle the attack', 'Your opponent is coming at you. Find the moves that hold and hit back.'],
   endgame: ['Endgames', 'Play the ending', 'Find the moves that keep the win or save the draw.'],
+  win: ['Win it', 'Win this won position', 'You were winning here in your own game. Play it out against the engine.'],
 };
 const MINE = ["King's Indian Defense", "Queen's Gambit Declined", 'Sicilian Defense', 'Four Knights', 'Caro-Kann', 'Scandinavian', 'French Defense', "King's Indian Attack", 'Modern Defense', "Owen's Defense", "Queen's Gambit"];
-const CYCLE = ['opening', 'transform', 'defense', 'endgame'];
+const CYCLE = ['win', 'opening', 'transform', 'defense', 'endgame'];
 
 /* ---------- saved progress: this browser, plus the viewer's own private record when the page offers one ---------- */
 const KEY = 'chess-trainer-v1';
@@ -136,6 +137,7 @@ function click(kind = 'move') {                                     // wooden ta
     else if (kind === 'check') { knock(0, 2100, .6); tone(880, .09, .06, .02, 'triangle'); } else knock(0, 1700, .55);
   } catch {}
 }
+const heard = san => { if (G.heard) G.heard = false; else sound(san); };                    // a move already heard while the engine was judging it
 const sound = san => click(/[+#]/.test(san) ? 'check' : san.includes('x') ? 'take' : san[0] === 'O' ? 'castle' : 'move');
 
 /* ---------- a round ---------- */
@@ -146,7 +148,7 @@ const NAME = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'k
 const row = (side, san, why, kind) => `<p class="mv"><i class="chip ${side}"></i><span><b${kind ? ` style="color:${BADGE[kind][1]}"` : ''}>${esc(san)}</b> ${esc(why)}</span></p>`;
 const foeOf = p => p.side === 'w' ? 'b' : 'w', called = c => c === 'w' ? 'White' : 'Black';
 const pair = (xs, cls = '') => ['w', 'b'].map((c, i) => xs[i] ? `<p class="mv ${cls}"><i class="chip ${c}"></i><span>${xs[i]}</span></p>` : '').join('');
-const brief = p => (p.op[0] ? `<h3>Openings played</h3><div class="ops">${pair(p.op.map(x => `<b>${esc(x)}</b>`))}</div>` : '') + `<h3>The bigger picture</h3><p>${esc(p.big)}</p><h3>Right now</h3><p>${esc(p.intro)}</p>` + pair(p.aims.map(esc));
+const brief = p => p.cat === 'win' ? `<h3>What you have</h3><p>${esc(p.have)} The engine says ${score(p.a)}.</p><h3>How to win it</h3><p>${esc(p.how)}</p><p>Play against the engine until the win is safe: ${score(goal(p))} on two turns in a row, or mate. The bar above fills as you get closer.</p>` : (p.op[0] ? `<h3>Openings played</h3><div class="ops">${pair(p.op.map(x => `<b>${esc(x)}</b>`))}</div>` : '') + `<h3>The bigger picture</h3><p>${esc(p.big)}</p><h3>Right now</h3><p>${esc(p.intro)}</p>` + pair(p.aims.map(esc));
 const depth = n => { let k = 0; while (n) { k++; const m = open(n).m.find(x => x[3] === 'm'); n = n.n?.[m[0]]?.[2]; } return k; };
 function open(n) { if (typeof n.m === 'string') n.m = n.m.split(';').map(x => { const a = x.split(','); a[2] = +a[2]; return a; }); return n; }
 const parts = {};
@@ -171,27 +173,27 @@ const white = cp => G.p.side === 'w' ? cp : -cp, bestOf = n => Math.max(...n.m.m
 let opening = 0;
 async function start(p) {
   clearTimeout(G?.tm); stopReplay(); engineOff(); const id = ++opening; if (G) G.wait = true;
-  let t; try { t = await tree(p); } catch { t = null; }
+  const w = p.cat === 'win'; let t; try { t = w ? { m: '' } : await tree(p); } catch { t = null; }
   if (id !== opening) return;
   if (!t) { $('task').textContent = 'This position did not load'; say('<p>Check your connection and try again.</p>'); acts([['Try again', () => start(p), 'go']]); return; }
   els.forEach(e => e.remove()); els.clear(); unmark(); notes.length = 0;
-  G = { p, node: open(t), hist: [{ map: fromFen(p.fen || START), san: '' }], done: false, wait: true, step: 0, marks: [], miss: 0, stepMiss: false, hint: 0, tries: 0, pre: p.pre.length, view: 0, n: p.n, main: true };
+  G = { p, node: w ? null : open(t), hist: [{ map: fromFen(p.fen || START), san: '' }], done: false, wait: true, step: 0, marks: [], miss: 0, stepMiss: false, hint: 0, tries: 0, pre: p.pre.length, view: 0, n: p.n, main: true };
   for (const [u, s] of p.pre) push1(u, s);
-  cur().cp = white(bestOf(G.node));
+  cur().cp = white(w ? p.a : bestOf(G.node));
   flip = p.side === 'b'; coords();
   const c = CATS[p.cat];
-  $('where').textContent = `${p.fam} · you are ${called(p.side)} · ${p.n} moves`;
-  $('task').textContent = p.kind === 'you' && p.was ? p.title.split(':')[0] : p.cat === 'opening' ? p.title.split(':')[0] : c[1];   // the rest of a title can give the idea away
+  $('where').textContent = `${p.fam} · you are ${called(p.side)} · ${w ? 'from your game on ' + p.title.match(/, (.+?):/)[1] : p.n + ' moves'}`;
+  $('task').textContent = p.kind === 'you' && p.was && !w ? p.title.split(':')[0] : p.cat === 'opening' ? p.title.split(':')[0] : c[1];   // the rest of a title can give the idea away
   steps();
   const h = G.hist, back = h.length > 1 ? h.length - 2 : 0;       // show their last move arriving
   G.view = back; show(); acts([]);
   say(brief(p));
-  G.tm = setTimeout(() => { G.view = h.length - 1; show(); if (back) sound(cur().san); ready(); }, back ? 450 : 0);
+  G.tm = setTimeout(() => { G.view = h.length - 1; show(); if (back) sound(cur().san); w ? beginWin() : ready(); }, back ? 450 : 0);
   try { localStorage.setItem(KEY + '-now', p.id); } catch {}
 }
 function push1(uci, san, extra) { G.hist.push({ map: play(cur().map, uci), uci, san, ...extra }); }
 function ready() { G.wait = false; G.peek = false; G.hint = G.tries = 0; panel(); G.stepMiss = false; idle(); }
-function idle() { acts([['Hint', hint], ['Show move', reveal], ...(G.step ? [['Summary', () => { if (!G.wait) { live(); say(brief(G.p)); } }]] : []), ['Skip', next]]); }
+function idle() { acts([['Hint', hint], ['Show move', reveal], ...(G.step ? [['Summary', () => { if (!G.wait) { live(); say(G.free ? G.last : brief(G.p)); } }]] : []), G.win ? ['Give up', () => { G.fid++; winDone(false); }] : [G.free ? 'Next' : 'Skip', next]]); }
 function show() {
   const h = G.hist[G.view]; draw(h.map, h.uci && [h.uci.slice(0, 2), h.uci.slice(2, 4)]); sel = null; list(); strips(h.map);
   if (h.kind) badge(h.uci.slice(2, 4), h.kind);
@@ -215,17 +217,18 @@ function list() {
 }
 function steps() { $('steps').innerHTML = Array.from({ length: G.n }, (_, i) => `<i class="${G.marks[i] || ''}"></i>`).join(''); }
 
-function tryMove(uci) {
-  if (G.free) return freeMove(uci);
+async function tryMove(uci) {
+  if (G.free && !await judge(uci)) return;
+  const own = G.free ? reason(uci) : '';
   const mv = G.node.m.find(x => x[0] === uci); if (!mv) return;
   const [, san, cp, st, rep] = mv, main = mainOf(G.node), last = !G.node.n, kind = KIND[st], tone = `style="color:${BADGE[kind][1]}"`;
-  const mine = !G.step && G.p.was === uci ? '<p>This is the move you played in your game.</p>' : '';
+  const mine = (G.win ? G.hist.length - 1 === G.end : !G.step) && G.p.was === uci ? '<p>This is the move you played in your game.</p>' : '';
   unmark('hint'); unmark('arrows');
   if (st === 'm') return accept(mv, false);
   if (st === 'g' && last) return accept(mv, true);
   if (st === 'a') {
-    G.wait = true; push1(uci, san, { kind, cp: white(cp) }); G.view = G.hist.length - 1; show(); sound(san);
-    const pref = cp > main[2] + 5, rank = G.node.m.filter(x => x[2] > cp).length + 1, why = G.node.w?.[uci];
+    G.wait = true; push1(uci, san, { kind, cp: white(cp) }); G.view = G.hist.length - 1; show(); heard(san);
+    const pref = cp > main[2] + 5, rank = G.node.m.filter(x => x[2] > cp).length + 1, why = own || G.node.w?.[uci];
     say(`<p><b ${tone}>${esc(san)} is a great move too.</b> ${why ? esc(why) : ''}</p><p>${pref ? `The engine likes it even a touch more than the main move (${score(cp)} against ${score(main[2])}).` : `It is ${rank <= 2 ? 'the second-best move' : 'one of the best moves'} here: ${score(cp)}, against ${score(main[2])} for the main move.`} Play this line on, or go back and look for the main move.</p>`);
     acts([['Keep playing this line', () => { G.hist.pop(); accept(mv, true); }, 'go'], ['Go back', back1]]);
     return;
@@ -233,7 +236,7 @@ function tryMove(uci) {
   const clue = nudge(uci), soft = st === 'g' || st === 'k';
   if (!soft) { G.miss++; G.stepMiss = true; }
   G.wait = true; push1(uci, san); draw(cur().map, [uci.slice(0, 2), uci.slice(2, 4)]); strips(cur().map); badge(uci.slice(2, 4), kind);
-  soft ? sound(san) : click('bad'); G.hist.pop();
+  soft ? heard(san) : (G.heard = false, click('bad')); G.hist.pop();
   const best = score(Math.max(...G.node.m.map(x => x[2])));
   say((st === 'g' ? `<p><b ${tone}>${esc(san)} is also good</b> (${score(cp)}). This line goes another way.</p>`
     : st === 'k' ? `<p><b ${tone}>${esc(san)} is playable</b> (${score(cp)} against ${best}), but there is something better. No penalty.</p>`
@@ -245,12 +248,13 @@ function back1() { G.hist.pop(); G.view = G.hist.length - 1; G.wait = false; sho
 
 function accept(mv, alt) {
   const [uci, san, cp, st] = mv, node = G.node, kind = KIND[st], foe = foeOf(G.p);
-  const why = st === 'm' ? node.c : node.w?.[uci] || 'About as strong as the main move here.', plans = node.e;
+  const live = G.free, why = live ? reason(uci) : st === 'm' ? node.c : node.w?.[uci] || 'About as strong as the main move here.', plans = node.e;
   if (st === 'a') G.main = false;
-  G.wait = true; push1(uci, san, { kind, why, side: G.p.side, cp: white(cp) }); G.view = G.hist.length - 1; show(); sound(san);
-  G.marks[G.step] = G.stepMiss ? 'miss' : alt ? 'alt' : 'ok'; G.step++;
-  const nx = node.n?.[uci], html = row(G.p.side, san, why, kind); G.n = G.step + (nx ? depth(nx[2]) : 0); steps();
+  G.wait = true; push1(uci, san, { kind, why, side: G.p.side, cp: white(cp) }); G.view = G.hist.length - 1; show(); heard(san);
+  if (!G.win) G.marks[G.step] = G.stepMiss ? 'miss' : alt ? 'alt' : 'ok'; G.step++;
+  const nx = node.n?.[uci], html = row(G.p.side, san, why, kind); if (!G.win) { G.n = G.step + (live ? 1 : nx ? depth(nx[2]) : 0); steps(); }
   say(html); acts([]);
+  if (live) return played(html, cp);
   if (!nx) return finish(html, cp, plans);
   G.tm = setTimeout(() => {
     G.node = open(nx[2]); push1(nx[0], nx[1], { why: nx[3], side: foe, cp: white(bestOf(G.node)) }); G.view = G.hist.length - 1; show(); sound(nx[1]);
@@ -258,9 +262,7 @@ function accept(mv, alt) {
   }, 420);
 }
 function finish(html, cp, plans) {
-  G.done = true; G.end = G.hist.length - 1; const p = G.p, clean = !G.miss, r = S.rec[p.id] || { n: 0, ok: 0, run: 0 };
-  r.n++; if (clean) { r.ok++; r.run++; S.streak++; } else { r.run = 0; S.streak = 0; }
-  r.t = S.streakT = Date.now(); S.rec[p.id] = r; S.best = Math.max(S.best, S.streak); save(); stats(); click('done');
+  G.done = true; G.end = G.hist.length - 1; const p = G.p, clean = !G.miss; record(clean);
   $('task').textContent = p.title;
   const on = G.main ? `<h3>What comes next</h3><p>${esc(p.next)}</p>` : plans ? `<h3>What comes next in this line</h3>${pair(plans.map(esc))}` : '';
   G.last = `<p><b>${clean ? 'Solved without a mistake.' : `Finished with ${G.miss} ${G.miss === 1 ? 'miss' : 'misses'}. This one will come back soon.`}</b> You end at ${score(cp)}.</p>${on}`
@@ -275,15 +277,15 @@ function endActs() {
 function toFen(m) {
   return [8, 7, 6, 5, 4, 3, 2, 1].map(r => { let s = '', e = 0; for (const f of 'abcdefgh') { const q = m[f + r]; if (!q) { e++; continue; } if (e) s += e; e = 0; s += q.p[0] === 'w' ? q.p[1].toUpperCase() : q.p[1]; } return s + (e || ''); }).join('/');
 }
-function hint() {
-  if (G.wait || G.done && !G.free) return; live(); if (G.free) return freeHint(); const u = mainOf(G.node)[0]; G.hint++; unmark('hint');
+async function hint() {
+  if (G.wait || G.done && !G.free) return; live(); if (G.free && !await thought()) return; const u = mainOf(G.node)[0]; G.hint++; unmark('hint');
   if (G.hint < 3) { say(`<p class="clue">${esc(G.node.h[G.hint - 1])}</p>`); return; }
   mark(u.slice(0, 2), 'hint'); if (G.hint > 3) mark(u.slice(2, 4), 'hint');
   say(G.hint > 3 ? '<p>That piece goes to the marked square.</p>' : '<p>Look at the marked piece. Press Hint again to see where it goes.</p>');
 }
-function reveal() {
-  if (G.wait) return; live(); if (G.free) return freeShow(); const m = mainOf(G.node); G.miss++; G.stepMiss = true;
-  unmark('hint'); arrow(m[0], '#ffaa00'); say(`<p>The move is <b>${esc(m[1])}</b>. Play it on the board to go on.</p>`);
+async function reveal() {
+  if (G.wait) return; live(); if (G.free && !await thought()) return; const m = mainOf(G.node); G.miss++; G.stepMiss = true;
+  unmark('hint'); arrow(m[0], '#ffaa00'); say(`<p>The move is <b>${esc(m[1])}</b>. ${G.free ? esc(reason(m[0])) + ' ' : ''}Play it on the board to go on.</p>`);
 }
 function live() { if (G.view !== G.hist.length - 1) { G.view = G.hist.length - 1; show(); } }
 
@@ -297,76 +299,91 @@ function game(i = G.hist.length - 1) {                               // the full
 }
 const winp = cp => 100 / (1 + Math.exp(-.00368208 * Math.max(-1500, Math.min(1500, cp))));
 const sanOf = (g, u) => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
-const step = extra => ['Stop', () => { G.fid++; G.free = null; G.wait = false; engineOff(); say(G.last); show(); endActs(); }, extra];
-function pushFree(uci, extra) {                                      // adds the move with a reason read off the board
-  const g = game(), b = cur(), rights = g.fen().split(' ')[2], me = g.turn(), m = sanOf(g, uci), prev = b.uci && { to: b.uci.slice(2, 4), captured: took() };
-  push1(uci, m.san, { side: me, fen: g.fen(), ...extra }); const h = cur(), has = me === 'w' ? /[KQ]/ : /[kq]/;
-  try { h.why = Explain.move(b.map, h.map, m, prev, has.test(rights)); } catch { h.why = ''; }
-  G.view = G.hist.length - 1; show(); sound(m.san); return h;
+const took = () => Object.keys(G.hist.at(-2)?.map || {}).length > Object.keys(cur().map).length;
+function reason(uci) {                                               // why a move makes sense, read off the board. Call it before the move is made.
+  const g = game(), b = cur(), has = (g.turn() === 'w' ? /[KQ]/ : /[kq]/).test(g.fen().split(' ')[2]), prev = b.uci && { to: b.uci.slice(2, 4), captured: took() };
+  try { return Explain.move(b.map, play(b.map, uci), sanOf(g, uci), prev, has); } catch { return ''; }
 }
-async function playOn() {
-  live(); G.free = true; G.fid = (G.fid || 0) + 1; G.wait = true;
-  say(`<p>${called(foeOf(G.p))} is thinking. From here you play against the engine for as long as you like. It does not count towards your record.</p>`); acts([step()]);
-  const g = G, id = G.fid; try { await Engine.boot(); } catch {
-    if (G !== g || g.fid !== id) return;
-    document.body.classList.add('noeng'); G.free = null; G.wait = false; endActs(); say('<p><b>The engine could not start in this browser.</b> You can still play the position on with the Lichess link below.</p>' + G.last); return;
-  }
-  if (G === g && g.fid === id) foeMove('');
+const look = async (fen, o) => { for (let i = 0; i < 4; i++) { try { const x = await Engine.run(fen, o); if (x.length && !x.cut) return x; } catch { return []; } } return []; };   // a newer request can cut one short
+function gone(html) { G.free = null; G.win = null; G.wait = false; G.done = true; document.body.classList.add('noeng'); G.last ||= ''; endActs(); say(html + G.last); }
+async function booted() {                                            // true when the engine runs and the user is still here
+  const g = G, id = G.fid; try { await Engine.boot(); } catch { if (G === g && g.fid === id) gone('<p><b>The engine could not start in this browser.</b> You can still play the position on with the Lichess link below.</p>'); return; }
+  return G === g && g.fid === id;
+}
+async function playOn() {                                            // after a puzzle: the same game goes on, judged live instead of from the stored tree
+  live(); G.free = true; G.fid = (G.fid || 0) + 1; G.wait = true; acts([]); say(`<p>${called(foeOf(G.p))} is thinking.</p>`);
+  if (await booted()) game().turn() === G.p.side ? myTurn('') : foeMove('');
+}
+/* The opponent plays like a strong club player, about 1800 to 2000: usually a good move, now and then a slip. See the README for how it was measured. */
+function human(xs) {
+  if (xs[0].cp > 9990) return xs[0];
+  const c = x => Math.max(-1500, Math.min(1500, x.cp)), top = c(xs[0]), q = xs.map(x => { const d = Math.max(winp(top) - winp(c(x)), (top - c(x)) / 40); return d <= 12 ? Math.exp(-d / 4) : 0; });
+  let r = Math.random() * q.reduce((a, b) => a + b, 0), i = 0; while (i < xs.length - 1 && (r -= q[i]) > 0) i++; return xs[i];
 }
 async function foeMove(html) {
-  const g = G, id = G.fid, me = cur(); G.wait = true; acts([step()]); panel();
-  if (over()) return freeEnd(html);
-  const t = performance.now(), [x] = await look(me.fen || game().fen(), { ms: 700 });
-  if (G !== g || g.fid !== id) return;
+  const g = G, id = G.fid; G.wait = true; panel(); game();
+  const t = performance.now(), xs = await look(cur().fen, { ms: 500, multipv: 8 });
   await new Promise(ok => setTimeout(ok, Math.max(0, 420 - performance.now() + t))); if (G !== g || g.fid !== id) return;
-  if (!x) return freeStuck();
-  const h = pushFree(x.pv[0], { cp: white(-x.cp) }); html += row(h.side, h.san, h.why);
-  if (over()) return freeEnd(html);
-  myTurn(html);
+  if (!xs.length) return gone('<p>The engine stopped answering. You can play the position on with the Lichess link.</p>');
+  const x = human(xs), u = x.pv[0], why = reason(u), k = game(), side = k.turn(), san = sanOf(k, u).san;
+  push1(u, san, { why, side, cp: white(-x.cp), fen: k.fen() }); G.view = G.hist.length - 1; show(); sound(san); html += row(side, san, why); if (G.win) meter(-x.cp);
+  over() ? ended(html) : myTurn(html);
 }
+/* Your turn: every legal move can be picked up at once while the engine grades them in the same format as a stored node. */
 function myTurn(html) {
-  const g = game(); G.node = { m: g.moves({ verbose: true }).map(m => [m.from + m.to + (m.promotion || ''), m.san]) };
-  G.look = look(cur().fen, { ms: 1300, multipv: 5 }); G.hint = 0; G.peek = false; G.wait = false;
-  say(html + '<p>Your move.</p>'); freeActs(); panel();
+  const g = game(), n = { m: g.moves({ verbose: true }).map(m => [m.from + m.to + (m.promotion || ''), m.san, -1e9]) }; G.node = n; const b = cur(); n.fen = b.fen;
+  n.think = look(b.fen, { ms: 1200, multipv: 8 }).then(xs => {
+    if (!xs.length) return false; n.lines = xs; const top = xs[0].pv[0];
+    for (const x of xs) { const m = n.m.find(m => m[0] === x.pv[0]); if (m) rate(n, m, x.cp, x.pv[1]); }
+    n.m.find(m => m[0] === top)[3] = 'm'; const v = new Chess(b.fen), had = v.isCheck(), mv = sanOf(v, top); n.h = Explain.hints(b.map, play(b.map, top), mv, had, v.isCheck()); return true;
+  });
+  ready(); say(html || G.msg);
 }
-const freeActs = () => acts([['Hint', hint], ['Show move', reveal], ...(G.hist.length - 1 > G.end + 1 ? [['Take back', takeBack]] : []), step()]);
-const look = async (fen, o) => { for (let i = 0; i < 3; i++) { try { const x = await Engine.run(fen, o); if (x.length) return x; } catch { return []; } } return []; };   // a newer request can cut one short
-const took = () => Object.keys(G.hist.at(-2)?.map || {}).length > Object.keys(cur().map).length;
-const freeStuck = () => { G.free = null; G.wait = false; document.body.classList.add('noeng'); endActs(); say('<p>The engine stopped answering. You can play the position on with the Lichess link.</p>' + G.last); };
-function takeBack() { if (G.wait) return; live(); G.hist.pop(); G.hist.pop(); G.view = G.hist.length - 1; show(); const h = cur(); myTurn(h.why ? row(h.side, h.san, h.why) : ''); }
-async function freeMove(uci) {
-  const g = G, id = ++G.fid, ask = G.look, before = cur(); G.wait = true; unmark('hint'); unmark('arrows');
-  const h = pushFree(uci); say('<p>Checking your move.</p>'); acts([step()]);
-  let lines = await ask; if (G !== g || g.fid !== id) return;
-  if (!lines.length) lines = await look(before.fen, { ms: 900, multipv: 5 });
-  let cp; const end = game();
-  if (end.isGameOver()) cp = end.isCheckmate() ? 10000 : 0;
-  else if (lines.some(x => x.pv[0] === uci)) cp = lines.find(x => x.pv[0] === uci).cp;
-  else { const [x] = await look(h.fen, { ms: 600 }); if (x) cp = -x.cp; }
-  if (G !== g || g.fid !== id) return; if (cp === undefined || !lines.length) return freeStuck();
-  const top = Math.max(lines[0].cp, cp), loss = winp(top) - winp(cp), won = cp >= 400 && top >= 400;
-  h.cp = white(cp); h.kind = lines[0].pv[0] === uci || cp >= 9000 ? 'best' : loss <= 2.5 ? 'great' : loss <= 6 || won ? 'inacc' : loss < 20 ? 'mistake' : 'blunder';
-  if (G.view === G.hist.length - 1) show();
-  const tone = `style="color:${BADGE[h.kind][1]}"`, best = sanOf(new Chess(before.fen), lines[0].pv[0]).san;
-  const html = row(h.side, h.san, h.why, h.kind) + (h.kind === 'inacc' ? `<p>Playable. The engine prefers <b>${esc(best)}</b> (${score(top)} against ${score(cp)}).</p>` : '');
-  if (!/mistake|blunder/.test(h.kind)) { say(html); return foeMove(html); }
-  click('bad'); say(`<p><b ${tone}>${esc(h.san)} is a ${h.kind}.</b> You go from ${score(top)} to ${score(cp)}.</p>`);
-  acts([['Try again', () => { G.hist.pop(); G.view = G.hist.length - 1; show(); G.look = Promise.resolve(lines); G.wait = false; say('<p>Look for something better.</p>'); freeActs(); panel(); }, 'go'], ['Keep it', () => { say(html); foeMove(html); }], step()]);
+function rate(n, m, cp, rep) {
+  const best = n.lines[0].cp, loss = winp(best) - winp(cp = Math.min(cp, best)); m[2] = cp;
+  m[3] = loss <= 2.5 || cp >= 500 && best - cp <= 300 || cp > 9000 ? 'a' : loss <= 6 || cp >= 400 && best >= 400 ? 'k' : loss < 20 ? 'x' : 'b';
+  if (rep && 'xb'.includes(m[3])) try { const g = new Chess(n.fen); if (sanOf(g, m[0])) m[4] = sanOf(g, rep).san; } catch {}
 }
-function freeEnd(html) {
-  const g = game(); G.wait = false; G.free = null; click('done'); say(html + `<p><b>${g.isCheckmate() ? `Checkmate. ${g.turn() === G.p.side ? 'The engine' : 'You'} won.` : g.isStalemate() ? 'Stalemate, a draw.' : 'The game is drawn.'}</b></p>`); endActs(); panel();
+async function thought() { const g = G, n = G.node, ok = await n.think; if (G !== g || G.node !== n || G.wait) return false; if (!ok) gone('<p>The engine stopped answering. You can play the position on with the Lichess link.</p>'); return ok; }
+async function judge(uci) {
+  const g = G, n = G.node, m = n.m.find(x => x[0] === uci), fen = cur().fen; if (!m) return false;
+  unmark('hint'); unmark('arrows'); G.wait = true; document.querySelectorAll('#acts button').forEach(b => { b.disabled = true; }); G.fid++; const id = G.fid; push1(uci, m[1]); G.view = G.hist.length - 1; show(); sound(m[1]); G.heard = true;
+  let ok = await n.think; if (G !== g || g.fid !== id) return false;
+  if (ok && m[2] === -1e9) {                                        // not among the engine's first eight: look at it on its own
+    const k = new Chess(fen); sanOf(k, uci); const [x] = await look(k.fen(), { ms: 500 }); if (G !== g || g.fid !== id) return false;
+    G.hist.pop(); if (x) rate(n, m, -x.cp, x.pv[0]); else ok = false;
+  } else G.hist.pop();
+  G.view = G.hist.length - 1; list(); G.wait = false; if (!ok) { show(); gone('<p>The engine stopped answering. You can play the position on with the Lichess link.</p>'); }
+  return ok;
 }
-async function freeBest() { const g = G, id = G.fid, [x] = await G.look; return G === g && g.fid === id && !G.wait ? x?.pv[0] : null; }
-async function freeHint() {
-  const u = await freeBest(); if (!u) return; const k = cur().map[u.slice(0, 2)].p[1]; G.hint++; unmark('hint');
-  if (G.hint === 1) return say(`<p class="clue">Look at your ${k === 'k' ? 'king' : k === 'q' ? 'queen' : NAME[k] + 's'}.</p>`);
-  mark(u.slice(0, 2), 'hint'); if (G.hint > 2) mark(u.slice(2, 4), 'hint');
-  say(G.hint > 2 ? '<p>That piece goes to the marked square.</p>' : '<p>It is the marked piece. Press Hint again to see where it goes.</p>');
+function played(html, cp) {
+  G.fid++; if (G.win && !over()) { meter(cp); G.win.safe = cp >= goal(G.p) ? G.win.safe + 1 : 0; if (G.win.safe >= 2 || cp > 9000 || G.hist.length - G.end > 60 && cp >= 300) return winDone(true, html, cp); }
+  over() ? ended(html) : foeMove(html);
 }
-async function freeShow() {
-  const u = await freeBest(); if (!u) return; const g = game(), b = cur(), rights = g.fen().split(' ')[2], m = sanOf(g, u); unmark('hint'); unmark('arrows'); arrow(u, '#ffaa00');
-  let why = ''; try { why = Explain.move(b.map, play(b.map, u), m, { to: b.uci.slice(2, 4), captured: took() }, (m.color === 'w' ? /[KQ]/ : /[kq]/).test(rights)); } catch {}
-  say(`<p>The engine plays <b>${esc(m.san)}</b>. ${esc(why)}</p>`);
+function ended(html) {
+  const g = game(), mate = g.isCheckmate(), mine = mate && g.turn() !== G.p.side; if (G.win) return winDone(mine, html, mine ? 10000 : mate ? -10000 : 0);
+  G.wait = false; G.free = null; click('done'); say(html + `<p><b>${mate ? `Checkmate. ${mine ? 'You' : 'The engine'} won.` : g.isStalemate() ? 'Stalemate, a draw.' : 'The game is drawn.'}</b></p>`); endActs(); panel();
+}
+
+/* Win it: a position you were winning in your own game, played out until the win is safe. */
+const goal = p => Math.max(700, p.a + 250);
+function meter(cp) { const k = Math.max(0, Math.min(6, Math.floor((winp(cp) - 60) / (winp(goal(G.p)) - 60) * 6 + 1e-6))); G.marks = Array.from({ length: 6 }, (_, i) => i < k ? 'ok' : ''); G.n = 6; steps(); }
+async function beginWin() {
+  G.end = G.hist.length - 1; G.win = { safe: 0 }; G.free = true; G.fid = 1; G.last = brief(G.p); game(); meter(G.p.a); acts([]); panel();
+  if (await booted()) myTurn(brief(G.p));
+}
+function record(clean) {
+  const id = G.p.id, r = S.rec[id] || { n: 0, ok: 0, run: 0 };
+  r.n++; if (clean) { r.ok++; r.run++; S.streak++; } else { r.run = 0; S.streak = 0; }
+  r.t = S.streakT = Date.now(); S.rec[id] = r; S.best = Math.max(S.best, S.streak); save(); stats(); click('done');
+}
+function winDone(ok, html = '', cp) {
+  const p = G.p, moves = Math.ceil((G.hist.length - 1 - G.end) / 2), clean = ok && !G.miss; G.win = null; G.free = null; G.wait = false; G.done = true; live(); record(clean);
+  $('task').textContent = p.title;
+  const no = Math.floor(p.pre.length / 2) + 1, dot = p.side === 'w' ? '. ' : '… ';
+  G.last = `<p><b>${ok ? `Won${cp > 9000 ? '' : ', the rest is easy'}. ${moves} ${moves === 1 ? 'move' : 'moves'}${G.miss ? ` and ${G.miss} ${G.miss === 1 ? 'slip' : 'slips'}` : ' without a slip'}.` : 'Not won this time.'}</b> ${clean ? '' : 'This one will come back soon.'}</p>`
+    + `<h3>What happened in your game</h3><p>You played <b>${no}${dot}${esc(p.ps)}</b> and went from ${score(p.a)} to ${score(p.z)}${p.reply ? `. The answer was <b>${esc(p.reply)}</b>` : ''}. The game ended in a ${p.res === 'D' ? 'draw' : 'loss'}.</p><p>Strongest was <b>${no}${dot}${esc(p.best[0])}</b>${p.best[1] ? `, for example ${esc(p.best.slice(1).join(' '))}` : ''}.</p><h3>Remember</h3><p>${esc(p.how)}</p>`;
+  say(html + G.last); endActs(); show(); panel();
 }
 
 /* ---------- full screen: evaluation bar and engine lines at the side ---------- */
@@ -390,7 +407,7 @@ function panel() {
   bar(h.cp ?? G.hist.slice(G.view).find(x => x.cp !== undefined)?.cp); clearTimeout(wait); const id = ++epoch;
   $('eng').setAttribute('aria-checked', S.eng); $('peek').hidden = !(S.eng && mine) || G.wait && !G.free;
   if (!S.eng) return note('Engine is off.');
-  if (mine) return note(G.free ? 'Lines are hidden while it is your move.' : 'Hidden while you solve. Showing counts as a miss.');
+  if (mine) return note(G.free && !G.win ? 'Hidden while it is your move.' : 'Hidden while you solve. Showing counts as a miss.');
   if (G.free && G.wait && live) return note('Thinking.');
   game(G.view); h.fen ||= G.p.fen || START;
   if (new Chess(h.fen).isGameOver()) return note('The game is over here.');
@@ -398,12 +415,12 @@ function panel() {
   note('Thinking.');
   wait = setTimeout(async () => {
     const mineTurn = G.free && !G.wait && live, opts = { ms: 2500, multipv: 3, info: xs => { const t = performance.now(); if (id === epoch && xs.length && t - told > 200) { told = t; $('enote').textContent = ''; lines(h, xs); } } };
-    let xs; try { xs = mineTurn ? await G.look : await Engine.run(h.fen, opts); } catch { if (id === epoch) note('The engine could not start in this browser. The bar shows the stored scores.'); return; }
+    let xs; try { xs = mineTurn ? (await G.node.think, G.node.lines || []) : await Engine.run(h.fen, opts); } catch { if (id === epoch) note('The engine could not start in this browser. The bar shows the stored scores.'); return; }
     if (id !== epoch) return; if (xs.length) { h.lines = xs; $('enote').textContent = ''; lines(h, xs); } else note('');
   }, 180);
 }
 $('eng').onclick = () => { S.eng = !S.eng; save(); if (!S.eng) engineOff(); panel(); };
-$('peek').onclick = () => { if (!G || G.wait) return; G.peek = true; if (!G.free) { G.miss++; G.stepMiss = true; } panel(); };
+$('peek').onclick = () => { if (!G || G.wait) return; G.peek = true; if (!G.free || G.win) { G.miss++; G.stepMiss = true; } panel(); };
 function setFull(on) {
   if (full === on) return; full = on; document.body.classList.toggle('full', on); $('full').setAttribute('aria-pressed', on); $('full').querySelector('span').textContent = on ? 'Exit' : 'Full screen'; $('full').title = on ? 'Leave full screen' : 'Full screen';
   if (on) { try { document.documentElement.requestFullscreen?.().then(() => { real = true; }, () => {}); } catch {} }
@@ -428,7 +445,7 @@ function pool(cat) {
     (!S.fam || (S.fam === 'you' ? p.kind === 'you' : S.fam === 'mine' ? MINE.includes(p.fam) || cat === 'endgame' : p.fam === S.fam)));
 }
 function next() {
-  let cats = S.mode === 'all' ? CYCLE.filter(c => c !== 'endgame' || S.ends) : [S.mode];
+  let cats = S.mode === 'all' ? CYCLE.filter(c => (c !== 'endgame' || S.ends) && (c !== 'win' || !document.body.classList.contains('noeng'))) : [S.mode];
   cats = cats.filter(c => pool(c).length);
   if (!cats.length) { say('<p>No positions match those filters. Choose another opening or colour.</p>'); acts([['Show all openings', () => { S.fam = S.side = ''; $('fam').value = $('side').value = ''; save(); next(); }, 'go']]); return; }
   const cat = cats[S.turn++ % cats.length], now = Date.now(), DAY = 864e5;
@@ -514,12 +531,13 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') go(G.view - 1); else if (e.key === 'ArrowRight') go(G.view + 1);
   else if (e.key === 'h' && !G.wait) hint(); else if (e.key === 'n' && G.done) next(); else if (e.key === 'f') $('flip').click(); else if (e.key === 'r') $('replay').click(); else if (e.key === 'z') $('full').click(); else if (e.key === 'Escape') setFull(false);
 });
-const phone = matchMedia('(max-width:760px)'), place = () => phone.matches ? $('side').after($('nav')) : $('stage').append($('nav'));   // on a phone the text comes right under the board
+const phone = matchMedia('(max-width:760px)'), place = () => { if (phone.matches) { $('side').after($('nav')); $('panel').prepend($('acts')); } else { $('stage').append($('nav')); $('text').after($('acts')); } };   // on a phone the buttons and then the text come right under the board
 phone.onchange = place; place();
 function modes() {
   $('modes').replaceChildren(...[['all', 'Cycle all'], ...CYCLE.map(c => [c, CATS[c][0]])].map(([k, t]) => {
     const b = document.createElement('button'); b.textContent = t; b.dataset.mode = k; b.setAttribute('aria-pressed', S.mode === k); b.onclick = () => { S.mode = k; S.turn = 0; modes(); next(); }; return b;
   }));
+  const on = $('modes').querySelector('[aria-pressed=true]'); $('modes').scrollLeft = on.offsetLeft - $('modes').offsetLeft - 60;
 }
 function stats() {
   const rs = Object.entries(S.rec), n = rs.reduce((a, [, r]) => a + r.n, 0);
@@ -535,7 +553,7 @@ function stats() {
 }
 async function boot() {
   modes(); snd();
-  try { const r = await fetch('data/index.json'); if (!r.ok) throw 0; all = await r.json(); }
+  try { const r = await fetch('data/index.json'); if (!r.ok) throw 0; all = await r.json(); all.push(...await fetch('data/win.json').then(r => r.json()).catch(() => [])); }
   catch { $('task').textContent = 'The positions did not load'; say('<p>Check your connection and reload the page.</p>'); return; }
   const fams = [...new Set(all.filter(p => p.cat !== 'endgame').map(p => p.fam))].sort((a, b) => (MINE.includes(b) - MINE.includes(a)) || a.localeCompare(b));
   $('fam').innerHTML = '<option value="">All openings</option><option value="mine">My usual openings</option><option value="you">From my own games</option>' + fams.map(f => `<option>${esc(f)}</option>`).join('');
