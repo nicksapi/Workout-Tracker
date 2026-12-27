@@ -50,6 +50,9 @@ directory to `chess-trainer`.
 `python3 tools/offline.py` writes `dist/chess-trainer-offline.html`, one file that runs without a connection, and `public/sw.js`, with which a
 hosted copy opens offline after the first visit. Run it again after the page or its data changed.
 
+The coach's bubble (`tell()` in `app.js`) shows what just happened: every part of a message with the class `talk` goes there, the rest into the text.
+*Next* has its own place beside the other buttons; in Learn it opens the next chapter.
+
 ## Add or change positions
 
 The lines are plain text in `content/`:

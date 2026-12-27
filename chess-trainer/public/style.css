@@ -55,13 +55,13 @@ h2{font-size:28px;line-height:1.12;font-weight:800;margin:0 0 12px;text-wrap:bal
 #say .clue{background:#3a372f;border-radius:8px;padding:10px 12px;color:#ffe9a8}
 #text.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),#0003);mask-image:linear-gradient(#000 calc(100% - 44px),#0003)}
 #say .idea{border-left:3px solid var(--good);padding:2px 0 2px 11px}#say .plans{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}#say .plans:first-child{border:0;margin:0 0 12px;padding:0}#say ul{margin:0 0 8px;padding-left:18px}#say li{margin:0 0 5px}
-@media(min-width:761px){body:not(.full):not(.coach) #text{height:max(300px,calc(100svh - 300px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6762 transparent;padding-right:8px}}
+@media(min-width:761px){body:not(.full):not(.coach) #text{height:max(190px,calc(100svh - 408px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6762 transparent;padding-right:8px}}
 #ideas h3{margin:22px 0 8px}#ideas dl{margin:0;max-width:720px}#ideas dt{font-weight:700}#ideas dt span{font-weight:500;color:var(--soft);margin-left:6px}#ideas dd{margin:0 0 10px;color:var(--soft)}
 #say p{margin:0 0 8px}#say p:last-child{margin:0}
 #say h3{font-size:14px;line-height:1.3;font-weight:700;color:var(--soft);margin:14px 0 3px}#say h3:first-child{margin-top:0}
 #say .ops p{margin:0 0 3px}#say .ops{margin-bottom:8px}
 #say b.good{color:var(--good)}#say b.bad{color:var(--bad)}
-#acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;min-height:47px}
+#go{display:flex;gap:8px;align-items:flex-start;margin:12px 0 16px;min-height:47px}#acts{display:flex;flex-wrap:wrap;gap:8px;flex:1}#next{flex:none;white-space:nowrap}
 #acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:inherit;font-weight:600}
 #moves{max-height:150px;overflow-y:auto;line-height:1.9;font-variant-numeric:tabular-nums;margin-bottom:14px}
 #moves button{background:none;min-height:0;padding:2px 5px;border-radius:5px;font-weight:600}
@@ -70,7 +70,7 @@ h2{font-size:28px;line-height:1.12;font-weight:800;margin:0 0 12px;text-wrap:bal
 #moves span{color:var(--soft);margin-left:5px;white-space:nowrap}#moves span button{color:var(--ink)}#moves span button.pre{color:var(--soft)}#moves span button[aria-current=true]{color:#fff}
 [hidden]{display:none!important}
 #coach{display:flex;flex-wrap:wrap;gap:8px 10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}#coach label{flex:1 1 150px;min-width:0}#coach select{width:100%}#coach label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(min-width:761px){body.coach:not(.full) #text{height:max(230px,calc(100svh - 440px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6762 transparent;padding-right:8px}}
+@media(min-width:761px){body.coach:not(.full) #text{height:max(170px,calc(100svh - 548px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6762 transparent;padding-right:8px}}
 @media(max-width:760px){#coach{border:0;border-top:1px solid var(--line);padding:14px 0 0;margin:6px 0 16px}#coach label span{position:static;width:auto;height:auto;clip-path:none;font-weight:600}}
 #how{display:flex;flex:1 1 100%;background:var(--bg);border-radius:10px;padding:4px;gap:4px}#how button{flex:1;background:none;color:var(--soft);min-height:40px}#how button[aria-pressed=true]{background:var(--btn);color:var(--ink)}
 #known{margin:2px 0 0;flex:1 1 100%;color:var(--soft);font-size:15px}#known::after{content:"";display:block;height:6px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--good) calc(var(--k,0)*100%),var(--line) 0)}
@@ -90,8 +90,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);margin:0}
 #weak:not(:empty){margin-top:22px}#weak h3{font-size:18px;margin:0 0 8px}
 #weak button{background:var(--bg);margin:0 8px 8px 0;text-align:left;padding:8px 14px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:12px}
-  #stage{max-width:min(100%,60svh);justify-self:center}h1{font-size:19px}h2{font-size:22px;margin-bottom:8px}
-  #modes{gap:0}#modes button{flex:1 0 auto;padding:0 11px;font-size:15px;white-space:nowrap}#panel{padding:10px 14px 14px}#acts{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#acts{gap:5px}#acts button{flex:1 0 auto;padding:0 6px;font-size:15px;white-space:nowrap}#acts a{font-size:14px;line-height:1.1;padding:0 2px}#say{min-height:120px}#nav{margin:0 0 14px;gap:5px}#nav button{padding:0!important;flex:1 1 0!important}#nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.strip{min-height:28px;font-size:14px}}
+  #stage{max-width:min(100%,max(290px,calc(100svh - 338px)));justify-self:center}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .wrap:first-child{flex-wrap:nowrap;align-items:center;min-height:40px}#stats{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header{padding-top:max(6px,env(safe-area-inset-top))}#modes{padding-top:4px}h2{font-size:22px;margin-bottom:8px}
+  #modes{gap:0}#modes button{flex:1 0 auto;padding:0 11px;font-size:15px;white-space:nowrap}#panel{padding:10px 14px 14px}#go{margin:0 0 12px;gap:5px}#acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;padding-bottom:3px}#next{padding:0 12px;font-size:15px}#acts button{flex:1 0 auto;padding:0 6px;font-size:15px;white-space:nowrap}#acts a{font-size:14px;line-height:1.1;padding:0 2px}#say{min-height:120px}#nav{margin:0 0 14px;gap:5px}#nav button{padding:0!important;flex:1 1 0!important}#nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.strip{min-height:28px;font-size:14px}}
 .fine a{color:inherit}
 /* Full screen: words on top, board in the middle, engine at the side, buttons at the bottom. --b is the side of the board. */
 body.full{overflow:hidden}body.full header,body.full #progress,body.full #filters,body.full .strip{display:none}
@@ -117,7 +117,7 @@ body.full #engine{display:block;background:var(--card);border-radius:8px;padding
 #lines{list-style:none;margin:8px 0 0;padding:0;font-variant-numeric:tabular-nums}#lines li{display:flex;gap:9px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font-size:15px}#lines b{flex:none;min-width:48px;text-align:center;background:#f4f3f1;color:#222;border-radius:4px;font-size:14px;padding:0 5px}#lines b.neg{background:#111;color:#fff}#lines span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #enote{margin:8px 0;color:var(--soft);font-size:15px}#enote:empty{display:none}
 body.full #moves{flex:1 1 0;min-height:0;max-height:none;margin:0;background:var(--card);border-radius:8px;padding:10px 14px}
-body.full #nav{grid-area:nav;margin:0;align-self:start}body.full #acts{grid-area:acts;margin:0;align-content:start;align-self:start}body.full #acts{flex-wrap:nowrap}body.full #acts a{font-size:14px;line-height:1.1}body.full #acts button{flex:1 1 auto;padding:0 6px;font-size:15px;white-space:nowrap}
+body.full #nav{grid-area:nav;margin:0;align-self:start}body.full #go{grid-area:acts;margin:0;align-self:start}body.full #acts{flex-wrap:nowrap}body.full #acts a{font-size:14px;line-height:1.1}body.full #acts button{flex:1 1 auto;padding:0 6px;font-size:15px;white-space:nowrap}
 @media(max-width:760px){body.full main{--b:min(calc(100vw - 34px),calc(100dvh - 350px));grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--b) 52px 47px 44px;grid-template-areas:"text" "board" "side" "acts" "nav";align-content:stretch;gap:8px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
   body.full #text{padding:8px 12px}body.full #task{font-size:16px;flex:1 0 100%;padding-right:52px;min-height:32px;align-content:center}body.full #steps{margin:0 48px 0 0!important;flex-basis:calc(100% - 48px)}body.full #full{margin:6px 6px 0 0;width:44px;padding:0;justify-content:center}#full span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.full #where{display:none}body.full #frame{justify-content:center;gap:6px}
   body.full #engine{min-height:0;height:52px;overflow:hidden;padding:4px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:center}#engine .head{display:contents}#engine .head>b,#deep{display:none}#eng{grid-column:3;grid-row:1}
@@ -128,3 +128,16 @@ body.full #nav{grid-area:nav;margin:0;align-self:start}body.full #acts{grid-area
 @media(prefers-reduced-motion:reduce){#bar i,#eng::after{transition:none}}
 
 @media(max-width:760px){#frame{gap:4px}#bar{width:16px}#bar b{font-size:8px}}
+
+/* The coach's bubble. Its height is fixed: longer words get smaller type, and the board stays where it is. */
+#talk{display:flex;gap:12px;align-items:flex-start;height:108px;margin-bottom:12px}
+#coachman{flex:none;width:44px;height:44px;border-radius:50%;background:var(--dark);display:grid;place-items:center}#coachman svg{width:36px;height:36px}
+#bubble{position:relative;flex:1;min-height:44px;max-height:100%;overflow-y:auto;background:#fff;color:#2b2926;border-radius:10px;border-top-left-radius:2px;padding:9px 13px;font-size:15.5px;line-height:1.35;scrollbar-width:thin;transform-origin:0 20px}
+#bubble p{margin:0 0 4px}#bubble p:last-child{margin:0}#bubble.small{font-size:13.5px;line-height:1.28;padding:7px 11px}#bubble.small p{margin-bottom:2px}
+#bubble .head{display:flex;align-items:center;gap:7px}#bubble .head b{font-weight:800}#bubble .head span{margin-left:auto;flex:none;font-weight:700;font-size:.9em;color:#5c5955;font-variant-numeric:tabular-nums}
+.tag{flex:none;width:20px;height:20px;border-radius:50%;color:#fff;font:800 12px/20px Figtree,sans-serif;text-align:center;letter-spacing:-.05em}
+#bubble .mv .chip{margin-top:3px}
+@media(max-width:760px){#talk{gap:8px;height:116px;margin-bottom:6px;align-items:flex-end}#bubble{min-height:36px;border-radius:10px 10px 10px 2px;transform-origin:0 100%}#coachman{width:34px;height:34px}#coachman svg{width:28px;height:28px}#bubble{padding:7px 11px;font-size:14.5px;line-height:1.3}#toprow{margin-bottom:2px}}
+body.full #talk{grid-area:text;align-self:start;margin:0;z-index:2;width:40%;height:100%}body.full #text{margin-left:calc(40% + 14px)}
+@media(max-width:760px),(max-height:520px) and (min-width:560px){body.full #talk{width:auto;height:92px;margin-right:52px}body.full #text{margin:98px 0 0}body.full #task{padding-right:0!important}body.full #steps{margin-right:0!important;flex-basis:100%!important}}
+@media(max-height:520px) and (min-width:560px){body.full #talk{height:80px;margin-right:0}body.full #text{margin-top:86px}}
