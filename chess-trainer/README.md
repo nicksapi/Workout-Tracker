@@ -53,7 +53,7 @@ hosted copy opens offline after the first visit. Run it again after the page or 
 The coach's bubble (`tell()` in `app.js`) shows what just happened: every part of a message with the class `talk` goes there, the rest into the text.
 *Next* has its own place beside the other buttons; in Learn it opens the next chapter.
 
-Every tab has its own timer for the day (`tick()` in `app.js`), kept in localStorage; `AIM` holds the shares to aim for.
+Every tab has its own timer for the day (`tick()` in `app.js`), kept in the viewer's own record (`data/users/<id>/time`) and in localStorage; `AIM` holds the shares to aim for.
 
 ## Add or change positions
 

@@ -21,7 +21,7 @@ const CYCLE = ['win', 'threat', 'opening', 'transform', 'defense', 'endgame'];
 const KEY = 'chess-trainer-v1';
 let S = { mode: 'all', fam: '', side: '', ends: true, sound: true, eng: true, co: { key: 'sic', how: 'learn' }, turn: 0, streak: 0, best: 0, rec: {}, streakT: 0 };   // streakT: when a position was last finished
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
-let cloud = null, timer = 0;
+let cloud = null, timer = 0, timeDoc = null;
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
   if (cloud) { clearTimeout(timer); timer = setTimeout(push, 1500); }
@@ -38,7 +38,8 @@ async function connect() {
     if (!window.claude?.use) return;
     const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
     if (!db || !user) return;
-    const doc = db.doc('data/users/' + await user.id() + '/progress'), snap = await doc.get();
+    const mine = 'data/users/' + await user.id(); timeDoc = db.doc(mine + '/time'); syncTime();
+    const doc = db.doc(mine + '/progress'), snap = await doc.get();
     if (snap.metadata?.fromCache) return;
     if (snap.exists) {
       const d = snap.data();
@@ -768,35 +769,54 @@ const phone = matchMedia('(max-width:760px)'), place = () => { const small = pho
 phone.onchange = place; place(); $('coachman').innerHTML = `<svg viewBox="0 0 45 45">${PIECES.wn}</svg>`;
 function modes() {
   $('modes').replaceChildren(...[['all', 'Cycle all'], ['coach', 'Openings coach'], ...CYCLE.map(c => [c, CATS[c][0]])].map(([k, t]) => {
-    const b = document.createElement('button'); b.textContent = t; b.dataset.mode = k; b.setAttribute('aria-pressed', S.mode === k); b.onclick = () => { tick(); S.mode = k; S.turn = 0; save(); modes(); clock(); next(); }; return b;
+    const b = document.createElement('button'); b.textContent = t; b.dataset.mode = k; b.setAttribute('aria-pressed', S.mode === k); b.onclick = () => { tick(); S.mode = k; S.turn = 0; save(); modes(); clock(); syncTime(); next(); }; return b;
   }));
   document.body.classList.toggle('coach', S.mode === 'coach'); $('coach').hidden = S.mode !== 'coach'; $('filters').hidden = S.mode === 'coach';
   const on = $('modes').querySelector('[aria-pressed=true]'); $('modes').scrollLeft = on.offsetLeft - $('modes').offsetLeft - 60;
 }
 /* ---------- timer: every tab has its own clock for the day. It stops by itself while the page is hidden or untouched for five minutes. ---------- */
 const AIM = { win: 35, threat: 25, endgame: 15, coach: 15, transform: 5, defense: 5 }, IDLE = 3e5, today = () => { const d = new Date(Date.now() - 4 * 36e5); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };       // a day ends at four in the morning
-let T = { d: today(), t: {}, off: false }, ticked = Date.now(), touched = Date.now(), before = null, undoing = 0;
-try { const x = JSON.parse(localStorage.getItem(KEY + '-time') || 'null'); if (x && x.d === T.d && x.t) T = { d: x.d, t: x.t, off: !!x.off }; } catch {}
+/* The day's time is kept in the viewer's own record, because some apps empty localStorage when the page is closed. Every opening of the page is a
+   sitting with its own entry in T.p, [when it last changed, { tab: ms }], and only that page changes it. So saving twice or from two devices never counts
+   time double. A reset writes a negative share that cancels the other sittings. T.oa is when the timer was last paused or started. */
+const ME = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), fresh = () => ({ d: today(), p: { [ME]: [0, {}] }, off: false, oa: 0 });
+let T = fresh(), ticked = Date.now(), touched = Date.now(), before = null, undoing = 0, syncing = false, synced = false, sent = 0; const born = Date.now();
+try { const x = JSON.parse(localStorage.getItem(KEY + '-time') || 'null'); if (x && x.d === T.d) { if (x.p) { Object.assign(T.p, x.p); T.off = !!x.off; T.oa = x.oa || 0; } else if (x.t) T.p.first = [1, x.t]; } } catch {}
+const own = () => T.p[ME][1], others = k => Object.entries(T.p).reduce((a, [id, e]) => id === ME ? a : a + (e[1][k] || 0), 0), spent = k => Math.max(0, others(k) + (own()[k] || 0)), changed = () => { T.p[ME][0] = Date.now(); };
 const keepTime = () => { try { localStorage.setItem(KEY + '-time', JSON.stringify(T)); } catch {} }, spell = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
+const within = (p, ms = 8000) => Promise.race([p, new Promise((_, no) => setTimeout(no, ms, new Error('slow')))]);
+async function syncTime() {
+  if (!timeDoc || syncing) return; syncing = true; const d = T.d;
+  try {
+    const snap = await within(timeDoc.get()); if (T.d !== d || snap.metadata?.fromCache) return; const c = snap.exists ? snap.data() : null;
+    if (c && c.d === d) {
+      for (const [id, e] of Object.entries(c.p || {})) if (id !== ME && (!T.p[id] || T.p[id][0] < e[0])) T.p[id] = [e[0], { ...e[1] }];
+      if ((c.oa || 0) > T.oa) { T.oa = c.oa; T.off = !!c.off; if (!synced && T.off) T.p[ME] = [0, {}]; }       // it was paused when the page was closed
+    }
+    synced = true; clock(); keepTime(); const at = Math.max(T.oa, ...Object.values(T.p).map(e => e[0])); if (at > sent) { await within(timeDoc.set(JSON.parse(JSON.stringify(T)))); sent = at; }
+  } catch {} finally { syncing = false; }
+}
+function add(gone) { if (!T.off && Date.now() - touched < IDLE && gone > 0) { own()[S.mode] = (own()[S.mode] || 0) + Math.min(gone, 3000); changed(); } }       // a long gap means the device slept
 function tick() {
-  const now = Date.now(), gone = now - ticked; ticked = now; if (T.d !== today()) { T = { d: today(), t: {}, off: false }; before = null; }
-  if (!T.off && !document.hidden && now - touched < IDLE && gone > 0) T.t[S.mode] = (T.t[S.mode] || 0) + Math.min(gone, 3000);       // a long gap means the device slept
+  const now = Date.now(), gone = now - ticked; ticked = now; if (T.d !== today()) { T = fresh(); before = null; sent = 0; }
+  if (!document.hidden) add(gone);
 }
 function clock() {
-  const ms = T.t[S.mode] || 0, name = S.mode === 'all' ? 'Cycle all' : S.mode === 'coach' ? 'Openings coach' : CATS[S.mode][0], p = $('pause'), z = $('zero'), t = spell(ms); if (p.lastElementChild.textContent !== t) p.lastElementChild.textContent = t;
-  p.classList.toggle('off', T.off); p.title = `${T.off ? 'Start' : 'Pause'} the timer for ${name}`; p.setAttribute('aria-label', `${p.title}, ${t} today`); z.textContent = before ? 'Undo' : 'Reset'; z.title = before ? 'Undo the reset' : `Reset the timer for ${name}`; z.setAttribute('aria-label', z.title); z.disabled = !before && !ms; times();
+  const wait = !!window.claude?.use && !synced && Date.now() - born < 6000, ms = spent(S.mode), name = S.mode === 'all' ? 'Cycle all' : S.mode === 'coach' ? 'Openings coach' : CATS[S.mode][0], p = $('pause'), z = $('zero'), t = wait ? '…' : spell(ms); if (p.lastElementChild.textContent !== t) p.lastElementChild.textContent = t;
+  p.classList.toggle('off', T.off); p.title = `${T.off ? 'Start' : 'Pause'} the timer for ${name}`; p.setAttribute('aria-label', `${p.title}, ${t} today`); z.textContent = before ? 'Undo' : 'Reset'; z.title = before ? 'Undo the reset' : `Reset the timer for ${name}`; z.setAttribute('aria-label', z.title); z.disabled = wait || !before && !ms; if (!wait) times();
 }
 function times() {                                                   // the day's split beside the one worth aiming for
-  const rows = [...Object.keys(AIM), 'opening', 'all'].filter(k => AIM[k] || T.t[k] >= 1000), sum = rows.reduce((a, k) => a + (T.t[k] || 0), 0), name = k => k === 'all' ? 'Cycle all' : k === 'coach' ? 'Openings coach' : CATS[k][0];
-  const html = `<h3>Time today: ${spell(sum)}</h3><dl>${rows.map(k => { const pc = sum ? Math.round((T.t[k] || 0) / sum * 100) : 0; return `<dt>${name(k)}</dt><dd><span class="bar"><i style="width:${pc}%"></i>${AIM[k] ? `<u style="left:${AIM[k]}%"></u>` : ''}</span><b>${spell(T.t[k] || 0)}</b><em>${pc}%${AIM[k] ? `, aim ${AIM[k]}%` : ''}</em></dd>`; }).join('')}</dl>`;
-  const box = $('times'); if (box.dataset.h === html) return; box.dataset.h = html; box.innerHTML = html + `<button${sum ? '' : ' disabled'}>Reset all timers</button><p class="fine">The line in each bar marks the share to aim for. The timers start again every day and are kept on this device.</p>`; box.querySelector('button').onclick = () => wipe(null);
+  const rows = [...Object.keys(AIM), 'opening', 'all'].filter(k => AIM[k] || spent(k) >= 1000), sum = rows.reduce((a, k) => a + spent(k), 0), name = k => k === 'all' ? 'Cycle all' : k === 'coach' ? 'Openings coach' : CATS[k][0];
+  const html = `<h3>Time today: ${spell(sum)}</h3><dl>${rows.map(k => { const pc = sum ? Math.round(spent(k) / sum * 100) : 0; return `<dt>${name(k)}</dt><dd><span class="bar"><i style="width:${pc}%"></i>${AIM[k] ? `<u style="left:${AIM[k]}%"></u>` : ''}</span><b>${spell(spent(k))}</b><em>${pc}%${AIM[k] ? `, aim ${AIM[k]}%` : ''}</em></dd>`; }).join('')}</dl>`, note = synced ? 'kept with your record, so closing the page does not clear them' : 'kept on this device';
+  const box = $('times'); if (box.dataset.h === html + note) return; box.dataset.h = html + note; box.innerHTML = html + `<button${sum ? '' : ' disabled'}>Reset all timers</button><p class="fine">The line in each bar marks the share to aim for. The timers start again every day at four in the morning and are ${note}.</p>`; box.querySelector('button').onclick = () => wipe(null);
 }
-function wipe(k) { tick(); before = { ...T.t }; if (k) delete T.t[k]; else T.t = {}; clearTimeout(undoing); undoing = setTimeout(() => { before = null; clock(); }, 8000); keepTime(); clock(); }
-$('pause').onclick = () => { tick(); T.off = !T.off; keepTime(); clock(); };
-$('zero').onclick = () => { if (before) { tick(); T.t = before; before = null; clearTimeout(undoing); keepTime(); clock(); } else wipe(S.mode); };
+function settled() { keepTime(); clock(); syncTime(); }
+function wipe(k) { tick(); before = { ...own() }; for (const x of k ? [k] : [...Object.keys(CATS), 'coach', 'all']) { const o = others(x); if (o) own()[x] = -o; else delete own()[x]; } changed(); clearTimeout(undoing); undoing = setTimeout(() => { before = null; clock(); }, 8000); settled(); }
+$('pause').onclick = () => { tick(); T.off = !T.off; T.oa = Date.now(); settled(); };
+$('zero').onclick = () => { if (before) { tick(); T.p[ME][1] = before; changed(); before = null; clearTimeout(undoing); settled(); } else wipe(S.mode); };
 for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) addEventListener(e, () => { touched = Date.now(); }, { passive: true, capture: true });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { const now = Date.now(), gone = now - ticked; ticked = now; if (!T.off && now - touched < IDLE && gone > 0) T.t[S.mode] = (T.t[S.mode] || 0) + Math.min(gone, 3000); keepTime(); } else { ticked = touched = Date.now(); tick(); clock(); } });
-addEventListener('pagehide', keepTime); let beats = 0; setInterval(() => { tick(); clock(); if (++beats % 5 === 0) keepTime(); }, 1000); clock();
+document.addEventListener('visibilitychange', () => { if (document.hidden) { const now = Date.now(), gone = now - ticked; ticked = now; add(gone); keepTime(); } else { ticked = touched = Date.now(); tick(); clock(); } syncTime(); });
+addEventListener('pagehide', () => { keepTime(); syncTime(); }); let beats = 0; setInterval(() => { tick(); clock(); if (++beats % 5 === 0) keepTime(); if (beats % 10 === 0 && (T.p[ME][0] > sent || !synced)) syncTime(); }, 1000); clock();
 function ideas() {
   const l = Object.entries(S.con || {}).filter(([k, c]) => c.n >= 3 && Insight.keys.includes(k)).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 5).filter(([, c]) => c.ok < c.n);
   $('ideas').innerHTML = l.length ? `<h3>Concepts you miss most</h3><dl>${l.map(([k, c]) => `<dt>${esc(Insight.name(k))} <span>${c.ok} of ${c.n} found</span></dt><dd>${esc(Insight.rule(k))}</dd>`).join('')}</dl>` : '';
