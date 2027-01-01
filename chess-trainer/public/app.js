@@ -762,17 +762,41 @@ $('sound').onclick = () => { S.sound = !S.sound; snd(); save(); };
 addEventListener('keydown', e => {
   if (!G || /SELECT|INPUT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'ArrowLeft') go(G.view - 1); else if (e.key === 'ArrowRight') go(G.view + 1);
-  else if (e.key === 'h' && !G.wait) hint(); else if (e.key === 'n' && (G.done || G.free && !G.win)) $('next').click(); else if (e.key === 't') takeBack(); else if (e.key === 'f') $('flip').click(); else if (e.key === 'r') $('replay').click(); else if (e.key === 'z') $('full').click(); else if (e.key === 'Escape') setFull(false);
+  else if (e.key === 'h' && !G.wait) hint(); else if (e.key === 'n' && (G.done || G.free && !G.win)) $('next').click(); else if (e.key === 't') takeBack(); else if (e.key === 'f') $('flip').click(); else if (e.key === 'r') $('replay').click(); else if (e.key === 'z') $('full').click(); else if (e.key === 'p') $('pause').click(); else if (e.key === 'Escape') setFull(false);
 });
-const phone = matchMedia('(max-width:760px)'), place = () => { const small = phone.matches; small ? $('stage').prepend($('talk')) : $('panel').prepend($('talk')); small && !full ? $('stats').after($('full')) : $('toprow').append($('full')); if (small) { $('side').after($('nav')); $('panel').prepend($('go')); $('text').after($('coach')); } else { $('text').before($('coach')); $('stage').append($('nav')); $('text').after($('go')); } fit(); };   // on a phone the buttons and then the text come right under the board
+const phone = matchMedia('(max-width:760px)'), place = () => { const small = phone.matches; small ? $('stage').prepend($('talk')) : $('panel').prepend($('talk')); small && !full ? $('stats').after($('full')) : $('toprow').append($('full')); full ? $('nav').append($('clock')) : $('stats').after($('clock')); if (small) { $('side').after($('nav')); $('panel').prepend($('go')); $('text').after($('coach')); } else { $('text').before($('coach')); $('stage').append($('nav')); $('text').after($('go')); } fit(); };   // on a phone the buttons and then the text come right under the board
 phone.onchange = place; place(); $('coachman').innerHTML = `<svg viewBox="0 0 45 45">${PIECES.wn}</svg>`;
 function modes() {
   $('modes').replaceChildren(...[['all', 'Cycle all'], ['coach', 'Openings coach'], ...CYCLE.map(c => [c, CATS[c][0]])].map(([k, t]) => {
-    const b = document.createElement('button'); b.textContent = t; b.dataset.mode = k; b.setAttribute('aria-pressed', S.mode === k); b.onclick = () => { S.mode = k; S.turn = 0; save(); modes(); next(); }; return b;
+    const b = document.createElement('button'); b.textContent = t; b.dataset.mode = k; b.setAttribute('aria-pressed', S.mode === k); b.onclick = () => { tick(); S.mode = k; S.turn = 0; save(); modes(); clock(); next(); }; return b;
   }));
   document.body.classList.toggle('coach', S.mode === 'coach'); $('coach').hidden = S.mode !== 'coach'; $('filters').hidden = S.mode === 'coach';
   const on = $('modes').querySelector('[aria-pressed=true]'); $('modes').scrollLeft = on.offsetLeft - $('modes').offsetLeft - 60;
 }
+/* ---------- timer: every tab has its own clock for the day. It stops by itself while the page is hidden or untouched for five minutes. ---------- */
+const AIM = { win: 35, threat: 25, endgame: 15, coach: 15, transform: 5, defense: 5 }, IDLE = 3e5, today = () => { const d = new Date(Date.now() - 4 * 36e5); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };       // a day ends at four in the morning
+let T = { d: today(), t: {}, off: false }, ticked = Date.now(), touched = Date.now(), before = null, undoing = 0;
+try { const x = JSON.parse(localStorage.getItem(KEY + '-time') || 'null'); if (x && x.d === T.d && x.t) T = { d: x.d, t: x.t, off: !!x.off }; } catch {}
+const keepTime = () => { try { localStorage.setItem(KEY + '-time', JSON.stringify(T)); } catch {} }, spell = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
+function tick() {
+  const now = Date.now(), gone = now - ticked; ticked = now; if (T.d !== today()) { T = { d: today(), t: {}, off: false }; before = null; }
+  if (!T.off && !document.hidden && now - touched < IDLE && gone > 0) T.t[S.mode] = (T.t[S.mode] || 0) + Math.min(gone, 3000);       // a long gap means the device slept
+}
+function clock() {
+  const ms = T.t[S.mode] || 0, name = S.mode === 'all' ? 'Cycle all' : S.mode === 'coach' ? 'Openings coach' : CATS[S.mode][0], p = $('pause'), z = $('zero'), t = spell(ms); if (p.lastElementChild.textContent !== t) p.lastElementChild.textContent = t;
+  p.classList.toggle('off', T.off); p.title = `${T.off ? 'Start' : 'Pause'} the timer for ${name}`; p.setAttribute('aria-label', `${p.title}, ${t} today`); z.textContent = before ? 'Undo' : 'Reset'; z.title = before ? 'Undo the reset' : `Reset the timer for ${name}`; z.setAttribute('aria-label', z.title); z.disabled = !before && !ms; times();
+}
+function times() {                                                   // the day's split beside the one worth aiming for
+  const rows = [...Object.keys(AIM), 'opening', 'all'].filter(k => AIM[k] || T.t[k] >= 1000), sum = rows.reduce((a, k) => a + (T.t[k] || 0), 0), name = k => k === 'all' ? 'Cycle all' : k === 'coach' ? 'Openings coach' : CATS[k][0];
+  const html = `<h3>Time today: ${spell(sum)}</h3><dl>${rows.map(k => { const pc = sum ? Math.round((T.t[k] || 0) / sum * 100) : 0; return `<dt>${name(k)}</dt><dd><span class="bar"><i style="width:${pc}%"></i>${AIM[k] ? `<u style="left:${AIM[k]}%"></u>` : ''}</span><b>${spell(T.t[k] || 0)}</b><em>${pc}%${AIM[k] ? `, aim ${AIM[k]}%` : ''}</em></dd>`; }).join('')}</dl>`;
+  const box = $('times'); if (box.dataset.h === html) return; box.dataset.h = html; box.innerHTML = html + `<button${sum ? '' : ' disabled'}>Reset all timers</button><p class="fine">The line in each bar marks the share to aim for. The timers start again every day and are kept on this device.</p>`; box.querySelector('button').onclick = () => wipe(null);
+}
+function wipe(k) { tick(); before = { ...T.t }; if (k) delete T.t[k]; else T.t = {}; clearTimeout(undoing); undoing = setTimeout(() => { before = null; clock(); }, 8000); keepTime(); clock(); }
+$('pause').onclick = () => { tick(); T.off = !T.off; keepTime(); clock(); };
+$('zero').onclick = () => { if (before) { tick(); T.t = before; before = null; clearTimeout(undoing); keepTime(); clock(); } else wipe(S.mode); };
+for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) addEventListener(e, () => { touched = Date.now(); }, { passive: true, capture: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { const now = Date.now(), gone = now - ticked; ticked = now; if (!T.off && now - touched < IDLE && gone > 0) T.t[S.mode] = (T.t[S.mode] || 0) + Math.min(gone, 3000); keepTime(); } else { ticked = touched = Date.now(); tick(); clock(); } });
+addEventListener('pagehide', keepTime); let beats = 0; setInterval(() => { tick(); clock(); if (++beats % 5 === 0) keepTime(); }, 1000); clock();
 function ideas() {
   const l = Object.entries(S.con || {}).filter(([k, c]) => c.n >= 3 && Insight.keys.includes(k)).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 5).filter(([, c]) => c.ok < c.n);
   $('ideas').innerHTML = l.length ? `<h3>Concepts you miss most</h3><dl>${l.map(([k, c]) => `<dt>${esc(Insight.name(k))} <span>${c.ok} of ${c.n} found</span></dt><dd>${esc(Insight.rule(k))}</dd>`).join('')}</dl>` : '';
@@ -780,7 +804,7 @@ function ideas() {
 function stats() {
   ideas();
   const rs = Object.entries(S.rec).filter(([k]) => k[1] !== ':'), n = rs.reduce((a, [, r]) => a + r.n, 0);
-  $('stats').textContent = n ? `${n} played · streak ${S.streak} · best ${S.best}` : `${all.length} positions`; if (loaded) $('stats').textContent += ' · Ready offline';
+  $('stats').innerHTML = `<span>${n ? `${n} played · streak ${S.streak}<s> · best ${S.best}</s>` : `${all.length} positions`}</span>`; if (loaded) { const i = document.createElement('i'); i.textContent = ' · Ready offline'; $('stats').append(i); }
   $('bars').innerHTML = CYCLE.map(c => {
     const ps = all.filter(p => p.cat === c), seen = ps.filter(p => S.rec[p.id]), t = seen.reduce((a, p) => a + S.rec[p.id].n, 0), ok = seen.reduce((a, p) => a + S.rec[p.id].ok, 0), pc = t ? Math.round(ok / t * 100) : 0;
     return `<div><strong>${t ? pc + '%' : '–'}</strong><b>${CATS[c][0]}</b><div class="bar"><i style="width:${pc}%"></i></div><p>${t ? 'solved without a mistake, ' : ''}${seen.length} of ${ps.length} positions seen</p></div>`;
