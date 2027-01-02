@@ -1,5 +1,6 @@
 # The openings coach. "= key | title | side | root moves" starts a course. "## title | moves" starts a chapter (most specific wins).
 # big: what both sides want. next: the plan after the opening. "> moves" is a line to include, with {reasons}. skip: replies that belong to another course.
+# A reply can carry how often it is met, in percent, where the player's own games are too few to tell: Nf6%27.
 
 = sic | Sicilian Defense | b | e4 c5
 intro: You answer 1.e4 with a wing pawn, so the position is unbalanced from the first move. The backbone here is one setup you can use against almost everything: ...Nc6, ...g6, ...Bg7 and ...Nf6, with the ...d5 break when White is not ready for it. It is the same bishop you use in the King's Indian.
@@ -168,6 +169,113 @@ next: Get the light bishop out, then ...e6 and ...c5. Trade White's d3 bishop, b
 > d4 d5 e3 Nf6 c4 e6
 > d4 d5 Nc3 Nf6 Bf4 a6
 > d4 d5 Nc3 Nf6 Bg5 Nbd7
+
+= sco | Scotch Game | w | e4 e5 Nf3
+intro: You open the centre on move three, before Black is ready. You get free bishops, a knight in the middle and clear plans, and the quiet positions of the Four Knights are gone. The price is that e4 and the d4 knight need care in the first moves. This course covers 2...Nc6 and the Petrov. The Philidor and the weak second moves are played the same way as before, so you find them under Three and Four Knights.
+skip: d6 f6 d5 f5 Qe7 Qf6 Bd6 Bc5
+
+## Scotch, 3...exd4 | e4 e5 Nf3 Nc6 d4 exd4
+big: The d-pawn for the e-pawn. You have the only pawn in the centre, more space and two open bishops. Black has no weaknesses and attacks your d4 knight and your e4 pawn to catch up.
+next: Guard what Black attacks with a developing move, castle, and put a rook on the open d-file or e-file.
+> e4 e5 Nf3 Nc6%90 d4 {The Scotch. You open the centre at once and both your bishops get free.} exd4%75 {The normal answer. Anything else leaves you with a better centre.} Nxd4 {The knight stands well in the middle and looks at f5, b5 and c6.}
+
+## Scotch Four Knights, 4...Nf6 | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6
+big: Black attacks e4. It shares a name with the Four Knights, but the centre is open and your pieces come out fast. After the trade on c6 Black gets the half-open b-file and plays ...d5. You castle and press against f6, c6 and c5.
+next: Castle, Bg5 and Qf3 against the f6 knight, then rooks to e1 and d1. In an ending Black's queenside pawns are easier to attack than yours.
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6%27 {Attacks e4.} Nc3 {Protects e4 and develops.} Bb4%45 {Pins the knight, so e4 is attacked again.} Nxc6 {Trade first. If you play Bd3 at once, the d4 knight is lost.} bxc6 Bd3 {Now e4 is safe and you can castle.} d5%60 {Black gets rid of your centre pawn.} exd5 {Opens the e-file before Black has castled.} cxd5%70 O-O {Your king is safe, and a rook can go to e1.} O-O Bg5 {Pins the f6 knight, which guards d5.} c6 {Supports d5.} Qf3 {Adds pressure on the pinned knight.} Be7 Rae1 {All your pieces play. Next come Nd1 or Ne2 and pressure on c6.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 O-O%30 O-O d6%40 Bg5 {Pins the knight. Black has to spend a move on ...h6.} h6 Bh4 {Keep the pin.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5 Qe7+%8 Qe2 {Blocks the check and offers a trade. With queens off, the d5 pawn breaks up Black's pawns.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5 Nxd5%20 O-O {Black's king is still in the centre, so your lead in development counts.} Nxc3 bxc3 {Attacks the b4 bishop. Re1+ is coming.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 dxc6%15 Qxd8+ {Black can no longer castle.} Kxd8 Bd2 {Breaks the pin, so e4 is protected again. You have the healthy pawn majority on the kingside.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bc5%15 Be3 {Protects d4 and sets a trap: Nxc6 would uncover your attack on the c5 bishop.} Bb6%40 Qd2 {Clears the way to castle long.} O-O O-O-O {With kings on opposite sides, you push the f-, g- and h-pawns.} Re8 f3 {Holds e4, and g4 can follow.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bc5 Be3 O-O%35 Nxc6 {The trap works: the e3 bishop now attacks the one on c5.} bxc6 Bxc5 {You have won a bishop.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Nxd4%20 Qxd4 {The queen is strong in the middle, because Black has no knight left to chase it.} d6 Bg5 {Develops and pins the knight.} Be7 O-O-O {King safe, rook on the d-file. Now e5 is a threat.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Nxe4%3 Nxe4 {Take it. Black wins the piece back, but falls behind.} Qe7 {Pins the knight on e4.} f3 {Protects the knight.} d5 Bb5 {Pins the c6 knight and prepares to castle.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 d6%12 Bb5 {Pins the knight, so Nxc6 is a threat.} Bd7 O-O {King first. The pressure on c6 stays.} Be7 Nxc6 {Black ends up with doubled c-pawns, because you can take again after ...Bxc6.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Be7%5 Bf4 {Develops, keeps e5 in reserve and prepares to castle long.} d6 Qd2 {Long castling is next.}
+
+## Scotch, 4...Bc5 | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5
+big: Black attacks the d4 knight with the bishop and often adds the queen on f6. You protect it with Be3, and the two bishops face each other. Whoever moves carelessly here loses a piece, and it is usually Black.
+next: Hold d4 with c3, play Bc4 and castle. Then f4 or Nb5 gains time on Black's pieces. Keep checking whether Nxc6 wins the c5 bishop.
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5%20 {Attacks the knight.} Be3 {Protects the knight and threatens Nxc6 followed by Bxc5.} Qf6%20 {Adds a third attacker and steps out of the trap.} c3 {Now d4 holds.} Nge7%70 Bc4 {An active square, and you are ready to castle.} O-O O-O {Both sides are developed. You have the better centre.} Bb6 Na3 {Heads for b5 or c2.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5%25 Be2 {Keep the bishop. f4 will chase the knight.} Qg6 O-O {Offers e4, because after ...Qxe4 your bishops and rooks come in with tempo.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6%18 {Looks natural, but it is a mistake.} Nxc6 {Uncovers the e3 bishop against c5.} bxc6 Bxc5 {You have won a bishop.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nxd4%22 Bxd4 Bxd4 Qxd4 {Your queen dominates the board and hits g7.} Qf6 e5 {Gains space and time.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Bxd4%10 Bxd4 {Black has given up the bishop pair.} Nxd4 Qxd4 {Hits g7 from the middle of the board.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Bb6%15 {Steps out of the trap.} Nf5 {Attacks g7 and offers to trade Black's best bishop.} Bxe3 Nxe3 Nf6 Nc3 {You have more space and a knight that can go to d5.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Bb6 Nf5 Qf6 Bxb6 {Trade first, then bring out the other knight. It eyes b5 and d5.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Bb6 Nf5 g6 Bxb6
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 d6%12 Nxc6 bxc6 Bxc5 dxc5 Qxd8+ {Takes away castling.} Kxd8 Nc3 {The doubled c-pawns are a target for the whole game.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qe7%3 Nc3 {The queen on e7 is a target for Nd5.}
+
+## Scotch, 4...Nxd4 | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4
+big: Black trades knights and brings your queen to the middle, where nothing can chase it. You are ahead in development with more space. Black hopes the trade makes the position easier to hold.
+next: Nc3, Bg5 or Bf4, and castle long. Then push e5 or start with f4 when Black castles short.
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4%27 Qxd4 {The queen is safe here, since Black's knight is gone.} d6%35 Nc3 Nf6 Bg5 {Pins the knight and prepares to castle long.} Be7 O-O-O {All your pieces point at Black's position. e5 is the threat.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Qf6%20 e5 {Do not trade on Black's terms. The pawn gains time.} Qb6 Qxb6 {Now the trade is good, because Black's pawns are split.} axb6 Nc3 {The knight goes to d5 or b5 and hits c7.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Ne7%12 Nc3 Nc6 Qe3 {Step away and keep the lead in development.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 c5%20 {Chases the queen, but leaves a hole on d5 and a weak d-pawn.} Qe5+ Qe7 Qxe7+ {The d-pawn stays weak for the whole ending.} Bxe7 Bf4 {Looks at d6, where the hole is.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6%12 e5 {The queen protects the pawn, so the knight has to run.} Qe7 Be3 {Breaks the pin on the e-file. Now the knight on f6 really is attacked.}
+
+## Scotch, 4...Qh4 | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4
+big: The queen comes out early to win the e4 pawn. Let her have it. You get a big lead in development, and Black usually loses the right to castle.
+next: Castle fast, attack c7 with Nb5 and put a rook on the e-file against the king.
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4%4 {Attacks e4, but the queen is out very early.} Nc3 {Development is worth more than the pawn.} Bb4%50 Be2 {Gives up e4 to castle quickly.} Qxe4 Nb5 {Attacks c7. That matters more than the pawn.} Bxc3+ bxc3 Kd8 {Protects c7, but Black cannot castle any more.} O-O {Your king is safe and Black's is not.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Nf6%20 O-O {You castle and do not worry about e4.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Nf6%30 g3 {Chases the queen with tempo.} Qh5 Qxh5 {With queens off, c7 is weak and nobody guards it.} Nxh5 Ndb5 {Attacks c7 with the threat of a fork on king and rook.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Nxd4%15 Qxd4
+
+## Scotch, other fourth moves | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nge7
+big: These moves are playable or slightly passive. You keep your centre and develop normally, and Black's pieces get in each other's way.
+next: Nc3, a bishop move that gains time, then castle. Long castling is often possible.
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qf6%6 Be3 {Protects the knight.} Bc5 c3
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qf6 Be3 Nxd4 Bxd4 {Attacks the queen.} Qg6 Nc3
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+%5 c3 {Gains time on the bishop and supports d4.} Bc5 Be3 Bb6 Nf5
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3 Ba5 Nxc6 {Black's pawns get worse, whichever way Black takes back.} bxc6 a4 {The idea is b4 and then a5, which traps the bishop.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 d6%6 Nc3 Nf6 Bb5 Bd7 O-O Be7 Nxc6
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 g6%2 Nc3 {Develop first.} Bg7 Be3 {Protects the knight against the g7 bishop.} Nf6 Nxc6 bxc6 e5 {Chases the knight back before Black can castle.} Ng8 f4 {Holds e5 and shuts in the g7 bishop.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nge7%3 Nc3 g6 Bg5 {The e7 knight is pinned and the dark squares are weak.} Bg7 Nd5 {Piles up on the pin and eyes a check on f6.}
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nge7 Nc3 Nxd4 Qxd4 Nc6 Qe3
+> e4 e5 Nf3 Nc6 d4 exd4 Nxd4 f6%1 Bc4 {Black weakened this diagonal, so the king cannot castle short.} Bc5 Qh5+ {The pawn on f6 opened this line.}
+
+## Scotch declined, 3...d6 | e4 e5 Nf3 Nc6 d4 d6
+big: Black keeps the e5 pawn and accepts less space. Nc3 supports your centre. You keep the tension and let Black decide. Black's f8 bishop is shut in for now.
+next: Bb5 to press on the pinned knight, castle, and use your space. Take on c6 when it wins e5 or splits the pawns.
+> e4 e5 Nf3 Nc6 d4 d6%9 {Solid, but a bit passive.} Nc3 {Keeps the centre and waits for Black to take.} exd4 Nxd4 Nf6 Bb5 Bd7 O-O Be7 Nxc6
+> e4 e5 Nf3 Nc6 d4 d6 Nc3 Bg4 Bb5 {Pins the c6 knight, so e5 is under real pressure.} exd4 Qxd4 {The queen can take, because the c6 knight is pinned.}
+> e4 e5 Nf3 Nc6 d4 d6 Nc3 Nf6 Bb5 {The pin makes dxe5 a threat.}
+
+## Scotch declined, other third moves | e4 e5 Nf3 Nc6 d4 Nf6
+big: Black avoids 3...exd4. Most of these moves lose a pawn, lose time or weaken the king, because e5 is attacked twice. Work out first what happens if you take on e5.
+next: Win the pawn or push d5 with tempo, then develop. You do not need an attack to be better here.
+> e4 e5 Nf3 Nc6 d4 Nxd4%4 Nxd4 exd4 Qxd4
+> e4 e5 Nf3 Nc6 d4 Nf6%4 dxe5 {Wins a pawn for now and attacks the knight.} Nxe4 Qe2 {Attacks the knight and keeps e5.} Nc5 Nc3
+> e4 e5 Nf3 Nc6 d4 Nf6 dxe5 Ng4 Bg5 {Develops with an attack on the queen before you lose e5.}
+> e4 e5 Nf3 Nc6 d4 f6%3 Bc4 {Black weakened this diagonal. The king will stay in the centre.} exd4 O-O Bc5 c3 {Open more lines. Black is not developed.}
+> e4 e5 Nf3 Nc6 d4 Bd6%1 Nc3 {The bishop blocks the d-pawn, so Black cannot develop easily.} exd4 Nxd4
+> e4 e5 Nf3 Nc6 d4 Qf6%1 d5 {Chases the knight before Black is developed.} Nd4 Nxd4 exd4 Bd3 {The d4 pawn is cut off and weak. Castle next.}
+> e4 e5 Nf3 Nc6 d4 d5%1 Nxe5 {Takes a pawn and attacks the c6 knight.} Nxe5 dxe5 dxe4 Qxd8+ Kxd8 Nc3 {Black's king is stuck in the centre and e4 is weak.}
+> e4 e5 Nf3 Nc6 d4 f5%1 Nxe5 {Black's king gets open.} Nxe5 dxe5 fxe4 Nc3 {Attacks e4 with a developing move.}
+> e4 e5 Nf3 Nc6 d4 Bb4+%1 c3 {Hits the bishop.} exd4 cxb4 {Wins a piece. The pawn on d4 is no answer.}
+> e4 e5 Nf3 Nc6 d4 Bb4+ c3 Ba5 d5 {Chases the knight away from e5.} Nce7 Nxe5 {A clean extra pawn.}
+
+## Petrov with 3.d4 | e4 e5 Nf3 Nf6
+big: Black attacks e4 and ignores e5. You answer in the same style as the Scotch and open the centre. The knight that lands on e4 is active, but it can also be attacked.
+next: Castle, play c4 against the d5 pawn and use the open e-file. Black wants to trade pieces and reach a level ending.
+> e4 e5 Nf3 Nf6%10 {The Petrov.} d4 {The Scotch idea again. It avoids the Four Knights.} Nxe4%50 Bd3 {Develops and attacks the knight.} d5%70 Nxe5 {Now your knight stands as well as Black's.} Nd7%50 Nxd7 Bxd7 O-O {King first. Re1 will put the e4 knight under pressure.} Bd6 c4 {Attacks the d5 pawn, the support of the e4 knight.} c6 cxd5 cxd5 Nc3 {Adds pressure to e4 and d5.}
+> e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Bd6%35 O-O O-O c4 {Undermines d5 and with it the e4 knight.}
+> e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nc6%15 Nxc6 bxc6 O-O {Black's c-pawns are doubled. Re1 and c4 come next.}
+> e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nf6%20 dxe5 {You have the pawn and time, because the knight has to move again.}
+> e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 Nc6%10 dxe5 {Take the pawn back and keep the knight on e4 under attack.} d5 exd6 Nxd6 O-O {Ready for Re1+.}
+> e4 e5 Nf3 Nf6 d4 exd4%25 e5 {Chases the knight.} Ne4%60 Qxd4 {Attacks the knight in the centre.} d5%75 exd6 {En passant. Otherwise the knight would be secure.} Nxd6 Nc3 Nc6 Qf4 {The queen stays active and clears the d-file for castling long.}
+> e4 e5 Nf3 Nf6 d4 exd4 e5 Ne4 Qxd4 Nc5%12 Nc3
+> e4 e5 Nf3 Nf6 d4 exd4 e5 Ne4 Qxd4 f5%12 exf6 {Opens the e-file towards the king.} Nxf6 Nc3
+> e4 e5 Nf3 Nf6 d4 exd4 e5 Qe7%15 Be2 {Breaks the pin and prepares to castle.} Ng4 O-O Ngxe5 Nxd4 {Black has a pawn, but the queen and king stand on your open e-file.}
+> e4 e5 Nf3 Nf6 d4 exd4 e5 Nd5%15 Qxd4 {Attacks the knight again.} Nb6 Nc3
+> e4 e5 Nf3 Nf6 d4 exd4 e5 Ng8%10 Qxd4 Nc6 Qe4
+> e4 e5 Nf3 Nf6 d4 d5%8 exd5 exd4 Bb5+ {Develops with check, so you gain time.} c6 dxc6 bxc6 Bc4
+> e4 e5 Nf3 Nf6 d4 d6%12 dxe5 Nxe4 Qd5 {Attacks the knight and looks at f7.} Nc5 Bg5 {Hits the queen and takes the lead in development.}
+> e4 e5 Nf3 Nf6 d4 Nc6%5 dxe5
 
 = kn | Three and Four Knights | w | e4 e5 Nf3
 intro: You develop both knights before deciding on a plan. Most opponents know less about it than about the Italian or Spanish. The Glek setup with g3 gives you a safe king, and several black replies already drop something.

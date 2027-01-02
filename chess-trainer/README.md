@@ -4,7 +4,7 @@ Puzzles for the parts of a game that tactics trainers skip. Each one starts from
 reach in normal openings, names the openings both sides played, explains the bigger picture, and then runs for about
 eight moves with a reason for every move by either side. The end says what comes next.
 
-- **Openings coach**: nine openings that match your own repertoire. *Learn* walks through the lines with both plans and lets you
+- **Openings coach**: ten openings that match your own repertoire. *Learn* walks through the lines with both plans and lets you
   choose the reply. *Drill* makes you play them against the replies you meet most. *Punish* starts right after a bad reply.
 - **Spot threats**: positions where you overlooked something. First show what your opponent wants, then answer it.
 - **Win it**: positions you were winning in your own games but did not win. Play them out until the win is safe.
@@ -88,7 +88,8 @@ bigger picture are in `content/openings.txt`. Then:
 
 The coach's repertoire is `content/coach.txt`: courses, chapters with both plans, and lines with reasons. The opponent's
 replies come from the lines plus what was met in the player's own games. `python3 tools/coach.py games.pkl [course]` builds
-it and warns when a repertoire move is clearly weaker than the best one.
+it and warns when a repertoire move is clearly weaker than the best one. A reply written as `Nf6%27` is met in
+27% of games; use it where the player has too few games of their own (the Scotch uses estimates).
 
 ### New games
 

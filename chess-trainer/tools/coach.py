@@ -36,17 +36,18 @@ def parse():
 
 class Course:
     def __init__(s, c):
-        s.c, s.me, s.rep, s.their, s.note, s.warn = c, c['side'] == 'w', {}, collections.defaultdict(list), {}, []
+        s.c, s.me, s.rep, s.their, s.note, s.warn = c, c['side'] == 'w', {}, collections.defaultdict(dict), {}, []
         s.nodes = 0; s.seen = {}
         for ln in c['lines']:
             b = chess.Board()
-            for san, why_ in ln:
+            for tok, why_ in ln:
+                san, _, pct = tok.partition('%')
                 try: m = b.parse_san(san)
                 except ValueError: raise SystemExit(f"{c['key']}: {' '.join(x for x, _ in ln)}: {san} is not legal")
                 k = b.epd()
                 if b.turn == s.me:
                     if s.rep.setdefault(k, m.uci()) != m.uci(): s.warn.append(f"two moves for one position: {b.fen()} {s.rep[k]} {m.uci()}")
-                elif m.uci() not in s.their[k]: s.their[k].append(m.uci())
+                elif pct or m.uci() not in s.their[k]: s.their[k][m.uci()] = int(pct) / 100 if pct else .12
                 if why_: s.note[(k, m.uci())] = why_
                 b.push(m)
 
@@ -55,12 +56,11 @@ class Course:
         k = b.epd(); f = DB[(s.c['side'], k)]; tot = sum(f.values()); w = {}
         for u, n in f.items():
             if n >= 2 and n / tot >= .04 or n >= 6: w[u] = n / tot
-        for u in s.their[k]: w[u] = max(w.get(u, 0), .12)
+        for u, n in s.their[k].items(): w[u] = max(w.get(u, 0), n)
         if not s.their[k] and best: w[best] = max(w.get(best, 0), .2)
-        if len(b.move_stack) == len(s.c['root']):
-            for x in s.c['skip']: w.pop(b.parse_san(x).uci(), None)
-        top = sorted(w.items(), key=lambda x: -x[1])[:8 if len(b.move_stack) <= len(s.c['root']) + 1 else 5]
-        top += [(u, n / tot) for u, n in f.most_common() if u in slips and u not in dict(top) and (n >= 2 or prob >= .04)][:4]      # rarer, but wrong
+        no = {b.parse_san(x).uci() for x in s.c['skip']} if len(b.move_stack) == len(s.c['root']) else set(); w = {u: n for u, n in w.items() if u not in no}
+        top = sorted(w.items(), key=lambda x: -x[1])[:8 if len(b.move_stack) <= len(s.c['root']) + 1 else max(5, len(s.their[k]))]
+        top += [(u, n / tot) for u, n in f.most_common() if u in slips and u not in dict(top) and u not in no and (n >= 2 or prob >= .04)][:4]      # rarer, but wrong
         z = sum(x for _, x in top); return [(u, x / z) for u, x in top]
 
     def after(s, b, prob, mine, due, prev, took):
