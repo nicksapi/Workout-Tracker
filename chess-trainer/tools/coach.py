@@ -59,7 +59,7 @@ class Course:
         for u, n in s.their[k].items(): w[u] = max(w.get(u, 0), n)
         if not s.their[k] and best: w[best] = max(w.get(best, 0), .2)
         no = {b.parse_san(x).uci() for x in s.c['skip']} if len(b.move_stack) == len(s.c['root']) else set(); w = {u: n for u, n in w.items() if u not in no}
-        top = sorted(w.items(), key=lambda x: -x[1])[:8 if len(b.move_stack) <= len(s.c['root']) + 1 else max(5, len(s.their[k]))]
+        top = sorted(w.items(), key=lambda x: -x[1])[:max(8 if len(b.move_stack) <= len(s.c['root']) + 1 else 5, len(s.their[k]))]
         top += [(u, n / tot) for u, n in f.most_common() if u in slips and u not in dict(top) and u not in no and (n >= 2 or prob >= .04)][:4]      # rarer, but wrong
         z = sum(x for _, x in top); return [(u, x / z) for u, x in top]
 
