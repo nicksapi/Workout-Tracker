@@ -5,7 +5,7 @@ Only new games are analysed. The finished files in public/data are the memory, s
 import sys, json, io, time, pickle, urllib.request, datetime, collections, tempfile, chess.pgn
 from common import *
 OUT = os.path.join(HERE, '..', 'public', 'data'); TREND = os.path.join(OUT, 'trend.json')
-KEEP = dict(threats=120, win=120); PLIES, NODES = 70, 25000          # fixed, so the weekly numbers stay comparable
+KEEP = dict(threats=120, win=120); PLIES, NODES = 70, 25000          # fixed, so the weekly numbers stay comparable. Positions are picked from whole games
 DRAW = {'agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'}
 
 def read(n, empty):
@@ -28,7 +28,7 @@ def scan(games):
     pool = Pool(); lim = chess.engine.Limit(nodes=NODES)
     def one(g):
         b = chess.Board(); out = []
-        for u in [None] + g['mv'][:PLIES]:
+        for u in [None] + g['mv']:
             if u: b.push_uci(u)
             if b.is_game_over(): break
             x = pool.engine().analyse(b, lim); out.append((x['score'].white().score(mate_score=10000), x['pv'][0].uci() if x.get('pv') else None))
@@ -42,7 +42,7 @@ def count(games):
     W = collections.defaultdict(collections.Counter)
     for g in games:
         if 'ev' not in g: continue
-        c, s, me = W[week(g['t'])], 1 if g['me'] == 'w' else -1, g['me'] == 'w'; E = [s * e[0] for e in g['ev']]; own = [i for i in range(len(E)) if (i % 2 == 0) == me]
+        c, s, me = W[week(g['t'])], 1 if g['me'] == 'w' else -1, g['me'] == 'w'; E = [s * e[0] for e in g['ev'][:PLIES + 1]]; own = [i for i in range(len(E)) if (i % 2 == 0) == me]
         c['n'] += 1; c['pts2'] += {'W': 2, 'L': 0}.get(g['res'], 1); c['rat'] = g['rat']
         if any(E[i] >= 200 and E[j] >= 200 and E[k] >= 200 for i, j, k in zip(own, own[1:], own[2:])): c['up'] += 1; c['upwon'] += g['res'] == 'W'
         for i in own:
